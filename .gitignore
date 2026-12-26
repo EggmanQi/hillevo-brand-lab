@@ -1,0 +1,5 @@
+# 公开仓库仅发布品牌调色台，默认忽略其他项目资料。
+/*
+!/.gitignore
+!/index.html
+!/HillEvo_品牌调色实验室_V8.html
