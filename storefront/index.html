@@ -1,0 +1,1563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HillEvo · Custom Forged Wheels — Alibaba Store Mockup | 国际站店铺效果稿</title>
+<meta name="description" content="HillEvo Alibaba International Station storefront mockup. Demonstration only.">
+<style>
+/* ============ 色彩系统 / Color System ============ */
+:root{
+  --bg:#0B0D0F;            /* 黑 */
+  --bg-2:#11151A;          /* 面板黑 */
+  --bg-3:#161B21;          /* 卡片黑 */
+  --silver:#FFFFFF;        /* 主文本白 */
+  --gold:#C3AA76;          /* 主题重点色（默认香槟金） */
+  --gold-soft:rgba(195,170,118,.16);
+  --gold-line:rgba(195,170,118,.32);
+  --gold-rgb:195,170,118;
+  --gold-hi:#D6BC8B;
+  --gold-lo:#A28D5D;
+  --gold-deco:#E4C680;
+  --gold-ink:#131006;
+  --cta-bg:linear-gradient(180deg,var(--gold-hi),var(--gold) 45%,var(--gold-lo));
+  --cta-text:var(--gold-ink);
+  --selected-bg:var(--gold);
+  --glow:rgba(var(--gold-rgb),.28);
+  --accent-secondary:#C3AA76;
+  --gray:#C3CBD1;          /* 小许银：中文辅助/次级文本 */
+  --muted:#97A1A9;
+  --radius:10px;
+  --maxw:1200px;
+}
+/* 黑红银白主题 */
+html[data-theme="red"]{
+  --gold:#D84850;
+  --gold-soft:rgba(216,72,80,.16);
+  --gold-line:rgba(216,72,80,.34);
+  --gold-rgb:216,72,80;
+  --gold-hi:#EE757B;
+  --gold-lo:#A52E35;
+  --gold-deco:#F08A8F;
+  --gold-ink:#1A0507;
+  --accent-secondary:#D84850;
+}
+/* 黑金红白主题：金色为主，红色为第二强调 */
+html[data-theme="gold-red"]{
+  --accent-secondary:#D84850;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--silver);
+  font-family:"Segoe UI","Helvetica Neue",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;
+  font-size:15px;line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+.container{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+.zh{color:var(--gray);font-size:.86em}
+
+/* 演示提示 / demo badge */
+.demo-note{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:11px;letter-spacing:.06em;color:var(--gold);
+  border:1px solid var(--gold-line);border-radius:999px;padding:2px 10px;
+  background:var(--gold-soft);white-space:nowrap;
+}
+
+/* ============ 顶部平台黑条 / Platform Bar ============ */
+.platform-bar{
+  position:relative;z-index:75;
+  background:#000;border-bottom:1px solid rgba(255,255,255,.06);
+  font-size:12.5px;color:#9AA4AB;
+}
+.platform-bar .container{display:flex;align-items:center;justify-content:space-between;height:34px}
+.platform-left{display:flex;align-items:center;gap:16px}
+.platform-logo{color:#fff;font-weight:700;font-size:13.5px;letter-spacing:.02em}
+.platform-logo i{color:#FF6A00;font-style:normal}
+.platform-left a{color:#9AA4AB}.platform-left a:hover{color:var(--silver)}
+.platform-right{display:flex;align-items:center;gap:16px}
+.platform-right a{color:#9AA4AB}.platform-right a:hover{color:var(--silver)}
+/* Theme 测试按钮与主题配置面板 */
+.theme-picker{position:relative}
+.theme-toggle{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);
+  border-radius:6px;color:#E2E8ED;font-size:12px;padding:4px 12px;transition:.18s;
+}
+.theme-toggle:hover,.theme-toggle[aria-expanded="true"]{border-color:var(--gold);color:#fff}
+.theme-toggle svg{width:11px;height:11px;transition:transform .2s}
+.theme-toggle[aria-expanded="true"] svg{transform:rotate(180deg)}
+.theme-panel{
+  position:absolute;top:calc(100% + 10px);right:0;width:256px;z-index:120;
+  background:#12171D;border:1px solid rgba(255,255,255,.14);border-radius:10px;
+  box-shadow:0 18px 44px rgba(0,0,0,.55);padding:8px;
+  opacity:0;visibility:hidden;transform:translateY(-6px);transition:.18s;
+}
+.theme-panel.open{opacity:1;visibility:visible;transform:none}
+.theme-panel-title{
+  font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
+  padding:6px 10px 8px;
+}
+.theme-option{
+  width:100%;display:flex;align-items:center;gap:10px;background:transparent;
+  border:1px solid transparent;border-radius:8px;padding:8px 10px;color:#E4E9ED;
+  text-align:left;transition:.15s;
+}
+.theme-option:hover{background:rgba(255,255,255,.06)}
+.theme-option.active{border-color:var(--gold-line);background:var(--gold-soft)}
+.theme-option b{display:block;font-size:12.5px;font-weight:600;color:#fff}
+.theme-option small{display:block;font-size:11.5px;color:var(--gray)}
+.theme-swatch{
+  display:grid;grid-template-columns:1fr 1fr;width:30px;height:30px;border-radius:6px;
+  overflow:hidden;flex:0 0 auto;border:1px solid rgba(255,255,255,.18);
+}
+.theme-swatch i{display:block}
+.sw-gold i:nth-child(1){background:#0B0D0F}
+.sw-gold i:nth-child(2){background:#C3AA76}
+.sw-gold i:nth-child(3){background:#B4BCC2}
+.sw-gold i:nth-child(4){background:#FFFFFF}
+.sw-red i:nth-child(1){background:#0B0D0F}
+.sw-red i:nth-child(2){background:#D84850}
+.sw-red i:nth-child(3){background:#B4BCC2}
+.sw-red i:nth-child(4){background:#FFFFFF}
+.sw-goldred i:nth-child(1){background:#0B0D0F}
+.sw-goldred i:nth-child(2){background:#C3AA76}
+.sw-goldred i:nth-child(3){background:#D84850}
+.sw-goldred i:nth-child(4){background:#FFFFFF}
+.theme-check{margin-left:auto;color:var(--gold);font-size:13px;opacity:0}
+.theme-option.active .theme-check{opacity:1}
+
+/* ============ 供应商信息条 / Supplier Header（黑蓝渐变） ============ */
+.supplier{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(120% 170% at 88% 0%,rgba(52,128,206,.42) 0%,rgba(52,128,206,0) 56%),
+    linear-gradient(112deg,#050B12 0%,#0A1E33 42%,#0E3358 74%,#154B7D 100%);
+  border-bottom:1px solid rgba(107,168,230,.28);
+  padding:20px 0;
+  color:#fff;
+}
+.supplier::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.06),transparent 36%);
+}
+.supplier .container{position:relative;z-index:1;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.brand-cluster{display:flex;align-items:center;gap:14px;min-width:0}
+/* 大正方形 Logo 区，字标置于下方 */
+.supplier .brand-cluster{flex-direction:column;align-items:center;gap:9px;flex:0 0 auto}
+.brand-mark{width:56px;height:47px;flex:0 0 auto}
+.brand-mark svg{width:100%;height:100%}
+.supplier .brand-mark{
+  width:118px;height:118px;padding:12px;border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.22);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 10px 26px rgba(0,0,0,.35);
+}
+.brand-word{height:30px;flex:0 0 auto}
+.brand-word svg{height:100%;width:auto;display:block}
+.supplier .brand-word{height:25px}
+.supplier-info{flex:1;min-width:220px}
+.supplier-name{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.supplier-name h1{font-size:21px;font-weight:800;letter-spacing:.02em;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.35)}
+.supplier-sub{font-size:13px;color:#C6DAEC;margin-top:3px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.supplier-sub .sep{color:#6E93B5}
+.supplier .zh{color:#B9D2E8}
+.verified-badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.vbadge{
+  font-size:11.5px;padding:2px 10px;border-radius:4px;
+  border:1px solid var(--gold-line);color:var(--gold);background:var(--gold-soft);
+  letter-spacing:.03em;
+}
+.vbadge.green{border-color:rgba(74,178,116,.4);color:#7CC99A;background:rgba(74,178,116,.1)}
+.supplier .demo-note{color:#DCEBFA;border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.12)}
+.supplier .vbadge{border-color:rgba(150,200,245,.4);color:#E4F1FE;background:rgba(120,180,235,.14)}
+.supplier .vbadge.green{border-color:rgba(110,220,165,.45);color:#A9F0C9;background:rgba(74,178,116,.18)}
+.supplier-actions{display:flex;align-items:center;gap:10px;margin-left:auto}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border:0;border-radius:6px;font-weight:600;letter-spacing:.03em;
+  padding:11px 22px;font-size:14px;transition:.18s;
+}
+.btn-primary{background:var(--cta-bg);color:var(--cta-text);box-shadow:0 4px 14px var(--glow)}
+.btn-primary:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.btn-gold{background:var(--cta-bg);color:var(--cta-text)}
+.btn-gold:hover{filter:brightness(1.08)}
+.btn-primary .zh,.btn-gold .zh,.supplier .btn-primary .zh{color:inherit}
+.btn-ghost{background:transparent;color:var(--silver);border:1px solid rgba(242,244,245,.28)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.supplier .btn-ghost{border-color:rgba(255,255,255,.45);color:#fff}
+.supplier .btn-ghost:hover{border-color:#fff;color:#fff;background:rgba(255,255,255,.1)}
+.btn-sm{padding:8px 16px;font-size:13px}
+
+/* ============ 店铺导航 / Store Nav ============ */
+.store-nav{
+  background:var(--bg-2);
+  border-bottom:1px solid var(--gold-line);
+  position:sticky;top:0;z-index:60;
+}
+.store-nav .container{display:flex;align-items:center;gap:6px;height:52px}
+.nav-links{display:flex;align-items:center;gap:2px}
+.nav-links a{
+  padding:0 14px;font-size:14px;color:#F0F3F5;position:relative;line-height:50px;
+  letter-spacing:.02em;
+}
+.nav-links a:hover,.nav-links a.active{color:var(--gold)}
+.nav-links a.active::after{
+  content:"";position:absolute;left:14px;right:14px;bottom:-1px;height:2px;
+  background:var(--gold);
+}
+.nav-search{margin-left:auto;display:flex;align-items:center;gap:0}
+.nav-search input{
+  width:200px;background:var(--bg);border:1px solid rgba(242,244,245,.16);
+  border-right:0;border-radius:6px 0 0 6px;color:var(--silver);
+  padding:8px 12px;font-size:13px;outline:none;
+}
+.nav-search input:focus{border-color:var(--gold)}
+.nav-search input::placeholder{color:var(--muted)}
+.nav-search button{
+  background:var(--bg);border:1px solid rgba(242,244,245,.16);border-left:0;
+  border-radius:0 6px 6px 0;color:var(--gold);padding:8px 12px;font-size:13px;
+}
+.nav-burger{display:none;background:transparent;border:1px solid rgba(242,244,245,.2);border-radius:6px;color:var(--silver);padding:8px 12px;font-size:15px;margin-left:auto}
+.mobile-menu{display:none;background:var(--bg-2);border-top:1px solid rgba(255,255,255,.06)}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:block;padding:13px 20px;border-bottom:1px solid rgba(255,255,255,.05);color:#C7CDD2}
+.mobile-menu a:hover{color:var(--gold)}
+
+/* ============ Hero 轮播 ============ */
+.hero{position:relative;height:580px;overflow:hidden;background:#000}
+.hero-slides{position:absolute;inset:0}
+.hero-slide{
+  position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .8s ease,visibility .8s;
+}
+.hero-slide.active{opacity:1;visibility:visible}
+.hero-slide img{width:100%;height:100%;object-fit:cover;object-position:center 60%;transform:scale(1.02)}
+.hero-slide::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(5,7,9,.94) 0%,rgba(5,7,9,.78) 34%,rgba(5,7,9,.28) 68%,rgba(5,7,9,.35) 100%);
+}
+.hero-copy{
+  position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:center;
+  max-width:var(--maxw);margin:0 auto;padding:0 20px;width:100%;
+}
+.hero-eyebrow{
+  color:var(--gold);letter-spacing:.22em;text-transform:uppercase;font-size:12.5px;
+  font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:10px;
+}
+.hero-eyebrow::before{content:"";width:34px;height:1px;background:var(--gold)}
+.hero-copy h2{
+  font-size:42px;line-height:1.16;font-weight:800;max-width:620px;letter-spacing:.01em;
+  text-shadow:0 2px 24px rgba(0,0,0,.6);
+}
+.hero-copy h2 em{font-style:normal;color:var(--gold)}
+.hero-zh{color:var(--gray);font-size:15px;margin-top:10px;max-width:560px}
+.hero-p{color:#B9C0C6;font-size:14.5px;margin-top:14px;max-width:520px}
+.hero-actions{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+.hero-notes{display:flex;gap:18px;margin-top:26px;flex-wrap:wrap;font-size:13px;color:#C7CDD2}
+.hero-notes span{display:inline-flex;align-items:center;gap:6px}
+.hero-notes span::before{content:"✓";color:var(--gold);font-weight:700}
+.hero-arrow{
+  position:absolute;top:50%;transform:translateY(-50%);z-index:5;
+  width:42px;height:42px;border-radius:50%;border:1px solid rgba(242,244,245,.22);
+  background:rgba(11,13,15,.5);color:var(--silver);font-size:16px;display:flex;
+  align-items:center;justify-content:center;transition:.18s;
+}
+.hero-arrow:hover{border-color:var(--gold);color:var(--gold)}
+.hero-arrow.prev{left:18px}.hero-arrow.next{right:18px}
+.hero-dots{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:5;display:flex;gap:10px}
+.hero-dots button{
+  width:30px;height:3px;border:0;border-radius:2px;background:rgba(242,244,245,.25);transition:.25s;
+}
+.hero-dots button.active{background:var(--gold);width:44px}
+
+/* ============ 通用区块 ============ */
+.section{padding:64px 0}
+.section.tint{background:var(--bg-2)}
+.sec-head{margin-bottom:36px}
+.sec-kicker{
+  display:inline-flex;align-items:center;gap:10px;color:var(--gold);
+  font-size:12px;letter-spacing:.24em;text-transform:uppercase;font-weight:700;
+}
+.sec-kicker::before{content:"";width:26px;height:1px;background:var(--gold)}
+.sec-title{font-size:30px;font-weight:800;margin-top:10px;letter-spacing:.01em}
+.sec-title em{font-style:normal;color:var(--gold)}
+.sec-sub{color:var(--gray);font-size:14px;margin-top:6px;max-width:720px}
+
+/* ============ 能力数据条 ============ */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.stat-card{
+  background:linear-gradient(160deg,var(--bg-3),var(--bg-2));border:1px solid rgba(255,255,255,.07);
+  border-top:2px solid var(--gold);border-radius:var(--radius);padding:26px 22px;text-align:center;
+}
+.stat-num{font-size:34px;font-weight:800;color:var(--gold);letter-spacing:.02em}
+.stat-en{font-size:13.5px;color:var(--silver);margin-top:4px}
+.stat-zh{font-size:12px;color:var(--gray);margin-top:2px}
+.stats-foot{text-align:center;margin-top:18px;font-size:12px;color:var(--muted)}
+
+/* ============ 全球站点 / 多语言支持 Global Network ============ */
+.lang-section{
+  position:relative;overflow:hidden;padding:54px 0 50px;
+  background:
+    radial-gradient(72% 130% at 50% 0%,rgba(var(--gold-rgb),.12) 0%,rgba(var(--gold-rgb),0) 62%),
+    linear-gradient(180deg,#0E1319 0%,var(--bg) 100%);
+  border-bottom:1px solid var(--gold-line);
+}
+.lang-section .sec-head{margin-bottom:28px;text-align:center}
+.lang-section .sec-kicker{justify-content:center}
+.lang-section .sec-kicker::after{content:"";width:26px;height:1px;background:var(--gold)}
+.lang-section .sec-title{margin-top:12px}
+.lang-section .sec-head{max-width:760px;margin-left:auto;margin-right:auto}
+.lang-grid{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:10px;
+  max-width:1080px;margin:0 auto;
+}
+.lang-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));
+  border:1px solid rgba(255,255,255,.11);border-radius:999px;
+  padding:10px 17px 10px 14px;color:#F0F3F5;line-height:1;white-space:nowrap;
+  transition:border-color .18s,background .18s,color .18s,transform .18s,box-shadow .18s;
+}
+.lang-btn:hover,.lang-btn:focus-visible{
+  border-color:var(--gold-line);background:var(--gold-soft);color:var(--gold-hi);
+  outline:none;transform:translateY(-2px);
+  box-shadow:0 10px 24px rgba(0,0,0,.45);
+}
+.lang-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.lang-btn .flag{font-size:17px;line-height:1;flex:0 0 auto}
+.lang-btn .lang-name{font-size:13.5px;font-weight:600;letter-spacing:.01em;line-height:1.1}
+
+/* ============ 产品分类 Categories ============ */
+.cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cat-card{
+  display:flex;flex-direction:column;overflow:hidden;cursor:pointer;
+  border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);background:var(--bg-3);
+  transition:.2s;
+}
+.cat-card:hover,.cat-card:focus-visible{
+  border-color:var(--gold-line);transform:translateY(-3px);
+  box-shadow:0 12px 28px rgba(0,0,0,.42);outline:none;
+}
+.cat-thumb{height:168px;overflow:hidden;background:#000}
+.cat-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.cat-card:hover .cat-thumb img{transform:scale(1.05)}
+.cat-body{padding:15px 18px 17px;display:flex;flex-direction:column;gap:3px}
+.cat-body b{font-size:16.5px;font-weight:800;color:var(--silver)}
+.cat-body span{font-size:12.5px;color:var(--gray)}
+.cat-body .cat-go{font-size:12px;color:var(--gold);margin-top:6px;font-weight:600;letter-spacing:.02em}
+
+/* ============ 主推/热销产品 ============ */
+.filter-pills{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+.pill{
+  border:1px solid rgba(242,244,245,.2);background:transparent;color:#C7CDD2;
+  border-radius:999px;padding:7px 18px;font-size:13px;transition:.18s;
+}
+.pill:hover{border-color:var(--gold);color:var(--gold)}
+.pill.active{background:var(--gold);border-color:var(--gold);color:#131006}
+.product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.product-card{
+  background:var(--bg-3);border:1px solid rgba(255,255,255,.07);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;transition:.2s;cursor:pointer;
+}
+.product-card:hover{border-color:var(--gold-line);transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.product-card:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.product-img{position:relative;height:190px;overflow:hidden;background:#000}
+.product-img img{width:100%;height:100%;object-fit:cover;transition:transform .45s}
+.product-card:hover .product-img img{transform:scale(1.05)}
+.product-tag{
+  position:absolute;top:10px;left:10px;background:var(--accent-secondary);color:#131006;font-size:11px;
+  padding:3px 10px;border-radius:4px;letter-spacing:.05em;font-weight:600;
+}
+.product-tag.gold{background:var(--accent-secondary);color:#131006}
+.product-body{padding:16px;display:flex;flex-direction:column;flex:1}
+.product-name{font-size:14.5px;font-weight:600;color:var(--silver);line-height:1.45;min-height:42px}
+.product-name-zh{font-size:12px;color:var(--gray);margin-top:2px}
+.price-row{display:flex;align-items:center;justify-content:space-between;margin:12px 0;gap:8px}
+.price{color:var(--gold);font-weight:800;font-size:16px}
+.moq{font-size:12px;color:var(--muted)}
+.product-go{font-size:12px;color:var(--gold);font-weight:600;letter-spacing:.02em;margin-top:auto;padding-top:4px}
+.no-result{display:none;text-align:center;color:var(--gray);padding:40px 0;grid-column:1/-1}
+
+/* ============ 公司介绍 Company ============ */
+.company-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.company-text p{color:#C7CDD2;margin-top:14px;font-size:14.5px}
+.company-checks{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;margin-top:20px}
+.company-checks div{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;color:var(--silver)}
+.company-checks div::before{content:"✓";color:var(--gold);font-weight:700}
+.company-visual{
+  position:relative;border-radius:var(--radius);overflow:hidden;min-height:420px;
+  border:1px solid var(--gold-line);background:#000;
+}
+.cv-slides{position:absolute;inset:0}
+.cv-slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility .7s}
+.cv-slide.active{opacity:1;visibility:visible}
+.cv-slide img{width:100%;height:100%;object-fit:cover}
+.company-visual::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(5,7,9,.08) 42%,rgba(5,7,9,.88) 100%);
+}
+.cv-cap{position:absolute;left:20px;right:20px;bottom:16px;z-index:3;display:flex;flex-direction:column;gap:2px}
+.cv-cap b{color:var(--gold);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase}
+.cv-cap span{color:#D3D9DE;font-size:12px}
+.cv-dots{position:absolute;right:16px;top:14px;z-index:4;display:flex;gap:6px}
+.cv-dots button{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.35);transition:.2s}
+.cv-dots button.active{background:var(--gold);width:20px;border-radius:4px}
+.cv-arrow{
+  position:absolute;top:44%;transform:translateY(-50%);z-index:4;
+  width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.25);
+  background:rgba(11,13,15,.55);color:#fff;font-size:15px;
+  display:flex;align-items:center;justify-content:center;transition:.18s;
+}
+.cv-arrow:hover{border-color:var(--gold);color:var(--gold)}
+.cv-arrow.prev{left:12px}.cv-arrow.next{right:12px}
+
+/* ============ 流程 Process ============ */
+.process-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.step{
+  background:var(--bg-3);border:1px solid rgba(255,255,255,.07);border-radius:var(--radius);
+  padding:20px 16px;position:relative;transition:.2s;
+}
+.step:hover{border-color:var(--gold-line)}
+.step .n{
+  width:30px;height:30px;border-radius:50%;background:var(--gold-soft);color:var(--gold);
+  border:1px solid var(--gold-line);display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:13px;margin-bottom:12px;
+}
+.step b{font-size:14.5px;color:var(--silver);display:block}
+.step .zh{display:block;margin-top:2px}
+.step small{color:var(--gray);font-size:12px;display:block;margin-top:8px;line-height:1.55}
+
+/* ============ 工厂/质检 Factory & QC ============ */
+.factory-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:26px}
+.photo-placeholder-grid{display:grid;grid-template-columns:1fr 1fr 1fr;grid-auto-rows:120px;gap:12px}
+.photo-slot{
+  background:var(--bg-3);border:1px dashed var(--gold-line);border-radius:8px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  color:var(--muted);font-size:12px;text-align:center;padding:10px;
+}
+.photo-slot svg{width:26px;height:26px;opacity:.55}
+.qc-panel{
+  background:var(--bg-3);border:1px solid rgba(255,255,255,.07);border-left:3px solid var(--gold);
+  border-radius:var(--radius);padding:26px;
+}
+.qc-panel h4{font-size:17px;font-weight:800;margin-bottom:18px;color:var(--silver)}
+.qc-item{display:flex;gap:12px;padding:10px 0;border-bottom:1px dashed rgba(255,255,255,.08)}
+.qc-item:last-child{border-bottom:0}
+.qc-item .tick{color:var(--gold);font-weight:800;flex:0 0 auto}
+.qc-item b{font-size:13.5px;color:var(--silver);display:block}
+.qc-item span{font-size:12px;color:var(--gray)}
+
+/* ============ 证书 / 展会 占位 ============ */
+.cert-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.cert-card,.expo-card{
+  background:var(--bg-3);border:1px dashed var(--gold-line);border-radius:var(--radius);
+  padding:26px 20px;text-align:center;min-height:150px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:8px;
+}
+.cert-card b,.expo-card b{color:var(--silver);font-size:15px}
+.cert-card span,.expo-card span{color:var(--muted);font-size:12px}
+.expo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+
+/* ============ 评价 Reviews ============ */
+.review-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:20px}
+.rating-card{
+  background:linear-gradient(160deg,var(--bg-3),var(--bg-2));border:1px solid rgba(255,255,255,.07);
+  border-top:2px solid var(--gold);border-radius:var(--radius);padding:28px;text-align:center;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+}
+.rating-score{font-size:46px;font-weight:800;color:var(--gold);line-height:1}
+.rating-stars{color:var(--gold);font-size:18px;letter-spacing:4px;margin:8px 0}
+.rating-card .rlabel{font-size:13px;color:var(--gray)}
+.review-list{display:flex;flex-direction:column;gap:14px}
+.review-card{
+  background:var(--bg-3);border:1px solid rgba(255,255,255,.07);border-radius:var(--radius);padding:20px 22px;
+}
+.review-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.review-avatar{
+  width:36px;height:36px;border-radius:50%;background:var(--gold-soft);border:1px solid var(--gold-line);
+  color:var(--gold);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;
+}
+.review-head b{font-size:13.5px;color:var(--silver)}
+.review-head .stars{color:var(--gold);font-size:12px;margin-left:auto;letter-spacing:2px}
+.review-body{font-size:13.5px;color:#C7CDD2;font-style:italic}
+.review-body .zh{display:block;margin-top:4px;font-style:normal}
+
+/* ============ 优势总结 Advantages ============ */
+.adv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.adv-card{
+  background:var(--bg-3);border:1px solid rgba(255,255,255,.07);border-radius:var(--radius);
+  padding:24px 22px;transition:.2s;position:relative;overflow:hidden;
+}
+.adv-card::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:linear-gradient(180deg,#E4C680,var(--gold));
+}
+.adv-card:hover{border-color:var(--gold-line);transform:translateY(-2px)}
+.adv-card b{font-size:15.5px;color:var(--silver);display:block;margin-bottom:6px}
+.adv-card span{font-size:13px;color:var(--gray)}
+
+/* ============ 联系方式 Contact ============ */
+.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:24px}
+.person-card{
+  background:linear-gradient(160deg,var(--bg-3),var(--bg-2));border:1px solid var(--gold-line);
+  border-radius:var(--radius);padding:30px;display:flex;flex-direction:column;align-items:center;text-align:center;
+}
+.person-avatar{width:110px;height:110px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);padding:3px;background:#000}
+.person-name{font-size:19px;font-weight:800;margin-top:14px;color:var(--silver)}
+.person-role{font-size:13px;color:var(--gold);margin-top:2px}
+.person-meta{font-size:12.5px;color:var(--gray);margin-top:8px;line-height:1.7}
+.person-actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap;justify-content:center}
+.wa-btn{
+  display:inline-flex;align-items:center;gap:8px;background:#128C4A;color:#fff;border-radius:6px;
+  padding:11px 20px;font-weight:600;font-size:14px;border:0;transition:.18s;
+}
+.wa-btn:hover{filter:brightness(1.12)}
+.contact-quick{
+  display:grid;grid-template-columns:1fr 1fr;gap:14px;
+}
+.quick-card{
+  border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);padding:26px 22px;
+  background:var(--bg-3);display:flex;flex-direction:column;justify-content:space-between;gap:18px;
+  cursor:pointer;transition:.2s;
+}
+.quick-card:hover{border-color:var(--gold)}
+.quick-card b{font-size:16.5px;color:var(--silver)}
+.quick-card span{font-size:12.5px;color:var(--gray)}
+.quick-card.wide{grid-column:1/-1}
+
+/* ============ FAQ ============ */
+.faq-list{max-width:860px;margin:0 auto}
+.faq-item{border:1px solid rgba(255,255,255,.08);border-radius:8px;margin-bottom:10px;overflow:hidden;background:var(--bg-3)}
+.faq-q{
+  width:100%;display:flex;justify-content:space-between;align-items:center;gap:14px;
+  background:transparent;border:0;color:var(--silver);padding:16px 20px;font-size:14.5px;
+  font-weight:600;text-align:left;
+}
+.faq-q .icon{color:var(--gold);flex:0 0 auto;transition:transform .25s;font-size:16px}
+.faq-item.open .faq-q .icon{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.faq-a p{padding:0 20px 16px;color:var(--gray);font-size:13.5px}
+
+/* ============ 最终询盘表单 ============ */
+.inquiry-wrap{
+  display:grid;grid-template-columns:1fr 1.1fr;gap:28px;align-items:stretch;
+  background:linear-gradient(160deg,#1A1113 0%,var(--bg-2) 55%);border:1px solid var(--gold-line);
+  border-radius:14px;padding:38px;position:relative;overflow:hidden;
+}
+.inquiry-wrap::before{
+  content:"";position:absolute;top:-80px;right:-80px;width:260px;height:260px;border-radius:50%;
+  background:radial-gradient(circle,rgba(195,170,118,.14),transparent 70%);pointer-events:none;
+}
+.inquiry-left h3{font-size:25px;font-weight:800;color:var(--silver);line-height:1.3}
+.inquiry-left .zh{display:block;margin-top:6px}
+.spec-list{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;margin-top:22px}
+.spec-list div{display:flex;flex-direction:column;border-left:2px solid var(--gold-line);padding-left:12px}
+.spec-list b{font-size:13.5px;color:var(--gold)}
+.spec-list span{font-size:12px;color:var(--gray)}
+.form-card{background:rgba(11,13,15,.72);border:1px solid rgba(255,255,255,.09);border-radius:10px;padding:26px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-grid .full{grid-column:1/-1}
+.form-grid input,.form-grid textarea{
+  width:100%;background:var(--bg);border:1px solid rgba(242,244,245,.16);border-radius:6px;
+  color:var(--silver);padding:11px 13px;font-size:13.5px;outline:none;font-family:inherit;
+}
+.form-grid input:focus,.form-grid textarea:focus{border-color:var(--gold)}
+.form-grid textarea{resize:vertical;min-height:110px}
+.form-note{font-size:11.5px;color:var(--muted);margin-top:10px}
+.form-msg{
+  display:none;margin-top:14px;border:1px solid var(--gold-line);background:var(--gold-soft);
+  color:var(--gold);border-radius:8px;padding:14px 16px;font-size:13px;
+}
+.form-msg.show{display:block}
+
+/* ============ 底部常驻询盘浮层 ============ */
+.float-bar{
+  position:fixed;left:0;right:0;bottom:0;z-index:80;background:rgba(13,16,19,.96);
+  border-top:1px solid var(--gold-line);backdrop-filter:blur(8px);
+  transform:translateY(110%);transition:transform .35s ease;
+}
+.float-bar.show{transform:none}
+.float-bar .container{display:flex;align-items:center;gap:16px;padding-top:10px;padding-bottom:10px}
+.float-text b{font-size:14.5px;color:var(--silver);display:block}
+.float-text span{font-size:12px;color:var(--gray)}
+.float-close{
+  margin-left:auto;background:transparent;border:0;color:var(--muted);font-size:18px;padding:4px 8px;
+}
+.float-close:hover{color:var(--silver)}
+
+/* ============ 演示提示 Toast ============ */
+.toast{
+  position:fixed;left:50%;bottom:96px;z-index:200;
+  max-width:min(520px,calc(100vw - 32px));
+  background:#12171D;border:1px solid var(--gold-line);border-radius:8px;
+  color:#E4E9ED;font-size:13px;line-height:1.5;padding:11px 18px;
+  box-shadow:0 14px 38px rgba(0,0,0,.55);
+  transform:translate(-50%,10px);opacity:0;visibility:hidden;transition:.22s;
+  pointer-events:none;
+}
+.toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
+
+/* ============ Footer ============ */
+footer{background:#000;border-top:1px solid rgba(255,255,255,.07);padding:46px 0 90px;margin-top:30px}
+.foot-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:30px}
+.foot-brand{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.foot-brand .brand-mark{width:40px;height:34px}
+.foot-brand .brand-word{height:20px}
+footer p,footer li{font-size:12.5px;color:var(--gray)}
+.foot-col h5{color:var(--gold);font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px}
+.foot-col ul{list-style:none}
+.foot-col li{margin-bottom:8px}
+.foot-col a:hover{color:var(--gold)}
+.foot-note{
+  margin-top:26px;padding-top:18px;border-top:1px dashed rgba(255,255,255,.1);
+  font-size:11.5px;color:var(--muted);line-height:1.8;
+}
+.foot-note b{color:var(--gold)}
+
+/* ============ 视差品牌带（滚动视差演示） ============ */
+.parallax-band{
+  position:relative;min-height:460px;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  background:url("汽配店铺参考/img/lzt-banner.jpg") no-repeat fixed center/cover;
+  border-top:1px solid var(--gold-line);border-bottom:1px solid var(--gold-line);
+}
+.parallax-band::before{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(11,13,15,.95) 0%,rgba(11,13,15,.5) 45%,rgba(11,13,15,.5) 55%,rgba(11,13,15,.95) 100%);
+}
+.parallax-inner{position:relative;z-index:1;max-width:860px;padding:64px 20px}
+.parallax-eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:700;
+}
+.parallax-eyebrow::before,.parallax-eyebrow::after{content:"";width:26px;height:1px;background:var(--gold)}
+.parallax-inner h2{font-size:44px;font-weight:800;color:#fff;letter-spacing:.04em;margin:14px 0 12px}
+.parallax-inner h2 em{font-style:normal;color:var(--gold)}
+.parallax-inner p{color:var(--silver);max-width:640px;margin:0 auto;font-size:15px}
+.parallax-inner p.zh{margin-top:4px}
+.parallax-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.parallax-note{margin-top:26px;font-size:11.5px;color:var(--muted);max-width:720px}
+/* 触屏/无线端：固定背景视差失效，回退为静态 */
+@media (hover:none){.parallax-band{background-attachment:scroll}}
+@media (max-width:640px){
+  .parallax-band{min-height:400px}
+  .parallax-inner h2{font-size:28px}
+}
+
+/* ============ 响应式 ============ */
+@media (max-width:1024px){
+  .product-grid{grid-template-columns:repeat(3,1fr)}
+  .process-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:900px){
+  .nav-links{display:none}
+  .nav-burger{display:block}
+  .nav-search input{width:130px}
+  .hero{height:480px}
+  .hero-copy h2{font-size:32px}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .cat-grid{grid-template-columns:repeat(2,1fr)}
+  .company-grid,.factory-grid,.review-grid,.contact-grid,.inquiry-wrap{grid-template-columns:1fr}
+  .cert-grid{grid-template-columns:repeat(2,1fr)}
+  .expo-grid{grid-template-columns:1fr 1fr}
+  .adv-grid{grid-template-columns:repeat(2,1fr)}
+  .photo-placeholder-grid{grid-auto-rows:100px}
+}
+@media (max-width:640px){
+  .section{padding:44px 0}
+  .hero{height:440px}
+  .hero-copy h2{font-size:26px}
+  .hero-notes{gap:10px;font-size:12px}
+  .hero-arrow{display:none}
+  .product-grid{grid-template-columns:repeat(2,1fr)}
+  .process-grid,.adv-grid{grid-template-columns:1fr 1fr}
+  .form-grid{grid-template-columns:1fr}
+  .form-grid .full{grid-column:auto}
+  .supplier .brand-mark{width:96px;height:96px;padding:10px}
+  .lang-section{padding:40px 0 38px}
+  .lang-grid{gap:8px}
+  .lang-btn{padding:9px 14px 9px 12px}
+  .lang-btn .flag{font-size:15px}
+  .lang-btn .lang-name{font-size:12.5px}
+  .sec-title{font-size:24px}
+  .platform-left a.hide-sm{display:none}
+  .supplier-actions{margin-left:0;width:100%}
+  .supplier-actions .btn{flex:1}
+  .brand-word{height:22px}
+  .foot-grid{grid-template-columns:1fr}
+  .float-bar .container{gap:10px}
+  .float-text span{display:none}
+  .spec-list{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ 顶部平台黑条（演示） ============ -->
+<div class="platform-bar">
+  <div class="container">
+    <div class="platform-left">
+      <span class="platform-logo">alibaba<i>.com</i></span>
+      <a href="#" class="hide-sm">Alibaba.com</a>
+      <a href="#" class="hide-sm">Categories</a>
+    </div>
+    <div class="platform-right">
+      <div class="theme-picker">
+        <button type="button" class="theme-toggle" id="themeToggle" aria-expanded="false" aria-haspopup="true" aria-controls="themePanel">
+          Theme
+          <svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1.5 6 6.5l5-5"/></svg>
+        </button>
+        <div class="theme-panel" id="themePanel" role="menu" aria-label="Main theme color">
+          <div class="theme-panel-title">Main Theme Color · 主题配色</div>
+          <button type="button" class="theme-option active" role="menuitemradio" aria-checked="true" data-theme-value="gold">
+            <span class="theme-swatch sw-gold" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span><b>黑金银白</b><small>Black · Gold · Silver · White</small></span>
+            <span class="theme-check">✓</span>
+          </button>
+          <button type="button" class="theme-option" role="menuitemradio" aria-checked="false" data-theme-value="red">
+            <span class="theme-swatch sw-red" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span><b>黑红银白</b><small>Black · Red · Silver · White</small></span>
+            <span class="theme-check">✓</span>
+          </button>
+          <button type="button" class="theme-option" role="menuitemradio" aria-checked="false" data-theme-value="gold-red">
+            <span class="theme-swatch sw-goldred" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span><b>黑金红白</b><small>Black · Gold · Red · White</small></span>
+            <span class="theme-check">✓</span>
+          </button>
+        </div>
+      </div>
+      <a href="#">Sign in</a>
+      <a href="#">Join Free</a>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 供应商信息条 ============ -->
+<header class="supplier">
+  <div class="container">
+    <div class="brand-cluster">
+      <span class="brand-mark" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200"><defs><linearGradient id="he-metal-65" x1="0%" y1="0%" x2="22%" y2="100%"><stop offset="0" stop-color="#4D3C14"/><stop offset="0.25" stop-color="#D5A638"/><stop offset="0.43" stop-color="#E4C680"/><stop offset="0.48" stop-color="#FBF6EB"/><stop offset="0.52" stop-color="#F2E3BF"/><stop offset="0.57" stop-color="#6B531C"/><stop offset="0.72" stop-color="#D5A638"/><stop offset="1" stop-color="#483813"/></linearGradient></defs><path fill="url(#he-metal-65)" d="M24 152 96 30 130 88 106 94 96 77 52 152Z M64 170C99 111 149 77 216 66C160 96 120 130 100 170Z"/></svg>
+      </span>
+      <span class="brand-word" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 209.5779474431818 70"><defs><linearGradient id="he-metal-66" x1="58.68%" y1="0.76%" x2="41.32%" y2="99.24%"><stop offset="0" stop-color="#751115"/><stop offset="0.36" stop-color="#DC2028"/><stop offset="0.44" stop-color="#E55A60"/><stop offset="0.48" stop-color="#F3B1B4"/><stop offset="0.52" stop-color="#EC888D"/><stop offset="0.54" stop-color="#781116"/><stop offset="0.64" stop-color="#DC2028"/><stop offset="1" stop-color="#6F1014"/></linearGradient></defs><defs><linearGradient id="he-metal-67" x1="58.68%" y1="0.76%" x2="41.32%" y2="99.24%"><stop offset="0" stop-color="#685A3F"/><stop offset="0.36" stop-color="#C3AA76"/><stop offset="0.44" stop-color="#D3C09A"/><stop offset="0.48" stop-color="#EAE1CF"/><stop offset="0.52" stop-color="#DFD2B6"/><stop offset="0.54" stop-color="#6A5D40"/><stop offset="0.64" stop-color="#C3AA76"/><stop offset="1" stop-color="#63563C"/></linearGradient></defs><g transform="translate(5 5) scale(0.5454545454545454) translate(0 26)" fill="url(#he-metal-66)" stroke="#C3AA76" stroke-width="1.5" stroke-linejoin="round" paint-order="stroke fill"><text x="0" y="60" font-family="Arial Black, Helvetica Neue, sans-serif" font-weight="900" font-size="78" letter-spacing="-3">HILL</text></g><g transform="translate(111.68 5) scale(0.5454545454545454) translate(0 26)" fill="url(#he-metal-67)" stroke="#DC2028" stroke-width="1.5" stroke-linejoin="round" paint-order="stroke fill"><text x="0" y="60" font-family="Arial Black, Helvetica Neue, sans-serif" font-weight="900" font-size="78" letter-spacing="-3">EVO</text></g></svg>
+      </span>
+    </div>
+    <div class="supplier-info">
+      <div class="supplier-name">
+        <h1>HillEvo · Custom Forged Wheels</h1>
+        <span class="demo-note">DEMO / 演示</span>
+      </div>
+      <div class="supplier-sub">
+        <span>Custom Forged Wheel Supplier 定制锻造轮毂供应商</span>
+        <span class="sep">|</span>
+        <span>On Alibaba: X years (示例) <span class="zh">国际站 X 年</span></span>
+        <span class="sep">|</span>
+        <span>Sample City, China (示例)</span>
+      </div>
+      <div class="verified-badges">
+        <span class="vbadge">Verified Supplier · 已认证 (演示)</span>
+        <span class="vbadge green">Trade Assurance · 信保订单 (演示)</span>
+        <span class="vbadge">OEM / ODM</span>
+        <span class="vbadge">Main: Forged Wheels 主营锻造轮毂</span>
+      </div>
+    </div>
+    <div class="supplier-actions">
+      <button class="btn btn-ghost btn-sm" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Chat Now</button>
+      <button class="btn btn-primary" onclick="document.getElementById('inquiry').scrollIntoView({behavior:'smooth'})">Contact Supplier <span class="zh">联系供应商</span></button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ 店铺导航 ============ -->
+<nav class="store-nav">
+  <div class="container">
+    <div class="nav-links">
+      <a href="#home" class="active">Home</a>
+      <a href="#categories">Categories</a>
+      <a href="#products">Products</a>
+      <a href="#company">Company Profile</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="nav-search">
+      <input type="text" id="searchInput" placeholder="Search wheels… 搜索轮毂">
+      <button type="button" id="searchBtn" aria-label="Search">⌕</button>
+    </div>
+    <button class="nav-burger" id="burgerBtn" aria-label="Menu">☰</button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#home">Home</a>
+    <a href="#categories">Categories</a>
+    <a href="#products">Products</a>
+    <a href="#company">Company Profile</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- ============ Hero 轮播 ============ -->
+<section class="hero" id="home">
+  <div class="hero-slides">
+    <div class="hero-slide active">
+      <img src="汽配店铺参考/img/viaol-hero.png" alt="Custom forged wheels">
+      <div class="hero-copy">
+        <div class="hero-eyebrow">OEM / ODM Forged Wheel Supplier</div>
+        <h2>Custom Forged Wheels for <em>Brands, Distributors</em> &amp; Performance Builds</h2>
+        <div class="hero-zh zh">为品牌、经销商与性能改装项目提供定制锻造轮毂</div>
+        <p class="hero-p">Monoblock, 2-piece and 3-piece construction. Size, PCD, ET, center bore, finish, logo and packaging fully customizable.</p>
+        <p class="hero-p zh">单片 / 双片 / 三片结构；尺寸、孔距、偏距、中心孔、工艺颜色、Logo 与包装均可定制。</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="document.getElementById('inquiry').scrollIntoView({behavior:'smooth'})">Get a Quote <span class="zh">获取报价</span></button>
+          <button class="btn btn-ghost" onclick="document.getElementById('categories').scrollIntoView({behavior:'smooth'})">Explore Categories <span class="zh">查看分类</span></button>
+        </div>
+        <div class="hero-notes">
+          <span>Engineering Confirmation <span class="zh">工程确认</span></span>
+          <span>Sample Order <span class="zh">样品订单</span></span>
+          <span>Global Shipping <span class="zh">全球发货</span></span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-slide">
+      <img src="汽配店铺参考/img/bw-categories.jpg" alt="Wheel categories">
+      <div class="hero-copy">
+        <div class="hero-eyebrow">One-Stop Sourcing</div>
+        <h2>Monoblock · 2-Piece · 3-Piece · <em>Off-Road</em></h2>
+        <div class="hero-zh zh">从单片到三片、从街道到越野的一站式品类</div>
+        <p class="hero-p">Browse construction types, finishes and vehicle fitments in one store — sample order available on selected designs.</p>
+        <p class="hero-p zh">结构、工艺与车型适配一站式浏览，部分款式支持样品订单。</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">View Products <span class="zh">查看产品</span></button>
+          <button class="btn btn-ghost" onclick="document.getElementById('categories').scrollIntoView({behavior:'smooth'})">Browse Categories <span class="zh">浏览分类</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="hero-slide">
+      <img src="汽配店铺参考/img/lzt-banner.jpg" alt="Forged wheels on mountain road">
+      <div class="hero-copy">
+        <div class="hero-eyebrow">Why HillEvo</div>
+        <h2><em>Low MOQ</em>, Custom Finish &amp; Fast Response</h2>
+        <div class="hero-zh zh">低起订量、定制工艺与快速响应</div>
+        <p class="hero-p">Engineering confirmation before production, pre-shipment inspection media, and export-grade packaging for every order.</p>
+        <p class="hero-p zh">生产前工程确认、发货前质检影像、出口级包装。</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="document.getElementById('inquiry').scrollIntoView({behavior:'smooth'})">Start Your Project <span class="zh">开始您的项目</span></button>
+          <button class="btn btn-ghost" onclick="document.getElementById('faq').scrollIntoView({behavior:'smooth'})">Read FAQ <span class="zh">常见问题</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <button class="hero-arrow prev" id="heroPrev" aria-label="Previous">‹</button>
+  <button class="hero-arrow next" id="heroNext" aria-label="Next">›</button>
+  <div class="hero-dots" id="heroDots"></div>
+</section>
+
+<!-- ============ 多语言支持 Global Network ============ -->
+<section class="lang-section" id="languages">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-kicker">Global Network · 多语言支持</span>
+      <h2 class="sec-title">Select Your <em>Region</em> &amp; Language</h2>
+      <!-- 语言入口仅作本地演示，点击后提示，不实际切换语言。 -->
+    </div>
+    <div class="lang-grid" id="langGrid">
+      <button type="button" class="lang-btn" data-country="Germany" data-lang-name="Deutsch"><span class="flag" aria-hidden="true">🇩🇪</span><span class="lang-name">Deutsch</span></button>
+      <button type="button" class="lang-btn" data-country="Russia" data-lang-name="Русский"><span class="flag" aria-hidden="true">🇷🇺</span><span class="lang-name">Русский</span></button>
+      <button type="button" class="lang-btn" data-country="Israel" data-lang-name="עברית"><span class="flag" aria-hidden="true">🇮🇱</span><span class="lang-name">עברית</span></button>
+      <button type="button" class="lang-btn" data-country="India" data-lang-name="हिन्दी"><span class="flag" aria-hidden="true">🇮🇳</span><span class="lang-name">हिन्दी</span></button>
+      <button type="button" class="lang-btn" data-country="Japan" data-lang-name="日本語"><span class="flag" aria-hidden="true">🇯🇵</span><span class="lang-name">日本語</span></button>
+      <button type="button" class="lang-btn" data-country="South Korea" data-lang-name="한국어"><span class="flag" aria-hidden="true">🇰🇷</span><span class="lang-name">한국어</span></button>
+      <button type="button" class="lang-btn" data-country="Italy" data-lang-name="Italiano"><span class="flag" aria-hidden="true">🇮🇹</span><span class="lang-name">Italiano</span></button>
+      <button type="button" class="lang-btn" data-country="New Zealand" data-lang-name="English"><span class="flag" aria-hidden="true">🇳🇿</span><span class="lang-name">English</span></button>
+      <button type="button" class="lang-btn" data-country="France" data-lang-name="Français"><span class="flag" aria-hidden="true">🇫🇷</span><span class="lang-name">Français</span></button>
+      <button type="button" class="lang-btn" data-country="Malaysia" data-lang-name="Bahasa Melayu"><span class="flag" aria-hidden="true">🇲🇾</span><span class="lang-name">Bahasa Melayu</span></button>
+      <button type="button" class="lang-btn" data-country="Spain" data-lang-name="Español"><span class="flag" aria-hidden="true">🇪🇸</span><span class="lang-name">Español</span></button>
+      <button type="button" class="lang-btn" data-country="Saudi Arabia" data-lang-name="العربية"><span class="flag" aria-hidden="true">🇸🇦</span><span class="lang-name">العربية</span></button>
+      <button type="button" class="lang-btn" data-country="Australia" data-lang-name="English"><span class="flag" aria-hidden="true">🇦🇺</span><span class="lang-name">English</span></button>
+      <button type="button" class="lang-btn" data-country="Thailand" data-lang-name="ไทย"><span class="flag" aria-hidden="true">🇹🇭</span><span class="lang-name">ไทย</span></button>
+      <button type="button" class="lang-btn" data-country="Philippines" data-lang-name="Filipino"><span class="flag" aria-hidden="true">🇵🇭</span><span class="lang-name">Filipino</span></button>
+      <button type="button" class="lang-btn" data-country="Vietnam" data-lang-name="Tiếng Việt"><span class="flag" aria-hidden="true">🇻🇳</span><span class="lang-name">Tiếng Việt</span></button>
+      <button type="button" class="lang-btn" data-country="United Kingdom" data-lang-name="English"><span class="flag" aria-hidden="true">🇬🇧</span><span class="lang-name">English</span></button>
+      <button type="button" class="lang-btn" data-country="Indonesia" data-lang-name="Bahasa Indonesia"><span class="flag" aria-hidden="true">🇮🇩</span><span class="lang-name">Bahasa Indonesia</span></button>
+      <button type="button" class="lang-btn" data-country="United States" data-lang-name="English"><span class="flag" aria-hidden="true">🇺🇸</span><span class="lang-name">English</span></button>
+      <button type="button" class="lang-btn" data-country="Canada" data-lang-name="English"><span class="flag" aria-hidden="true">🇨🇦</span><span class="lang-name">English</span></button>
+      <button type="button" class="lang-btn" data-country="Netherlands" data-lang-name="Nederlands"><span class="flag" aria-hidden="true">🇳🇱</span><span class="lang-name">Nederlands</span></button>
+      <button type="button" class="lang-btn" data-country="Turkey" data-lang-name="Türkçe"><span class="flag" aria-hidden="true">🇹🇷</span><span class="lang-name">Türkçe</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 能力数据与认证（示例数据） ============ -->
+<section class="section">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-kicker">Capability &amp; Trust</span>
+      <h2 class="sec-title">Numbers That Matter</h2>
+      <p class="sec-sub">Capability snapshot. All figures below are sample placeholders and must be replaced with verified store data. <span class="zh">能力快照。以下数据均为示例占位，需替换为经核实的店铺真实数据。</span></p>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-num">10+</div><div class="stat-en">Years Forged Wheel Sourcing</div><div class="stat-zh zh">锻造轮毂供应链经验（示例）</div></div>
+      <div class="stat-card"><div class="stat-num">30+</div><div class="stat-en">Export Countries</div><div class="stat-zh zh">出口国家（示例）</div></div>
+      <div class="stat-card"><div class="stat-num">200+</div><div class="stat-en">Custom Designs Completed</div><div class="stat-zh zh">已完成定制款型（示例）</div></div>
+      <div class="stat-card"><div class="stat-num">4.8/5</div><div class="stat-en">Buyer Rating</div><div class="stat-zh zh">买家评分（示例）</div></div>
+    </div>
+    <p class="stats-foot">* Sample figures for layout demonstration only — sync with Alibaba store backend before publishing. <span class="zh">* 仅为版式演示的示例数据，上线前请与国际站后台数据核对一致。</span></p>
+  </div>
+</section>
+
+<!-- ============ 产品分类 ============ -->
+<section class="section" id="categories">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-kicker">Categories</span>
+      <h2 class="sec-title">Shop by <em>Category</em></h2>
+      <p class="sec-sub">Organized by structure and vehicle use. Click a card to open its category product list. <span class="zh">按结构与车型用途分类，点击卡片将进入对应 category 产品列表。</span></p>
+    </div>
+    <div class="cat-grid">
+      <div class="cat-card" role="button" tabindex="0" data-cat="monoblock" data-cat-name="Monoblock"><div class="cat-thumb"><img src="汽配店铺参考/img/qzc-category.jpg" alt="Monoblock forged wheels"></div><div class="cat-body"><b>Monoblock</b><span>单片锻造轮毂</span><div class="cat-go">View Category →</div></div></div>
+      <div class="cat-card" role="button" tabindex="0" data-cat="multi" data-cat-name="2-Piece / 3-Piece"><div class="cat-thumb"><img src="汽配店铺参考/img/bw-hero.png" alt="Multi-piece forged wheels"></div><div class="cat-body"><b>2-Piece / 3-Piece</b><span>双片 / 三片锻造轮毂</span><div class="cat-go">View Category →</div></div></div>
+      <div class="cat-card" role="button" tabindex="0" data-cat="jdm" data-cat-name="JDM Style"><div class="cat-thumb"><img src="汽配店铺参考/img/viaol-jdm.png" alt="JDM style wheels"></div><div class="cat-body"><b>JDM Style</b><span>JDM 风格轮毂</span><div class="cat-go">View Category →</div></div></div>
+      <div class="cat-card" role="button" tabindex="0" data-cat="offroad" data-cat-name="SUV / Off-Road"><div class="cat-thumb"><img src="汽配店铺参考/img/cshymy-category.jpg" alt="SUV and off-road wheels"></div><div class="cat-body"><b>SUV / Off-Road</b><span>SUV / 越野锻造轮毂</span><div class="cat-go">View Category →</div></div></div>
+      <div class="cat-card" role="button" tabindex="0" data-cat="luxury" data-cat-name="Luxury &amp; Performance"><div class="cat-thumb"><img src="汽配店铺参考/img/viaol-hero.png" alt="Luxury performance wheels"></div><div class="cat-body"><b>Luxury &amp; Performance</b><span>豪华与性能轮毂</span><div class="cat-go">View Category →</div></div></div>
+      <div class="cat-card" role="button" tabindex="0" data-cat="multi" data-cat-name="Custom Finish &amp; Carbon"><div class="cat-thumb"><img src="汽配店铺参考/img/bw-categories.jpg" alt="Custom finish programs"></div><div class="cat-body"><b>Custom Finish &amp; Carbon</b><span>定制工艺 / 碳纤维系列</span><div class="cat-go">View Category →</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 主推橱窗 / 热销产品 ============ -->
+<section class="section tint" id="products">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-kicker">Featured Products</span>
+      <h2 class="sec-title">Best Sellers &amp; <em>New Arrivals</em></h2>
+      <p class="sec-sub">Prices are sample ranges for layout demonstration. <span class="zh">价格为版式演示的示例区间。</span></p>
+    </div>
+    <div class="filter-pills" id="filterPills">
+      <button class="pill active" data-cat="all">All 全部</button>
+      <button class="pill" data-cat="monoblock">Monoblock</button>
+      <button class="pill" data-cat="multi">Multi-Piece</button>
+      <button class="pill" data-cat="jdm">JDM</button>
+      <button class="pill" data-cat="offroad">Off-Road</button>
+      <button class="pill" data-cat="luxury">Luxury</button>
+    </div>
+    <div class="product-grid" id="productGrid"></div>
+    <p class="no-result" id="noResult">No products match your search. <span class="zh">没有匹配的产品。</span></p>
+  </div>
+</section>
+
+<!-- ============ 公司介绍 ============ -->
+<section class="section" id="company">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-kicker">Company Profile</span>
+      <h2 class="sec-title">Who We Are</h2>
+    </div>
+    <div class="company-grid">
+      <div class="company-text">
+        <p>HillEvo focuses on the sourcing and supply of custom forged wheels for distributors, brands, tuning shops and performance projects worldwide. We work with qualified manufacturing partners on engineering, CNC machining, finishing and quality inspection, and manage the export process end to end.</p>
+        <p class="zh">HillEvo 专注定制锻造轮毂的供应链服务，面向全球经销商、品牌方、改装店与性能项目。我们与具备资质的制造伙伴协同完成工程、CNC 加工、表面处理与质检，并全程管理出口交付。</p>
+        <p>Positioning note: this mockup describes a trading / sourcing supplier profile. Factory photos and workshop claims should only be added with the real partner's authorization.</p>
+        <p class="zh">定位说明：本效果稿按贸易商 / 供应链服务商定位撰写；工厂实景与车间描述须获得真实合作方授权后再补充。</p>
+        <div class="company-checks">
+          <div>Global Export Support<br><span class="zh">全球出口支持</span></div>
+          <div>OEM / ODM &amp; Private Label<br><span class="zh">OEM / ODM 与白标定制</span></div>
+          <div>Sample Order Available<br><span class="zh">支持样品订单</span></div>
+          <div>Pre-Shipment QC Media<br><span class="zh">发货前质检影像</span></div>
+          <div>Custom Packaging<br><span class="zh">定制包装</span></div>
+          <div>Trade Assurance (Demo)<br><span class="zh">信保订单（演示）</span></div>
+        </div>
+      </div>
+      <div class="company-visual" id="companyCarousel">
+        <div class="cv-slides">
+          <div class="cv-slide active">
+            <img src="汽配店铺参考/img/qzc-spec.jpg" alt="Forged wheel finish reference">
+            <div class="cv-cap"><b>Reference Gallery · 参考图集</b><span>产品与工艺参考示意图（参考素材复用），非 HillEvo 自有工厂实拍 · Reference image only, not HillEvo factory photo</span></div>
+          </div>
+          <div class="cv-slide">
+            <img src="汽配店铺参考/img/lzt-lzt1113.jpg" alt="Wheel detail reference">
+            <div class="cv-cap"><b>Reference Gallery · 参考图集</b><span>轮毂细节参考示意图（参考素材复用），非 HillEvo 自有工厂实拍 · Reference image only, not HillEvo factory photo</span></div>
+          </div>
+          <div class="cv-slide">
+            <img src="汽配店铺参考/img/cshymy-process.jpg" alt="Wheel process reference">
+            <div class="cv-cap"><b>Reference Gallery · 参考图集</b><span>工艺流程参考示意图（参考素材复用），非 HillEvo 自有工厂实拍 · Reference image only, not HillEvo factory photo</span></div>
+          </div>
+        </div>
+        <button class="cv-arrow prev" id="cvPrev" type="button" aria-label="Previous image">‹</button>
+        <button class="cv-arrow next" id="cvNext" type="button" aria-label="Next image">›</button>
+        <div class="cv-dots" id="cvDots"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 视差品牌带（滚动视差演示） ============ -->
+<section class="parallax-band" id="parallax">
+  <div class="parallax-inner">
+    <div class="parallax-eyebrow">Scroll Parallax · 滚动视差演示</div>
+    <h2>Forged for the <em>Road</em></h2>
+    <p>One partner for design, production, inspection and export — from a single sample set to full container programs.</p>
+    <p class="zh">从单套样品到整柜项目，设计、生产、质检与出口的一站式伙伴。</p>
+    <div class="parallax-actions">
+      <button class="btn btn-primary" onclick="document.getElementById('inquiry').scrollIntoView({behavior:'smooth'})">Send Your Inquiry <span class="zh">立即询盘</span></button>
+      <button class="btn btn-ghost" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">View Products <span class="zh">查看产品</span></button>
+    </div>
+    <div class="parallax-note">Demo note: parallax is a mockup enhancement. Alibaba custom-module limits may require a static background fallback when publishing. <span class="zh">演示说明：视差为本效果稿增强效果；国际站自定义模块可能受限，上线时需保留静态背景回退。</span></div>
+  </div>
+</section>
+
+<!-- ============ OEM/ODM 流程 ============ -->
+<section class="section tint" id="process">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-kicker">OEM / ODM Process</span>
+      <h2 class="sec-title">From Requirements to <em>Delivery</em></h2>
+      <p class="sec-sub">A predictable six-step path for every custom order. <span class="zh">每个定制订单都可预期的六步路径。</span></p>
+    </div>
+    <div class="process-grid">
+      <div class="step"><div class="n">1</div><b>Requirements</b><span class="zh">需求沟通</span><small>Vehicle, size, PCD, ET, load, finish and quantity. 车型、参数、载重、工艺和数量。</small></div>
+      <div class="step"><div class="n">2</div><b>Design &amp; Fitment</b><span class="zh">设计与适配</span><small>Rendering, brake clearance and engineering confirmation. 效果图、刹车空间与工程确认。</small></div>
+      <div class="step"><div class="n">3</div><b>Quote &amp; Sample</b><span class="zh">报价与样品</span><small>Price, tooling, sample cost and schedule. 价格、打样费用与周期。</small></div>
+      <div class="step"><div class="n">4</div><b>Production</b><span class="zh">生产加工</span><small>Forging, CNC, machining, polishing and coating. 锻造、CNC、机加工、抛光与涂装。</small></div>
+      <div class="step"><div class="n">5</div><b>QC &amp; Packing</b><span class="zh">质检包装</span><small>Dimension, appearance, balance and export packing. 尺寸、外观、动平衡与出口包装。</small></div>
+      <div class="step"><div class="n">6</div><b>Shipping &amp; Service</b><span class="zh">物流售后</span><small>Documents, tracking and after-sales support. 单据、追踪与售后支持。</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 工厂 / 质检能力 ============ -->
+<section class="section">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-kicker">Supply Capability</span>
+      <h2 class="sec-title">Workshop &amp; Quality Control</h2>
+      <p class="sec-sub">Photo slots are placeholders — real factory imagery must come from the actual manufacturing partner with authorization. <span class="zh">图片为占位框，工厂实景须经真实合作方授权后替换。</span></p>
+    </div>
+    <div class="factory-grid">
+      <div class="photo-placeholder-grid">
+        <div class="photo-slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/></svg>Workshop · 车间<br>Photo TBD 待提供</div>
+        <div class="photo-slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>CNC · 加工<br>Photo TBD 待提供</div>
+        <div class="photo-slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7a5 5 0 0 1 5 5"/></svg>Polishing · 抛光<br>Photo TBD 待提供</div>
+        <div class="photo-slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 20V9l4 3V9l4 3V9l4 3V9l4 3v8"/></svg>Coating · 喷涂<br>Photo TBD 待提供</div>
+        <div class="photo-slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 21V9l9-5 9 5v12M7 21v-8h10v8"/></svg>Warehouse · 成品仓<br>Photo TBD 待提供</div>
+        <div class="photo-slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 7h13v10H2zM15 10h4l3 3v4h-7z"/><circle cx="6" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/></svg>Loading · 装柜<br>Photo TBD 待提供</div>
+      </div>
+      <div class="qc-panel">
+        <h4>Inspection Checklist · 质检清单</h4>
+        <div class="qc-item"><span class="tick">✓</span><div><b>Dimension Check · 尺寸检测</b><span>Size, PCD, center bore and offset against confirmed data. 尺寸、孔距、中心孔、偏距按确认参数核对。</span></div></div>
+        <div class="qc-item"><span class="tick">✓</span><div><b>Appearance Check · 外观检测</b><span>Coating, polishing, scratches and color difference. 涂装、抛光、划伤与色差。</span></div></div>
+        <div class="qc-item"><span class="tick">✓</span><div><b>Balance / Runout · 动平衡与跳动</b><span>Per actual capability of the production line. 按产线实际能力执行。</span></div></div>
+        <div class="qc-item"><span class="tick">✓</span><div><b>Pre-shipment Media · 发货前影像</b><span>Photos or video confirmation before dispatch. 发货前照片或视频确认。</span></div></div>
+        <div class="qc-item"><span class="tick">✓</span><div><b>Export Packaging · 出口包装</b><span>Carton, foam, pallet or wooden case. 纸箱、泡棉、托盘或木箱。</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 证书（结构占位） ============ -->
+<section class="section tint" id="certificates">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-kicker">Certifications</span>
+      <h2 class="sec-title">Quality Credentials</h2>
+      <p class="sec-sub">Structure placeholders only — certificates such as TÜV, ISO, VIA or DOT may be shown only when real, valid and authorized. No certificate is claimed here. <span class="zh">仅展示版式结构；TÜV、ISO、VIA、DOT 等证书须真实、有效且获授权后方可展示，本稿不作任何宣称。</span></p>
+    </div>
+    <div class="cert-grid">
+      <div class="cert-card"><b>TÜV</b><span>Certificate pending · 证书待提供</span></div>
+      <div class="cert-card"><b>ISO 9001</b><span>Certificate pending · 证书待提供</span></div>
+      <div class="cert-card"><b>VIA / JWL</b><span>Certificate pending · 证书待提供</span></div>
+      <div class="cert-card"><b>DOT</b><span>Certificate pending · 证书待提供</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 展会（结构占位） ============ -->
+<section class="section">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-kicker">Trade Shows</span>
+      <h2 class="sec-title">Meet Us at Exhibitions</h2>
+      <p class="sec-sub">Placeholder slots — real exhibition photos and records will be added once available. <span class="zh">占位展示，真实参展照片与记录待提供后替换。</span></p>
+    </div>
+    <div class="expo-grid">
+      <div class="expo-card"><b>SEMA Show</b><span>Expo photo pending · 展会照片待提供</span></div>
+      <div class="expo-card"><b>Canton Fair</b><span>Expo photo pending · 展会照片待提供</span></div>
+      <div class="expo-card"><b>Automechanika</b><span>Expo photo pending · 展会照片待提供</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 客户评价（演示） ============ -->
+<section class="section tint" id="reviews">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-kicker">Buyer Feedback</span>
+      <h2 class="sec-title">What Buyers Say</h2>
+      <p class="sec-sub">Demonstration reviews for layout only — not real buyer endorsements. <span class="zh">以下评价为版式演示内容，非真实买家背书。</span></p>
+    </div>
+    <div class="review-grid">
+      <div class="rating-card">
+        <div class="rating-score">4.8/5</div>
+        <div class="rating-stars">★★★★★</div>
+        <div class="rlabel">Sample rating · 示例评分<br>X reviews · 条评价 (演示)</div>
+      </div>
+      <div class="review-list">
+        <div class="review-card">
+          <div class="review-head"><span class="review-avatar">J</span><b>Distributor, US (演示)</b><span class="stars">★★★★★</span></div>
+          <div class="review-body">“Fitment was confirmed before production, and the finish matched the approved rendering.”<span class="zh">“生产前确认了参数，工艺效果和确认图一致。”（演示）</span></div>
+        </div>
+        <div class="review-card">
+          <div class="review-head"><span class="review-avatar">M</span><b>Brand Owner, AU (演示)</b><span class="stars">★★★★★</span></div>
+          <div class="review-body">“Good communication on custom center caps and branded packaging.”<span class="zh">“在定制中心盖和品牌包装方面沟通顺畅。”（演示）</span></div>
+        </div>
+        <div class="review-card">
+          <div class="review-head"><span class="review-avatar">K</span><b>Tuning Shop, DE (演示)</b><span class="stars">★★★★☆</span></div>
+          <div class="review-body">“Sample order arrived well packed; bulk order followed the same quality.”<span class="zh">“样品包装完好，大货保持了同样的品质。”（演示）</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 优势总结 ============ -->
+<section class="section">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-kicker">Why Choose Us</span>
+      <h2 class="sec-title">Advantages at a <em>Glance</em></h2>
+    </div>
+    <div class="adv-grid">
+      <div class="adv-card"><b>Full Customization</b><span>Structure, size, offset, finish, logo, cap and packaging. 结构、尺寸、偏距、工艺、Logo、盖子与包装。</span></div>
+      <div class="adv-card"><b>Low MOQ Options</b><span>Sample and small-batch orders on selected designs. 部分款式支持样品与小批量订单。</span></div>
+      <div class="adv-card"><b>Fitment Guidance</b><span>Engineering and brake-clearance confirmation before production. 生产前工程与刹车空间确认。</span></div>
+      <div class="adv-card"><b>Strict QC Process</b><span>Dimension, appearance and balance checks with pre-shipment media. 尺寸、外观、动平衡检测与发货前影像。</span></div>
+      <div class="adv-card"><b>Export Packaging</b><span>Carton, foam, pallet or wooden case per destination. 按目的港选用纸箱、泡棉、托盘或木箱。</span></div>
+      <div class="adv-card"><b>Responsive Service</b><span>Fast replies and clear schedules for every order. 快速响应与清晰交期。</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 联系方式 ============ -->
+<section class="section tint" id="contact">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-kicker">Contact</span>
+      <h2 class="sec-title">Talk to a Real Person</h2>
+      <p class="sec-sub">Avatar is an AI-generated sample image; contact details are demo placeholders. <span class="zh">头像为 AI 生成示意图片，联系方式为演示占位。</span></p>
+    </div>
+    <div class="contact-grid">
+      <div class="person-card">
+        <img class="person-avatar" src="assets/sales-manager.jpg" alt="Sales contact (AI sample avatar)">
+        <div class="person-name">Sales Team (演示)</div>
+        <div class="person-role">Overseas Sales · 海外销售</div>
+        <div class="person-meta">
+          AI 示意头像 · 演示联系人<br>
+          WhatsApp: +00 000 0000 0000 (示例)<br>
+          sales@hillevo-demo.com (示例)
+        </div>
+        <div class="person-actions">
+          <a class="wa-btn" href="#inquiry" onclick="event.preventDefault();document.getElementById('inquiry').scrollIntoView({behavior:'smooth'})">WhatsApp (演示)</a>
+        </div>
+      </div>
+      <div class="contact-quick">
+        <div class="quick-card" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+          <div><b>Order Ready-Made</b><span>下单现成款式</span></div>
+          <span>Browse best sellers and sample orders → 浏览热销与样品订单 →</span>
+        </div>
+        <div class="quick-card" onclick="document.getElementById('process').scrollIntoView({behavior:'smooth'})">
+          <div><b>OEM / ODM Process</b><span>定制流程说明</span></div>
+          <span>See how custom orders move from specs to delivery → 了解从参数到交付的六步流程 →</span>
+        </div>
+        <div class="quick-card wide" style="border-color:rgba(195,170,118,.45)" onclick="document.getElementById('inquiry').scrollIntoView({behavior:'smooth'})">
+          <div><b>Send an Inquiry</b><span>发起询盘</span></div>
+          <span>Custom project, OEM/ODM or bulk order — tell us your needs → 定制项目、OEM/ODM 或批量订单 →</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section" id="faq">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-kicker">FAQ</span>
+      <h2 class="sec-title">Frequently Asked Questions</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item open"><button class="faq-q" type="button">MOQ · 最小起订量<span class="icon">+</span></button><div class="faq-a"><p>Selected designs can start from 1–4 pieces; OEM bulk orders have higher MOQ. 部分款式 1–4 件起，OEM 批量订单另议。</p></div></div>
+      <div class="faq-item"><button class="faq-q" type="button">Lead Time · 生产周期<span class="icon">+</span></button><div class="faq-a"><p>Samples and bulk production time depend on structure, finish and quantity. 样品和大货周期取决于结构、工艺和数量。</p></div></div>
+      <div class="faq-item"><button class="faq-q" type="button">Custom Data · 定制参数<span class="icon">+</span></button><div class="faq-a"><p>Size, PCD, CB, ET, load rating, finish, logo, cap and packaging. 尺寸、孔距、中心孔、偏距、载重、颜色、Logo、盖子和包装。</p></div></div>
+      <div class="faq-item"><button class="faq-q" type="button">Drawings · 图纸确认<span class="icon">+</span></button><div class="faq-a"><p>Rendering or engineering confirmation is provided before production. 生产前提供效果图或工程确认。</p></div></div>
+      <div class="faq-item"><button class="faq-q" type="button">Payment &amp; Shipping · 付款物流<span class="icon">+</span></button><div class="faq-a"><p>Trade Assurance, T/T and agreed shipping methods (demo). 支持信保、T/T 及约定物流方式（演示）。</p></div></div>
+      <div class="faq-item"><button class="faq-q" type="button">After-Sales · 售后规则<span class="icon">+</span></button><div class="faq-a"><p>Issues are evaluated based on confirmed data, inspection evidence and the order agreement. 按确认参数、质检凭证与合同约定处理。</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 最终询盘表单 ============ -->
+<section class="section tint" id="inquiry">
+  <div class="container">
+    <div class="inquiry-wrap">
+      <div class="inquiry-left">
+        <h3>Send Your Wheel Specifications for a Fast Quote</h3>
+        <span class="zh">提交轮毂参数，快速获取报价</span>
+        <div class="spec-list">
+          <div><b>Vehicle Model · 车型</b><span>Year, make, model / 年份、品牌、车型</span></div>
+          <div><b>Size · 尺寸</b><span>Diameter and width / 直径与宽度</span></div>
+          <div><b>PCD / CB / ET</b><span>Bolt pattern, center bore, offset / 孔距、中心孔、偏距</span></div>
+          <div><b>Quantity · 数量</b><span>Sample or bulk order / 样品或批量</span></div>
+          <div><b>Construction · 结构</b><span>Monoblock, 2-piece, 3-piece / 单片、双片、三片</span></div>
+          <div><b>Finish &amp; Logo · 工艺标识</b><span>Color, machining, cap, packaging / 颜色、机加工、盖、包装</span></div>
+        </div>
+      </div>
+      <div class="form-card">
+        <div class="form-grid">
+          <input type="text" id="qName" placeholder="Name · 姓名">
+          <input type="text" id="qCompany" placeholder="Company · 公司">
+          <input type="text" id="qCountry" placeholder="Country · 国家">
+          <input type="text" id="qEmail" placeholder="Email / WhatsApp">
+          <textarea class="full" id="qMessage" placeholder="Vehicle and wheel requirements · 车型与轮毂需求（尺寸、孔距、偏距、数量、工艺等）"></textarea>
+        </div>
+        <p class="form-note">Demo form: nothing is sent to any server. 演示表单：信息不会被发送到任何服务器。</p>
+        <div class="form-msg" id="formMsg"></div>
+        <div class="hero-actions" style="margin-top:16px">
+          <button class="btn btn-primary" id="sendInquiry">Send Inquiry · 发送询盘</button>
+          <button class="btn btn-ghost" type="button" id="clearInquiry">Clear · 清空</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Footer ============ -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <span class="brand-mark"><svg viewBox="0 0 240 200" xmlns="http://www.w3.org/2000/svg"><path fill="#C3AA76" d="M24 152 96 30 130 88 106 94 96 77 52 152Z M64 170C99 111 149 77 216 66C160 96 120 130 100 170Z"/></svg></span>
+          <span class="brand-word"><svg viewBox="0 0 209.58 70" xmlns="http://www.w3.org/2000/svg"><g transform="translate(5 5) scale(0.5454545454545454) translate(0 26)" fill="#DC2028" stroke="#C3AA76" stroke-width="1.5" stroke-linejoin="round" paint-order="stroke fill"><text x="0" y="60" font-family="Arial Black, Helvetica Neue, sans-serif" font-weight="900" font-size="78" letter-spacing="-3">HILL</text></g><g transform="translate(111.68 5) scale(0.5454545454545454) translate(0 26)" fill="#C3AA76" stroke="#DC2028" stroke-width="1.5" stroke-linejoin="round" paint-order="stroke fill"><text x="0" y="60" font-family="Arial Black, Helvetica Neue, sans-serif" font-weight="900" font-size="78" letter-spacing="-3">EVO</text></g></svg></span>
+        </div>
+        <p>Custom Forged Wheels — Alibaba International Station storefront mockup. 定制锻造轮毂 · 国际站店铺装修效果稿。</p>
+      </div>
+      <div class="foot-col">
+        <h5>Quick Links</h5>
+        <ul>
+          <li><a href="#categories">Categories</a></li>
+          <li><a href="#products">Products</a></li>
+          <li><a href="#company">Company Profile</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h5>Store</h5>
+        <ul>
+          <li><a href="#inquiry">Send Inquiry</a></li>
+          <li><a href="#process">OEM / ODM Process</a></li>
+          <li><a href="#certificates">Certifications</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-note">
+      <b>演示与合规说明 / Demo &amp; Compliance Notes:</b><br>
+      1. 本页面为装修效果稿（mockup），不能直接作为国际站后台装修包上传；页面内的平台栏、认证标识、信保、评分与年限均为演示结构。<br>
+      2. 示例数据（年限、产能、评分、价格区间、联系方式）集中在页面底部脚本的 CONFIG 对象与对应文案中，替换真实数据时请同步修改。<br>
+      3. 证书、展会与买家评价均为版式占位或演示内容，未宣称任何真实认证、参展记录或买家背书；工厂实景图须由真实合作方授权后补充。<br>
+      4. 产品图与首屏图为参考素材复用，仅作效果展示；正式上线前请替换为 HillEvo 自有产品摄影。<br>
+      5. 询盘表单为本地交互演示，提交不会发送任何数据。
+    </div>
+  </div>
+</footer>
+
+<!-- ============ 底部常驻询盘浮层 ============ -->
+<div class="float-bar" id="floatBar">
+  <div class="container">
+    <div class="float-text">
+      <b>Ready to get a quote? <span class="zh">准备获取报价？</span></b>
+      <span>Custom forged wheels for your project · 为您的项目定制锻造轮毂</span>
+    </div>
+    <button class="btn btn-primary" onclick="document.getElementById('inquiry').scrollIntoView({behavior:'smooth'})">Send your Inquiry <span class="zh">发送询盘</span></button>
+    <button class="float-close" id="floatClose" aria-label="Close">✕</button>
+  </div>
+</div>
+
+<!-- ============ 演示提示 Toast ============ -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ================================================================
+   HillEvo 国际站店铺效果稿 — 本地交互脚本
+   CONFIG：示例数据集中在此，替换真实信息时修改这里即可
+================================================================ */
+const CONFIG = {
+  storeName: 'HillEvo',
+  supplierTagline: 'Custom Forged Wheel Supplier 定制锻造轮毂供应商',
+  yearsOnAlibaba: 'X years (示例)',
+  location: 'Sample City, China (示例)',
+  contact: {
+    person: 'Sales Team (演示)',
+    role: 'Overseas Sales · 海外销售',
+    whatsapp: '+00 000 0000 0000 (示例)',
+    email: 'sales@hillevo-demo.com (示例)',
+    avatar: 'assets/sales-manager.jpg'
+  },
+  stats: [
+    { num: '10+', en: 'Years Forged Wheel Sourcing', zh: '锻造轮毂供应链经验（示例）' },
+    { num: '30+', en: 'Export Countries', zh: '出口国家（示例）' },
+    { num: '200+', en: 'Custom Designs Completed', zh: '已完成定制款型（示例）' },
+    { num: '4.8/5', en: 'Buyer Rating', zh: '买家评分（示例）' }
+  ],
+  products: [
+    { name: 'Deep Concave Monoblock Forged Wheels', zh: '深凹单片锻造轮毂', cat: 'monoblock', img: '汽配店铺参考/img/qzc-category.jpg', price: '$180–320', moq: 'MOQ 4 pcs', tag: 'Best Seller', tagGold: false },
+    { name: '2-Piece Brushed Silver Forged Wheels', zh: '双片拉丝银锻造轮毂', cat: 'multi', img: '汽配店铺参考/img/lzt-lzt1113.jpg', price: '$260–480', moq: 'MOQ 4 pcs', tag: 'Hot', tagGold: false },
+    { name: 'JDM Deep Lip Forged Wheels · Bronze', zh: 'JDM 深唇锻造轮毂 · 古铜', cat: 'jdm', img: '汽配店铺参考/img/viaol-jdm.png', price: '$220–420', moq: 'MOQ 4 pcs', tag: 'Best Seller', tagGold: false },
+    { name: 'SUV Off-Road Forged Wheels', zh: 'SUV 越野锻造轮毂', cat: 'offroad', img: '汽配店铺参考/img/cshymy-category.jpg', price: '$200–400', moq: 'MOQ 4 pcs', tag: 'New', tagGold: true },
+    { name: 'Luxury Sports Monoblock Series', zh: '豪华运动单片系列', cat: 'luxury', img: '汽配店铺参考/img/viaol-hero.png', price: '$300–600', moq: 'MOQ 2 pcs', tag: 'Hot', tagGold: false },
+    { name: '3-Piece Custom Finish Program', zh: '三片定制工艺系列', cat: 'multi', img: '汽配店铺参考/img/bw-hero.png', price: 'Quote 报价', moq: 'Bulk 批量', tag: 'New', tagGold: true },
+    { name: 'Carbon & Multi-Piece OEM Program', zh: '碳纤维 / 多片 OEM 系列', cat: 'multi', img: '汽配店铺参考/img/bw-categories.jpg', price: 'Quote 报价', moq: 'Bulk 批量', tag: 'OEM', tagGold: true },
+    { name: 'Performance Mountain Series', zh: '性能山路系列', cat: 'luxury', img: '汽配店铺参考/img/lzt-banner.jpg', price: '$260–520', moq: 'MOQ 4 pcs', tag: 'Hot', tagGold: false }
+  ]
+};
+
+/* ---------- 演示提示 Toast ---------- */
+let toastTimer = null;
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+}
+
+/* ---------- 渲染产品 ---------- */
+const grid = document.getElementById('productGrid');
+const noResult = document.getElementById('noResult');
+let activeCat = 'all';
+let searchTerm = '';
+
+function renderProducts() {
+  const list = CONFIG.products.filter(p =>
+    (activeCat === 'all' || p.cat === activeCat) &&
+    (searchTerm === '' || (p.name + ' ' + p.zh).toLowerCase().includes(searchTerm))
+  );
+  grid.innerHTML = list.map(p => `
+    <div class="product-card" role="button" tabindex="0" data-product="${p.name}">
+      <div class="product-img">
+        <img src="${p.img}" alt="${p.name}" loading="lazy">
+        <span class="product-tag${p.tagGold ? ' gold' : ''}">${p.tag}</span>
+      </div>
+      <div class="product-body">
+        <div class="product-name">${p.name}</div>
+        <div class="product-name-zh zh">${p.zh} · 示例产品</div>
+        <div class="price-row"><span class="price">${p.price}</span><span class="moq">${p.moq}</span></div>
+        <div class="product-go">View Details →</div>
+      </div>
+    </div>`).join('');
+  noResult.style.display = list.length ? 'none' : 'block';
+}
+renderProducts();
+
+/* 整卡点击 -> 演示提示跳转商品详情页 */
+grid.addEventListener('click', e => {
+  const card = e.target.closest('.product-card');
+  if (!card) return;
+  showToast(`演示提示：将跳转到商品详情页 · ${card.dataset.product}`);
+});
+grid.addEventListener('keydown', e => {
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  const card = e.target.closest('.product-card');
+  if (!card) return;
+  e.preventDefault();
+  showToast(`演示提示：将跳转到商品详情页 · ${card.dataset.product}`);
+});
+
+/* ---------- 筛选 ---------- */
+document.getElementById('filterPills').addEventListener('click', e => {
+  const pill = e.target.closest('.pill');
+  if (!pill) return;
+  document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+  pill.classList.add('active');
+  activeCat = pill.dataset.cat;
+  renderProducts();
+});
+document.querySelectorAll('.cat-card').forEach(card => {
+  const open = () => showToast(`演示提示：将进入「${card.dataset.catName}」category 产品列表`);
+  card.addEventListener('click', open);
+  card.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    e.preventDefault();
+    open();
+  });
+});
+
+/* ---------- 搜索 ---------- */
+const searchInput = document.getElementById('searchInput');
+function doSearch() {
+  searchTerm = searchInput.value.trim().toLowerCase();
+  if (searchTerm) document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+  renderProducts();
+}
+document.getElementById('searchBtn').addEventListener('click', doSearch);
+searchInput.addEventListener('keydown', e => { if (e.key === 'Enter') doSearch(); });
+
+/* ---------- Hero 轮播 ---------- */
+const slides = document.querySelectorAll('.hero-slide');
+const dotsWrap = document.getElementById('heroDots');
+let cur = 0, timer = null;
+slides.forEach((_, i) => {
+  const d = document.createElement('button');
+  d.setAttribute('aria-label', 'Slide ' + (i + 1));
+  if (i === 0) d.classList.add('active');
+  d.addEventListener('click', () => { goTo(i); restart(); });
+  dotsWrap.appendChild(d);
+});
+function goTo(i) {
+  cur = (i + slides.length) % slides.length;
+  slides.forEach((s, k) => s.classList.toggle('active', k === cur));
+  dotsWrap.querySelectorAll('button').forEach((d, k) => d.classList.toggle('active', k === cur));
+}
+function restart() { clearInterval(timer); timer = setInterval(() => goTo(cur + 1), 6000); }
+document.getElementById('heroPrev').addEventListener('click', () => { goTo(cur - 1); restart(); });
+document.getElementById('heroNext').addEventListener('click', () => { goTo(cur + 1); restart(); });
+restart();
+
+/* ---------- FAQ 折叠 ---------- */
+document.querySelectorAll('.faq-item').forEach(item => {
+  const q = item.querySelector('.faq-q');
+  const a = item.querySelector('.faq-a');
+  if (item.classList.contains('open')) a.style.maxHeight = a.scrollHeight + 'px';
+  q.addEventListener('click', () => {
+    const open = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => {
+      i.classList.remove('open');
+      i.querySelector('.faq-a').style.maxHeight = null;
+    });
+    if (!open) {
+      item.classList.add('open');
+      a.style.maxHeight = a.scrollHeight + 'px';
+    }
+  });
+});
+
+/* ---------- 询盘表单（本地演示） ---------- */
+const formMsg = document.getElementById('formMsg');
+document.getElementById('sendInquiry').addEventListener('click', () => {
+  const name = document.getElementById('qName').value.trim();
+  const email = document.getElementById('qEmail').value.trim();
+  const msg = document.getElementById('qMessage').value.trim();
+  if (!name || !email || !msg) {
+    formMsg.classList.add('show');
+    formMsg.innerHTML = '⚠ Please fill in Name, Email/WhatsApp and requirements. 请填写姓名、联系方式和需求内容。';
+    return;
+  }
+  formMsg.classList.add('show');
+  formMsg.innerHTML = '✓ <b>Demo only — nothing was sent.</b> 本页面为装修效果稿演示，您的询盘信息未发送至任何服务器。正式上线后，此处将接入国际站询盘功能。';
+});
+document.getElementById('clearInquiry').addEventListener('click', () => {
+  ['qName', 'qCompany', 'qCountry', 'qEmail', 'qMessage'].forEach(id => document.getElementById(id).value = '');
+  formMsg.classList.remove('show');
+});
+
+/* ---------- 底部常驻浮层 ---------- */
+const floatBar = document.getElementById('floatBar');
+let floatDismissed = false;
+window.addEventListener('scroll', () => {
+  if (!floatDismissed) floatBar.classList.toggle('show', window.scrollY > 560);
+});
+document.getElementById('floatClose').addEventListener('click', () => {
+  floatDismissed = true;
+  floatBar.classList.remove('show');
+});
+
+/* ---------- 主题配色测试（Theme 下拉） ---------- */
+const themeToggle = document.getElementById('themeToggle');
+const themePanel = document.getElementById('themePanel');
+const themeOptions = themePanel.querySelectorAll('.theme-option');
+function setThemePanel(open) {
+  themePanel.classList.toggle('open', open);
+  themeToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+themeToggle.addEventListener('click', e => {
+  e.stopPropagation();
+  setThemePanel(!themePanel.classList.contains('open'));
+});
+themeOptions.forEach(opt => {
+  opt.addEventListener('click', () => {
+    const value = opt.dataset.themeValue;
+    if (value === 'gold') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', value);
+    themeOptions.forEach(o => {
+      const active = o === opt;
+      o.classList.toggle('active', active);
+      o.setAttribute('aria-checked', active ? 'true' : 'false');
+    });
+    setThemePanel(false);
+    showToast(`Theme 已切换为「${opt.querySelector('b').textContent}」（演示）`);
+  });
+});
+document.addEventListener('click', e => {
+  if (!e.target.closest('.theme-picker')) setThemePanel(false);
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') setThemePanel(false);
+});
+
+/* ---------- 多语言按钮（仅演示提示） ---------- */
+document.querySelectorAll('.lang-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    showToast(`演示提示：将切换至 ${btn.dataset.country} · ${btn.dataset.langName} 语言站点（效果稿不实际切换语言）`);
+  });
+});
+
+/* ---------- 公司介绍轮播图 ---------- */
+const cvSlides = document.querySelectorAll('.cv-slide');
+const cvDots = document.getElementById('cvDots');
+let cvCur = 0, cvTimer = null;
+cvSlides.forEach((_, i) => {
+  const d = document.createElement('button');
+  d.type = 'button';
+  d.setAttribute('aria-label', 'Image ' + (i + 1));
+  if (i === 0) d.classList.add('active');
+  d.addEventListener('click', () => { cvGoTo(i); cvRestart(); });
+  cvDots.appendChild(d);
+});
+function cvGoTo(i) {
+  cvCur = (i + cvSlides.length) % cvSlides.length;
+  cvSlides.forEach((s, k) => s.classList.toggle('active', k === cvCur));
+  cvDots.querySelectorAll('button').forEach((d, k) => d.classList.toggle('active', k === cvCur));
+}
+function cvRestart() {
+  clearInterval(cvTimer);
+  cvTimer = setInterval(() => cvGoTo(cvCur + 1), 5000);
+}
+document.getElementById('cvPrev').addEventListener('click', () => { cvGoTo(cvCur - 1); cvRestart(); });
+document.getElementById('cvNext').addEventListener('click', () => { cvGoTo(cvCur + 1); cvRestart(); });
+cvRestart();
+
+/* ---------- 移动端菜单 ---------- */
+const burger = document.getElementById('burgerBtn');
+const mobileMenu = document.getElementById('mobileMenu');
+burger.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
+
+/* ---------- 导航高亮 ---------- */
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  document.querySelectorAll('section[id]').forEach(sec => {
+    if (window.scrollY >= sec.offsetTop - 120) current = sec.id;
+  });
+  navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current));
+});
+</script>
+</body>
+</html>
