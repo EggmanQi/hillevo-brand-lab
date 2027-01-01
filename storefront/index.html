@@ -62,21 +62,13 @@ body{
   -webkit-font-smoothing:antialiased;
   text-rendering:optimizeLegibility;
 }
-h1,h2,h3,h4,.sec-title,.stat-num,.rating-score{font-family:var(--font-display)}
+h1,h2,h3,h4,.sec-title,.rating-score{font-family:var(--font-display)}
 ::selection{background:var(--gold);color:var(--gold-ink)}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button{font-family:inherit;cursor:pointer}
 .container{max-width:var(--maxw);margin:0 auto;padding:0 20px}
 .zh{color:var(--gray);font-size:.88em;line-height:1.75}
-
-/* 演示提示 / demo badge */
-.demo-note{
-  display:inline-flex;align-items:center;gap:6px;
-  font-size:11px;letter-spacing:.06em;color:var(--gold);
-  border:1px solid var(--gold-line);border-radius:999px;padding:2px 10px;
-  background:var(--gold-soft);white-space:nowrap;
-}
 
 /* ============ 顶部平台黑条 / Platform Bar ============ */
 .platform-bar{
@@ -187,7 +179,6 @@ button{font-family:inherit;cursor:pointer}
   letter-spacing:.03em;
 }
 .vbadge.green{border-color:rgba(74,178,116,.4);color:#8AD5A6;background:rgba(74,178,116,.1)}
-.supplier .demo-note{color:#E4F0FC;border-color:rgba(255,255,255,.36);background:rgba(255,255,255,.12)}
 .supplier .vbadge{border-color:rgba(151,201,246,.36);color:#E4F0FC;background:rgba(123,180,235,.15)}
 .supplier .vbadge.green{border-color:rgba(110,220,165,.45);color:#B7F2D2;background:rgba(74,178,116,.2)}
 .supplier-actions{display:flex;align-items:center;gap:10px;margin-left:auto}
@@ -209,10 +200,12 @@ button{font-family:inherit;cursor:pointer}
 .btn-sm{padding:8px 16px;font-size:13.2px}
 
 /* ============ 店铺导航 / Store Nav ============ */
+/* 模块 Tab 独立吸顶在最上层；导航吸顶在其下方，实测高度由脚本写入变量，避免不同布局下互相压盖 */
+.nav-stack{position:sticky;top:var(--mod-h,0px);z-index:60}
 .store-nav{
   background:rgba(14,19,25,.94);backdrop-filter:blur(12px);
   border-bottom:1px solid var(--line);
-  position:sticky;top:0;z-index:60;
+  position:relative;
 }
 .store-nav .container{display:flex;align-items:center;gap:6px;height:54px}
 .nav-links{display:flex;align-items:center;gap:2px}
@@ -243,6 +236,33 @@ button{font-family:inherit;cursor:pointer}
 .mobile-menu.open{display:block}
 .mobile-menu a{display:block;padding:14px 20px;border-bottom:1px solid var(--line-soft);color:#D2D8DC;font-size:14.5px}
 .mobile-menu a:hover{color:var(--gold-hi);background:rgba(255,255,255,.03)}
+
+/* ============ 模块切换 Tab / Module Tabs ============ */
+/* 位于 Style preview 工具栏下方，独立吸顶在最上层（z-index 高于导航） */
+.mod-bar{
+  position:sticky;top:0;z-index:130;
+  background:rgba(11,15,20,.96);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.mod-bar .container{display:flex;align-items:center;gap:14px;padding-top:9px;padding-bottom:9px}
+.mod-bar-label{
+  flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;
+  font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:var(--gold);
+}
+.mod-bar-label::before{content:"";width:20px;height:1px;background:linear-gradient(90deg,var(--gold),rgba(var(--gold-rgb),.2))}
+.mod-bar-count{color:var(--muted);letter-spacing:.05em;font-weight:600}
+.mod-tab-list{
+  flex:1;min-width:0;display:flex;align-items:center;gap:6px;
+  overflow-x:auto;overflow-y:hidden;padding-bottom:2px;
+}
+.mod-tab{
+  flex:0 0 auto;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.03);
+  color:#CFD5D9;border-radius:999px;padding:6px 14px;font-size:12.5px;line-height:1.4;white-space:nowrap;
+  transition:border-color .18s,background .18s,color .18s;
+}
+.mod-tab:hover{border-color:var(--gold-line);color:var(--gold-hi);background:var(--gold-soft)}
+.mod-tab[aria-pressed="true"]{background:var(--cta-bg);border-color:transparent;color:var(--cta-text);font-weight:700;box-shadow:0 4px 14px var(--glow)}
+.mod-hidden{display:none!important}
 
 /* ============ Hero 轮播 ============ */
 .hero{position:relative;height:590px;overflow:hidden;background:#000}
@@ -314,19 +334,6 @@ button{font-family:inherit;cursor:pointer}
 }
 .sec-sub{color:#C6CDD3;font-size:14.5px;line-height:1.75;margin-top:10px;max-width:800px}
 
-/* ============ 能力数据条 ============ */
-.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.stat-card{
-  background:linear-gradient(155deg,rgba(255,255,255,.045),rgba(255,255,255,0) 48%),var(--bg-3);
-  border:1px solid var(--line);border-top:2px solid var(--gold);
-  border-radius:var(--radius);padding:28px 22px;text-align:center;
-  box-shadow:0 18px 38px rgba(0,0,0,.18);
-}
-.stat-num{font-size:38px;line-height:1.1;font-weight:800;color:var(--gold-hi);letter-spacing:.02em;font-variant-numeric:tabular-nums}
-.stat-en{font-size:14px;color:#F4F2EC;font-weight:600;margin-top:8px}
-.stat-zh{font-size:12.5px;color:#B7C0C7;margin-top:4px}
-.stats-foot{text-align:center;margin-top:20px;font-size:12.5px;color:var(--muted);line-height:1.7}
-
 /* ============ 全球站点 / 多语言支持 Global Network ============ */
 .lang-section{
   position:relative;overflow:hidden;padding:58px 0 54px;
@@ -340,14 +347,15 @@ button{font-family:inherit;cursor:pointer}
 .lang-section .sec-kicker::after{content:"";width:26px;height:1px;background:linear-gradient(90deg,rgba(var(--gold-rgb),.25),var(--gold))}
 .lang-section .sec-title{margin-top:12px}
 .lang-grid{
-  display:flex;flex-wrap:wrap;justify-content:center;gap:10px;
+  display:flex;flex-wrap:wrap;justify-content:center;gap:12px;
   max-width:1120px;margin:0 auto;
 }
 .lang-btn{
-  display:inline-flex;align-items:center;gap:8px;
-  background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.015));
-  border:1px solid rgba(255,255,255,.14);border-radius:999px;
-  padding:11px 18px 11px 14px;color:#F2F4F5;line-height:1;white-space:nowrap;
+  display:inline-flex;align-items:center;justify-content:center;
+  width:58px;height:58px;
+  background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.015));
+  border:1px solid rgba(255,255,255,.14);border-radius:16px;
+  color:#F2F4F5;line-height:1;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
   transition:border-color .18s,background .18s,color .18s,transform .18s,box-shadow .18s;
 }
@@ -357,8 +365,7 @@ button{font-family:inherit;cursor:pointer}
   box-shadow:0 10px 24px rgba(0,0,0,.45);
 }
 .lang-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.lang-btn .flag{font-size:17px;line-height:1;flex:0 0 auto}
-.lang-btn .lang-name{font-size:14px;font-weight:500;letter-spacing:.01em;line-height:1.1}
+.lang-btn .flag{font-size:30px;line-height:1}
 
 /* ============ 产品分类 Categories ============ */
 .cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
@@ -376,19 +383,11 @@ button{font-family:inherit;cursor:pointer}
 .cat-thumb::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 55%,rgba(5,7,9,.45))}
 .cat-thumb img{width:100%;height:100%;object-fit:cover;filter:saturate(1.04) contrast(1.04);transition:transform .5s ease}
 .cat-card:hover .cat-thumb img{transform:scale(1.05)}
-.cat-body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:4px}
-.cat-body b{font-family:var(--font-display);font-size:17.5px;font-weight:800;color:var(--silver);letter-spacing:.01em}
-.cat-body span{font-size:13px;color:#BFC7CD}
-.cat-body .cat-go{font-size:12.5px;color:var(--gold-hi);margin-top:8px;font-weight:600;letter-spacing:.02em}
+.cat-body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:6px}
+.cat-body b{font-family:var(--font-display);font-size:21px;font-weight:800;color:var(--silver);letter-spacing:.012em;line-height:1.25}
+.cat-body b::after{content:"";display:block;width:36px;height:2px;margin-top:11px;border-radius:2px;background:linear-gradient(90deg,var(--gold-hi),transparent)}
 
 /* ============ 主推/热销产品 ============ */
-.filter-pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
-.pill{
-  border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.025);color:#D1D7DC;
-  border-radius:999px;padding:8px 20px;font-size:13.2px;transition:.18s;
-}
-.pill:hover{border-color:var(--gold-line);color:var(--gold-hi);background:var(--gold-soft)}
-.pill.active{background:var(--cta-bg);border-color:transparent;color:var(--cta-text);font-weight:700;box-shadow:0 6px 18px var(--glow)}
 .product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .product-card{
   background:var(--bg-3);border:1px solid var(--line);border-radius:var(--radius);
@@ -408,107 +407,87 @@ button{font-family:inherit;cursor:pointer}
 }
 .product-tag.gold{background:var(--accent-secondary);color:var(--gold-ink)}
 .product-body{padding:18px;display:flex;flex-direction:column;flex:1}
-.product-name{font-size:15px;font-weight:700;color:#FAF8F2;line-height:1.45;min-height:44px}
-.product-name-zh{font-size:12.5px;color:#B3BDC5;margin-top:5px}
-.price-row{display:flex;align-items:center;justify-content:space-between;margin:14px 0 12px;padding-top:12px;border-top:1px solid var(--line-soft);gap:8px}
-.price{color:var(--gold-hi);font-family:var(--font-display);font-weight:800;font-size:17px;letter-spacing:.01em}
-.moq{font-size:11.5px;color:#C0C8CF;border:1px solid var(--line);padding:2px 9px;border-radius:999px;background:rgba(255,255,255,.03);white-space:nowrap}
-.product-go{font-size:12.5px;color:var(--gold);font-weight:600;letter-spacing:.02em;margin-top:auto;padding-top:4px}
+.product-name{font-size:16px;font-weight:800;color:#FAF8F2;line-height:1.4;min-height:44px;letter-spacing:.004em}
+.product-spec{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.product-spec span{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#D6DDE3;border:1px solid var(--line-soft);background:var(--bg-2);border-radius:6px;padding:4px 10px;white-space:nowrap}
+.product-spec i{font-style:normal;color:var(--muted);letter-spacing:.02em;font-size:10.5px;text-transform:uppercase}
+.product-spec span.spec-model{color:var(--gold-hi);border-color:var(--gold-line);background:var(--gold-soft);font-weight:700;letter-spacing:.03em}
+.price-row{display:flex;align-items:center;justify-content:space-between;margin:auto 0 0;padding-top:13px;border-top:1px solid var(--line-soft);gap:8px}
+.price{color:var(--gold-hi);font-family:var(--font-display);font-weight:800;font-size:18px;letter-spacing:.01em}
+.moq{font-size:12px;color:var(--gold-hi);border:1px solid var(--gold-line);background:var(--gold-soft);padding:3px 11px;border-radius:999px;white-space:nowrap;font-weight:700;letter-spacing:.02em}
 .no-result{display:none;text-align:center;color:var(--gray);padding:40px 0;grid-column:1/-1}
 
-/* ============ 公司介绍 Company ============ */
-.company-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
-.company-text p{color:#CCD2D7;margin-top:15px;font-size:14.8px;line-height:1.8}
-.company-text p.zh{color:#B9C2C9;line-height:1.85}
-.company-checks{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;margin-top:24px}
-.company-checks div{display:flex;gap:9px;align-items:flex-start;font-size:14px;color:#F2F1EC;line-height:1.5}
-.company-checks div::before{content:"✓";color:var(--gold-hi);font-weight:700}
-.company-visual{
-  position:relative;border-radius:var(--radius);overflow:hidden;min-height:440px;
-  border:1px solid var(--gold-line);background:#000;
-  box-shadow:0 22px 50px rgba(0,0,0,.35);
+/* ============ 证书（竖长条：图 + 名称 + 说明） ============ */
+.cert-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.cert-card{
+  display:flex;flex-direction:column;overflow:hidden;
+  background:linear-gradient(165deg,rgba(var(--gold-rgb),.06),rgba(255,255,255,.01) 55%),var(--bg-3);
+  border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:0 16px 36px rgba(0,0,0,.16);
+  transition:border-color .25s,transform .25s,box-shadow .25s;
 }
-.cv-slides{position:absolute;inset:0}
-.cv-slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility .7s}
-.cv-slide.active{opacity:1;visibility:visible}
-.cv-slide img{width:100%;height:100%;object-fit:cover}
-.company-visual::after{
+.cert-card:hover{border-color:var(--gold-line);transform:translateY(-4px);box-shadow:0 22px 42px rgba(0,0,0,.35)}
+.cert-media{
+  position:relative;aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(165deg,rgba(var(--gold-rgb),.1),transparent 62%),var(--bg-2);
+  border-bottom:1px solid var(--line-soft);
+}
+.cert-media::before{
+  content:"";width:56%;aspect-ratio:5/7;border:1px dashed var(--gold-line);border-radius:6px;
+  background:repeating-linear-gradient(180deg,transparent 0 13px,rgba(var(--gold-rgb),.16) 13px 14px);
+}
+.cert-media i{
+  position:absolute;top:10px;left:10px;font-style:normal;font-size:10px;letter-spacing:.18em;font-weight:700;
+  color:var(--gold-hi);border:1px solid var(--gold-line);background:var(--gold-soft);border-radius:999px;padding:2px 9px;
+}
+.cert-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:5px}
+.cert-card b{color:#F7F5EF;font-size:16px;font-family:var(--font-display);letter-spacing:.02em}
+.cert-card span{color:#ABB5BD;font-size:12.5px;line-height:1.6}
+
+/* ============ 展会（图集：图片 + 标题 + 说明） ============ */
+.expo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.expo-card{
+  position:relative;overflow:hidden;aspect-ratio:4/3;background:#000;
+  border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 16px 36px rgba(0,0,0,.16);
+}
+.expo-card img{width:100%;height:100%;object-fit:cover;filter:saturate(1.04) contrast(1.04);transition:transform .5s ease}
+.expo-card:hover img{transform:scale(1.05)}
+.expo-card::after{
   content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(180deg,rgba(5,7,9,.06) 38%,rgba(5,7,9,.92) 100%);
+  background:linear-gradient(180deg,transparent 42%,rgba(5,7,9,.92));
 }
-.cv-cap{position:absolute;left:22px;right:22px;bottom:18px;z-index:3;display:flex;flex-direction:column;gap:4px}
-.cv-cap b{color:var(--gold-hi);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase}
-.cv-cap span{color:#E0E5E9;font-size:12.5px;line-height:1.55}
-.cv-dots{position:absolute;right:16px;top:14px;z-index:4;display:flex;gap:6px}
-.cv-dots button{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.4);transition:.2s}
-.cv-dots button.active{background:var(--gold-hi);width:20px;border-radius:4px}
-.cv-arrow{
-  position:absolute;top:44%;transform:translateY(-50%);z-index:4;
-  width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.3);
-  background:rgba(8,10,12,.62);backdrop-filter:blur(6px);color:#fff;font-size:16px;
+.expo-info{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:18px 20px;display:flex;flex-direction:column;gap:4px}
+.expo-card b{color:#F7F5EF;font-size:16px;font-family:var(--font-display);letter-spacing:.02em}
+.expo-card span{color:#C4CCD3;font-size:12.5px;line-height:1.6}
+
+/* ============ 评价 Reviews（客户案例轮播 + 评分 + 评价列表） ============ */
+.case-carousel{
+  position:relative;overflow:hidden;margin-bottom:26px;aspect-ratio:16/7;max-height:440px;background:#000;
+  border:1px solid var(--gold-line);border-radius:var(--radius);box-shadow:0 22px 50px rgba(0,0,0,.35);
+}
+.case-slides{position:absolute;inset:0}
+.case-slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility .7s}
+.case-slide.active{opacity:1;visibility:visible}
+.case-slide img{width:100%;height:100%;object-fit:cover}
+.case-carousel::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(5,7,9,.08) 40%,rgba(5,7,9,.9));
+}
+.case-cap{position:absolute;left:24px;right:24px;bottom:20px;z-index:3;display:flex;flex-direction:column;gap:4px}
+.case-cap b{color:var(--gold-hi);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase}
+.case-cap span{color:#E0E5E9;font-size:13px;line-height:1.6}
+.case-arrow{
+  position:absolute;top:50%;transform:translateY(-50%);z-index:4;
+  width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.28);
+  background:rgba(8,11,15,.6);color:#F2F1EC;font-size:20px;line-height:1;
   display:flex;align-items:center;justify-content:center;transition:.18s;
 }
-.cv-arrow:hover{border-color:var(--gold);color:var(--gold-hi);background:rgba(8,10,12,.82)}
-.cv-arrow.prev{left:12px}.cv-arrow.next{right:12px}
-
-/* ============ 流程 Process ============ */
-.process-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
-.step{
-  background:linear-gradient(160deg,var(--bg-3),var(--bg-2));
-  border:1px solid var(--line);border-radius:var(--radius);
-  padding:22px 18px;position:relative;box-shadow:inset 0 1px 0 rgba(255,255,255,.035);
-  transition:border-color .2s,transform .2s,box-shadow .2s;
-}
-.step:hover{border-color:var(--gold-line);transform:translateY(-3px);box-shadow:0 18px 36px rgba(0,0,0,.3)}
-.step .n{
-  width:32px;height:32px;border-radius:50%;background:var(--gold-soft);color:var(--gold-hi);
-  border:1px solid var(--gold-line);display:flex;align-items:center;justify-content:center;
-  font-family:var(--font-display);font-weight:800;font-size:13px;margin-bottom:14px;
-}
-.step b{font-size:15px;color:#F5F3ED;display:block}
-.step .zh{display:block;margin-top:4px;font-size:12.5px;color:#C3CBD1}
-.step small{color:#AEB8C0;font-size:12.5px;display:block;margin-top:10px;line-height:1.65}
-
-/* ============ 工厂/质检 Factory & QC ============ */
-.factory-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:28px}
-.photo-placeholder-grid{display:grid;grid-template-columns:1fr 1fr 1fr;grid-auto-rows:128px;gap:14px}
-.photo-slot{
-  background:linear-gradient(155deg,rgba(255,255,255,.035),transparent 60%),var(--bg-3);
-  border:1px dashed rgba(var(--gold-rgb),.32);border-radius:10px;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;
-  color:#AEB7BF;font-size:12.5px;line-height:1.65;text-align:center;padding:12px;
-}
-.photo-slot svg{width:28px;height:28px;opacity:.68;color:var(--gold)}
-.qc-panel{
-  background:linear-gradient(160deg,var(--bg-3),var(--bg-2));
-  border:1px solid var(--line);border-left:3px solid var(--gold);
-  border-radius:var(--radius);padding:28px;box-shadow:0 18px 38px rgba(0,0,0,.18);
-}
-.qc-panel h4{font-size:18px;font-weight:800;margin-bottom:14px;color:#F7F5EF}
-.qc-item{display:flex;gap:13px;padding:12px 0;border-bottom:1px dashed rgba(255,255,255,.09)}
-.qc-item:last-child{border-bottom:0}
-.qc-item .tick{color:var(--gold-hi);font-weight:800;flex:0 0 auto}
-.qc-item b{font-size:14px;color:#F2F1EC;display:block}
-.qc-item span{font-size:12.5px;color:#B3BDC5;line-height:1.65}
-
-/* ============ 证书 / 展会 占位 ============ */
-.cert-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.cert-card,.expo-card{
-  position:relative;overflow:hidden;
-  background:linear-gradient(165deg,rgba(var(--gold-rgb),.06),rgba(255,255,255,.01) 55%),var(--bg-3);
-  border:1px dashed var(--gold-line);border-radius:var(--radius);
-  padding:28px 22px;text-align:center;min-height:164px;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;gap:8px;
-}
-.cert-card::before,.expo-card::before{
-  content:"PENDING";font-size:10px;letter-spacing:.18em;font-weight:700;color:var(--gold-hi);
-  border:1px solid var(--gold-line);background:var(--gold-soft);border-radius:999px;padding:2px 9px;margin-bottom:4px;
-}
-.cert-card b,.expo-card b{color:#F7F5EF;font-size:17px;font-family:var(--font-display);letter-spacing:.02em}
-.cert-card span,.expo-card span{color:#ABB5BD;font-size:12.5px;line-height:1.6}
-.expo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-
-/* ============ 评价 Reviews ============ */
+.case-arrow:hover{background:var(--gold);color:var(--gold-ink);border-color:var(--gold)}
+.case-arrow.prev{left:16px}
+.case-arrow.next{right:16px}
+.case-dots{position:absolute;top:18px;right:22px;z-index:4;display:flex;gap:8px}
+.case-dots button{width:8px;height:8px;border-radius:50%;border:0;background:rgba(255,255,255,.42);padding:0;transition:.2s}
+.case-dots button.active{background:var(--gold);width:22px;border-radius:999px}
 .review-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:22px}
 .rating-card{
   background:radial-gradient(80% 70% at 50% 0%,rgba(var(--gold-rgb),.16),transparent 70%),linear-gradient(160deg,var(--bg-3),var(--bg-2));
@@ -535,66 +514,73 @@ button{font-family:inherit;cursor:pointer}
 .review-body{font-size:14px;color:#CCD2D7;font-style:normal;line-height:1.75}
 .review-body .zh{display:block;margin-top:6px;color:#B7C0C7;line-height:1.7}
 
-/* ============ 优势总结 Advantages ============ */
-.adv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:adv}
+/* ============ 优势总结 Advantages（编号卡片 + 要点） ============ */
+.adv-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .adv-card{
-  counter-increment:adv;
+  display:flex;flex-direction:column;
   background:linear-gradient(165deg,var(--bg-3),var(--bg-2));
-  border:1px solid var(--line);border-radius:var(--radius);
-  padding:26px 24px 26px 30px;position:relative;overflow:hidden;
+  border:1px solid var(--line);border-radius:var(--radius);padding:24px 22px;
   box-shadow:0 16px 36px rgba(0,0,0,.16);
   transition:border-color .2s,transform .2s,box-shadow .2s;
 }
-.adv-card::before{
-  content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
-  background:linear-gradient(180deg,var(--gold-deco),var(--gold));
-}
-.adv-card::after{
-  content:counter(adv,decimal-leading-zero);position:absolute;right:20px;top:18px;
-  font-family:var(--font-display);font-size:13px;letter-spacing:.12em;color:rgba(var(--gold-rgb),.55);
-}
 .adv-card:hover{border-color:var(--gold-line);transform:translateY(-3px);box-shadow:0 18px 36px rgba(0,0,0,.32)}
-.adv-card b{font-family:var(--font-display);font-size:16px;color:#F7F5EF;display:block;margin-bottom:8px;padding-right:36px;letter-spacing:.01em}
-.adv-card span{font-size:13.2px;color:#BAC4CB;line-height:1.75}
+.adv-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.adv-ico{
+  flex:0 0 auto;width:40px;height:40px;border-radius:10px;
+  border:1px solid var(--gold-line);background:var(--gold-soft);color:var(--gold-hi);
+  display:flex;align-items:center;justify-content:center;
+}
+.adv-ico svg{width:20px;height:20px}
+.adv-num{font-family:var(--font-display);font-size:13px;letter-spacing:.14em;color:rgba(var(--gold-rgb),.6)}
+.adv-card b{font-family:var(--font-display);font-size:16.5px;color:#F7F5EF;display:block;letter-spacing:.01em}
+.adv-card>p{margin-top:8px;font-size:13px;color:#BAC4CB;line-height:1.7}
+.adv-list{list-style:none;display:grid;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line-soft)}
+.adv-list li{position:relative;padding-left:20px;font-size:12.7px;color:#C3CBD1;line-height:1.6}
+.adv-list li::before{content:"✓";position:absolute;left:0;top:0;color:var(--gold-hi);font-weight:700}
 
-/* ============ 联系方式 Contact ============ */
-.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:26px}
+/* ============ 联系方式 Contact（联系人卡片横排 5 个） ============ */
+.contact-row{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
 .person-card{
   background:radial-gradient(90% 70% at 50% 0%,rgba(var(--gold-rgb),.12),transparent 65%),linear-gradient(165deg,var(--bg-3),var(--bg-2));
-  border:1px solid var(--gold-line);
-  border-radius:var(--radius);padding:34px;display:flex;flex-direction:column;align-items:center;text-align:center;
+  border:1px solid var(--line);border-radius:var(--radius);
+  padding:26px 18px;display:flex;flex-direction:column;align-items:center;text-align:center;
   box-shadow:0 20px 44px rgba(0,0,0,.2);
-}
-.person-avatar{width:116px;height:116px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);padding:4px;background:#000;box-shadow:0 12px 28px rgba(0,0,0,.45)}
-.person-name{font-size:20px;font-weight:800;margin-top:16px;color:#F7F5EF}
-.person-role{font-size:13.5px;color:var(--gold-hi);margin-top:4px}
-.person-meta{font-size:13px;color:#BAC4CB;margin-top:10px;line-height:1.8}
-.person-actions{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap;justify-content:center}
-.wa-btn{
-  display:inline-flex;align-items:center;gap:8px;background:linear-gradient(180deg,#20A45C,#137A44);color:#fff;border-radius:8px;
-  padding:12px 22px;font-weight:600;font-size:14px;border:0;transition:.18s;box-shadow:0 8px 20px rgba(18,140,74,.25);
-}
-.wa-btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
-.contact-quick{
-  display:grid;grid-template-columns:1fr 1fr;gap:16px;
-}
-.quick-card{
-  border:1px solid var(--line);border-radius:var(--radius);padding:26px 24px;
-  background:linear-gradient(165deg,var(--bg-3),var(--bg-2));display:flex;flex-direction:column;justify-content:space-between;gap:18px;
-  cursor:pointer;box-shadow:0 16px 36px rgba(0,0,0,.16);
   transition:border-color .2s,transform .2s,box-shadow .2s;
 }
-.quick-card:hover{border-color:var(--gold-line);transform:translateY(-2px);box-shadow:0 20px 40px rgba(0,0,0,.3)}
-.quick-card>div{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px}
-.quick-card b{font-family:var(--font-display);font-size:17px;color:#F7F5EF;letter-spacing:.01em;white-space:nowrap}
-.quick-card>div span{font-size:12.5px;color:var(--gray);line-height:1.6}
-.quick-card>span{font-size:13px;color:#B9C3CA;line-height:1.7}
-.quick-card.wide{grid-column:1/-1}
-.quick-card.featured{
-  border-color:var(--gold-line);
-  background:radial-gradient(85% 120% at 100% 0%,rgba(var(--gold-rgb),.14),transparent 60%),linear-gradient(165deg,var(--bg-3),var(--bg-2));
+.person-card:hover{border-color:var(--gold-line);transform:translateY(-3px);box-shadow:0 24px 48px rgba(0,0,0,.28)}
+.person-avatar{
+  width:64px;height:64px;border-radius:50%;border:1px solid var(--gold-line);background:var(--gold-soft);
+  color:var(--gold-hi);display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-display);font-weight:800;font-size:22px;letter-spacing:.02em;
 }
-.quick-card.featured:hover{border-color:var(--gold)}
+.person-name{font-size:15.5px;font-weight:800;margin-top:14px;color:#F7F5EF}
+.person-role{font-size:12.5px;color:var(--gold-hi);margin-top:4px}
+.person-meta{font-size:12px;color:#BAC4CB;margin-top:10px;line-height:1.7;overflow-wrap:anywhere}
+.person-actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;justify-content:center;width:100%}
+.wa-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;
+  background:linear-gradient(180deg,#20A45C,#137A44);color:#fff;border-radius:8px;
+  padding:10px 16px;font-weight:600;font-size:13px;border:0;transition:.18s;box-shadow:0 8px 20px rgba(18,140,74,.25);
+}
+.wa-btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+
+/* ============ 关于我们 About（简介 + 数据 + 双图） ============ */
+.about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:start}
+.about-text p{color:#CCD2D7;font-size:14.6px;line-height:1.85}
+.about-text p+p{margin-top:12px}
+.about-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+.about-stat{
+  border:1px solid var(--line);border-radius:12px;padding:18px 16px;
+  background:linear-gradient(165deg,var(--bg-3),var(--bg-2));
+}
+.about-stat b{display:block;font-family:var(--font-display);font-size:26px;color:var(--gold-hi);letter-spacing:.02em;line-height:1.1}
+.about-stat span{display:block;margin-top:6px;font-size:12.4px;color:#B7C0C8;line-height:1.6}
+.about-images{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.about-images img{
+  width:100%;height:100%;min-height:280px;object-fit:cover;
+  border-radius:var(--radius);border:1px solid var(--line);
+}
+.about-note{margin-top:22px;font-size:12.4px;color:#98A3AB;line-height:1.7}
 
 /* ============ FAQ ============ */
 .faq-list{max-width:900px;margin:0 auto}
@@ -710,7 +696,7 @@ footer p,footer li{font-size:13px;color:#B4BEC6;line-height:1.75}
   content:"";position:absolute;inset:0;
   background:linear-gradient(180deg,rgba(6,8,10,.95) 0%,rgba(6,8,10,.58) 45%,rgba(6,8,10,.58) 55%,rgba(6,8,10,.95) 100%);
 }
-.parallax-inner{position:relative;z-index:1;max-width:860px;padding:64px 20px}
+.parallax-inner{position:relative;z-index:1;max-width:1060px;padding:64px 20px}
 .parallax-eyebrow{
   display:inline-flex;align-items:center;gap:10px;
   font-size:12.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-hi);font-weight:700;
@@ -720,19 +706,39 @@ footer p,footer li{font-size:13px;color:#B4BEC6;line-height:1.75}
 .parallax-inner h2 em{font-style:normal;color:var(--gold-hi)}
 .parallax-inner p{color:#E2E6E9;max-width:660px;margin:0 auto;font-size:15.2px;line-height:1.75}
 .parallax-inner p.zh{margin-top:6px;color:#C8D0D6}
-.parallax-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
-.parallax-note{margin-top:26px;font-size:12px;color:#B6C0C7;line-height:1.7;max-width:720px;margin-left:auto;margin-right:auto}
+/* 视差带内整合「全球出口网络 + 核心品牌优势」 */
+.parallax-regions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:24px}
+.parallax-regions span{
+  font-size:12.4px;color:#E4E9EC;border:1px solid rgba(255,255,255,.22);border-radius:999px;
+  padding:5px 13px;background:rgba(9,12,16,.5);
+}
+.parallax-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px;text-align:left}
+.parallax-card{
+  background:rgba(9,12,16,.62);border:1px solid rgba(255,255,255,.14);border-radius:12px;
+  padding:20px 18px;backdrop-filter:blur(6px);transition:border-color .2s,background .2s;
+}
+.parallax-card:hover{border-color:var(--gold-line);background:rgba(9,12,16,.78)}
+.parallax-ico{
+  width:36px;height:36px;border-radius:50%;border:1px solid var(--gold-line);background:var(--gold-soft);
+  color:var(--gold-hi);display:flex;align-items:center;justify-content:center;margin-bottom:12px;
+}
+.parallax-ico svg{width:17px;height:17px}
+.parallax-card b{display:block;font-family:var(--font-display);font-size:15px;color:#F7F5EF;letter-spacing:.01em}
+.parallax-card span{display:block;margin-top:6px;font-size:12.6px;color:#C6CDD3;line-height:1.7}
+.parallax-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
 /* 触屏/无线端：固定背景视差失效，回退为静态 */
 @media (hover:none){.parallax-band{background-attachment:scroll}}
 @media (max-width:640px){
   .parallax-band{min-height:400px}
   .parallax-inner h2{font-size:28px}
+  .parallax-grid{grid-template-columns:1fr}
+  .case-arrow{display:none}
 }
 
 /* ============ 响应式 ============ */
 @media (max-width:1024px){
   .product-grid{grid-template-columns:repeat(3,1fr)}
-  .process-grid{grid-template-columns:repeat(3,1fr)}
+  .adv-grid,.parallax-grid{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:900px){
   .nav-links{display:none}
@@ -740,42 +746,38 @@ footer p,footer li{font-size:13px;color:#B4BEC6;line-height:1.75}
   .nav-search input{width:130px}
   .hero{height:500px}
   .hero-copy h2{font-size:34px}
-  .stats-grid{grid-template-columns:repeat(2,1fr)}
   .cat-grid{grid-template-columns:repeat(2,1fr)}
-  .company-grid,.factory-grid,.review-grid,.contact-grid,.inquiry-wrap{grid-template-columns:1fr}
+  .about-grid,.review-grid,.inquiry-wrap{grid-template-columns:1fr}
   .cert-grid{grid-template-columns:repeat(2,1fr)}
   .expo-grid{grid-template-columns:1fr 1fr}
-  .adv-grid{grid-template-columns:repeat(2,1fr)}
-  .photo-placeholder-grid{grid-auto-rows:100px}
+  .contact-row{grid-template-columns:repeat(3,1fr)}
 }
 @media (max-width:640px){
   .section{padding:48px 0}
+  .mod-bar .container{gap:10px}
+  .mod-bar-label{display:none}
+  .mod-tab{padding:6px 12px;font-size:12px}
   .hero{height:460px}
   .hero-copy h2{font-size:28px}
   .sec-title{font-size:27px}
   .sec-head{margin-bottom:30px}
   .inquiry-wrap{padding:28px 20px}
   .inquiry-left h3{font-size:22px}
-  .adv-card{padding:22px 18px 22px 22px}
-  .step{padding:20px 18px}
+  .adv-card{padding:22px 18px}
   .cat-thumb{height:150px}
   .product-img{height:160px}
-  .contact-quick{grid-template-columns:1fr}
-  .quick-card b{white-space:normal}
-  .quick-card{padding:22px 20px}
-  .person-card{padding:26px 20px}
+  .person-card{padding:22px 16px}
+  .about-stats,.about-images{grid-template-columns:1fr}
   .hero-notes{gap:10px;font-size:12px}
   .hero-arrow{display:none}
   .product-grid{grid-template-columns:repeat(2,1fr)}
-  .process-grid,.adv-grid{grid-template-columns:1fr 1fr}
   .form-grid{grid-template-columns:1fr}
   .form-grid .full{grid-column:auto}
   .supplier .brand-mark{width:96px;height:96px;padding:10px}
   .lang-section{padding:40px 0 38px}
   .lang-grid{gap:8px}
-  .lang-btn{padding:9px 14px 9px 12px}
-  .lang-btn .flag{font-size:15px}
-  .lang-btn .lang-name{font-size:12.5px}
+  .lang-btn{width:50px;height:50px;border-radius:14px}
+  .lang-btn .flag{font-size:26px}
   .platform-left a.hide-sm{display:none}
   .supplier-actions{margin-left:0;width:100%}
   .supplier-actions .btn{flex:1}
@@ -798,13 +800,16 @@ footer p,footer li{font-size:13px;color:#B4BEC6;line-height:1.75}
 @media(max-width:640px){.preview-toolbar .theme-panel{position:fixed;top:116px;right:20px}.layout-switch{max-width:100%}.layout-switch button{white-space:normal}}
 html[data-theme="white"] .mobile-menu{background:var(--bg-3)}
 html[data-theme="white"] .nav-burger{color:var(--silver);background:var(--bg-3)}
+html[data-theme="white"] .mod-bar{background:var(--bg-3);border-color:var(--line)}
+html[data-theme="white"] .mod-tab{border-color:var(--line);background:var(--bg-2);color:var(--gray)}
+html[data-theme="white"] .mod-tab:hover{background:var(--gold-soft);color:var(--gold)}
 html[data-theme="white"] .cat-card:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .sw-white i:nth-child(1){background:#fff}.sw-white i:nth-child(2){background:#7C5B2F}.sw-white i:nth-child(3){background:#EEF0F2}.sw-white i:nth-child(4){background:#20262C}
 .nav-brand{display:none;font-family:var(--font-display);font-weight:800;letter-spacing:.13em;font-size:21px;white-space:nowrap}
 :focus-visible{outline:2px solid var(--gold);outline-offset:4px}
-section[id]{scroll-margin-top:90px}
+section[id],[data-module]{scroll-margin-top:calc(var(--mod-h,0px) + var(--nav-h,108px) + 12px)}
 .container>*{min-width:0}
-.product-card,.cat-card,.step,.adv-card,.review-card,.form-card,.inquiry-left{min-width:0;overflow-wrap:anywhere}
+.product-card,.cat-card,.adv-card,.review-card,.form-card,.inquiry-left,.parallax-card,.cert-card{min-width:0;overflow-wrap:anywhere}
 .price-row{flex-wrap:wrap}
 
 /* White is a complete surface palette, independent of the layout option. */
@@ -820,18 +825,18 @@ html[data-theme="white"]{
 html[data-theme="white"] body{background:var(--bg)}
 html[data-theme="white"] :is(.section.tint,.lang-section,footer){background:var(--bg-2)}
 html[data-theme="white"] :is(.platform-bar,.store-nav,.theme-panel,.float-bar,.toast,.form-card){background:var(--bg-3);border-color:var(--line);color:var(--silver);box-shadow:0 8px 28px rgba(25,32,38,.07)}
-html[data-theme="white"] :is(.theme-toggle,.theme-option,.theme-option b,.platform-logo,.nav-links a,.mobile-menu a,.stat-en,.product-name,.company-checks div,.step b,.qc-panel h4,.qc-item b,.cert-card b,.expo-card b,.review-head b,.adv-card b,.person-name,.quick-card b,.faq-q,.inquiry-left h3,.float-text b){color:var(--silver)}
-html[data-theme="white"] :is(.theme-toggle,.theme-swatch,.lang-btn,.pill,.nav-burger){border-color:var(--line)}
-html[data-theme="white"] :is(.theme-option small,.theme-panel-title,.platform-left a,.platform-right a,.sec-sub,.stat-zh,.cat-body span,.product-name-zh,.moq,.company-text p,.company-text p.zh,.step .zh,.step small,.photo-slot,.qc-item span,.cert-card span,.expo-card span,.rating-card .rlabel,.review-body,.review-body .zh,.adv-card span,.person-meta,.quick-card>span,.faq-a p,.inquiry-left .zh,.spec-list span,.form-note,.float-text span,.float-close,footer p,footer li,.foot-note){color:var(--gray)}
-html[data-theme="white"] :is(.theme-option:hover,.theme-toggle:hover,.theme-toggle[aria-expanded="true"],.lang-btn:hover,.pill:hover){background:var(--gold-soft);color:var(--gold)}
+html[data-theme="white"] :is(.theme-toggle,.theme-option,.theme-option b,.platform-logo,.nav-links a,.mobile-menu a,.product-name,.cert-card b,.expo-card b,.review-head b,.adv-card b,.person-name,.faq-q,.inquiry-left h3,.float-text b){color:var(--silver)}
+html[data-theme="white"] :is(.theme-toggle,.theme-swatch,.lang-btn,.nav-burger){border-color:var(--line)}
+html[data-theme="white"] :is(.theme-option small,.theme-panel-title,.platform-left a,.platform-right a,.sec-sub,.about-text p,.about-stat span,.about-note,.cert-card span,.expo-card span,.rating-card .rlabel,.review-body,.review-body .zh,.adv-card span,.adv-card>p,.adv-list li,.person-meta,.faq-a p,.inquiry-left .zh,.spec-list span,.form-note,.float-text span,.float-close,footer p,footer li,.foot-note){color:var(--gray)}
+html[data-theme="white"] :is(.theme-option:hover,.theme-toggle:hover,.theme-toggle[aria-expanded="true"],.lang-btn:hover){background:var(--gold-soft);color:var(--gold)}
 html[data-theme="white"] :is(.nav-links a.active,.nav-links a:hover,.mobile-menu a:hover,.faq-q:hover){color:var(--gold)}
 html[data-theme="white"] .lang-btn{background:var(--bg-3);color:var(--silver);box-shadow:none}
-html[data-theme="white"] .pill:not(.active){background:var(--bg-3);color:var(--gray)}
-html[data-theme="white"] :is(.stat-card,.cat-card,.product-card,.step,.qc-panel,.rating-card,.review-card,.adv-card,.person-card,.quick-card,.inquiry-wrap){box-shadow:0 8px 28px rgba(25,32,38,.05)}
+html[data-theme="white"] .product-spec span{color:var(--gray);border-color:var(--line)}
+html[data-theme="white"] .product-spec span.spec-model{color:var(--gold);border-color:var(--gold-line);background:var(--gold-soft)}
+html[data-theme="white"] :is(.cat-card,.product-card,.rating-card,.review-card,.adv-card,.person-card,.about-stat,.cert-card,.inquiry-wrap){box-shadow:0 8px 28px rgba(25,32,38,.05)}
 html[data-theme="white"] .inquiry-wrap{background:linear-gradient(135deg,#fff,#F4F5F6)}
 html[data-theme="white"] :is(.nav-search input,.nav-search button,.form-grid input,.form-grid textarea){background:var(--bg);color:var(--silver);border-color:var(--line)}
 html[data-theme="white"] :is(.nav-search input,.form-grid input,.form-grid textarea)::placeholder{color:var(--muted)}
-html[data-theme="white"] .qc-item{border-color:var(--line)}
 html[data-theme="white"] .btn-ghost{border-color:var(--line);color:var(--silver);background:transparent}
 html[data-theme="white"] .btn-ghost:hover{border-color:var(--gold);color:var(--gold);background:var(--gold-soft)}
 html[data-theme="white"] .supplier{background:var(--bg-2);color:var(--silver);border-color:var(--line)}
@@ -839,9 +844,9 @@ html[data-theme="white"] .supplier::after{display:none}
 html[data-theme="white"] .supplier-name h1{color:var(--silver);text-shadow:none}
 html[data-theme="white"] :is(.supplier-sub,.supplier .zh){color:var(--gray)}
 html[data-theme="white"] .supplier-sub .sep{color:var(--muted)}
-html[data-theme="white"] :is(.supplier .demo-note,.supplier .vbadge,.supplier .vbadge.green){color:var(--gold);background:var(--gold-soft);border-color:var(--gold-line)}
+html[data-theme="white"] :is(.supplier .vbadge,.supplier .vbadge.green){color:var(--gold);background:var(--gold-soft);border-color:var(--gold-line)}
 html[data-theme="white"] .supplier .brand-mark{background:#fff;border-color:var(--line);box-shadow:none}
-html[data-theme="white"] :is(.hero,.parallax-band,.company-visual){--silver:#F7F5EF;--gray:#CFD5D9;--gold:#CBB17C;--gold-hi:#E2C898;--gold-deco:#F0D8A6;--gold-line:rgba(203,177,124,.4);--gold-soft:rgba(203,177,124,.14);color:#F7F5EF}
+html[data-theme="white"] :is(.hero,.parallax-band){--silver:#F7F5EF;--gray:#CFD5D9;--gold:#CBB17C;--gold-hi:#E2C898;--gold-deco:#F0D8A6;--gold-line:rgba(203,177,124,.4);--gold-soft:rgba(203,177,124,.14);color:#F7F5EF}
 html[data-theme="white"] :is(.hero,.parallax-band) .btn-ghost{color:#F7F5EF;border-color:rgba(255,255,255,.5)}
 html[data-theme="white"] :is(.hero,.parallax-band) .btn-ghost .zh{color:#CFD5D9}
 html[data-theme="white"] .hero-arrow{color:#F7F5EF}
@@ -854,7 +859,6 @@ html[data-layout="independent"] .supplier::after,
 html[data-layout="independent"] :is(.supplier .brand-cluster,.supplier-sub,.verified-badges,.supplier-actions){display:none}
 html[data-layout="independent"] .supplier-name{justify-content:center}
 html[data-layout="independent"] .supplier-name h1{font-family:var(--font-body);font-size:12px;font-weight:500;letter-spacing:.06em;color:var(--gray);text-shadow:none}
-html[data-layout="independent"] .supplier .demo-note{color:var(--gold);border-color:var(--gold-line);background:var(--gold-soft)}
 html[data-layout="independent"] .store-nav .container{height:82px;gap:24px}
 html[data-layout="independent"] .nav-brand{display:block}
 html[data-layout="independent"] .nav-links{margin-left:auto}
@@ -876,10 +880,7 @@ html[data-layout="independent"] .lang-section .container{display:grid;grid-templ
 html[data-layout="independent"] .lang-section .sec-head{text-align:left;margin:0}
 html[data-layout="independent"] .lang-section .sec-title{font-size:28px}
 html[data-layout="independent"] .lang-grid{justify-content:flex-start;gap:8px}
-html[data-layout="independent"] .lang-btn{padding:9px 12px;box-shadow:none}
-html[data-layout="independent"] .lang-btn .lang-name{font-size:12px}
-html[data-layout="independent"] .stats-grid{gap:0}
-html[data-layout="independent"] .stat-card{background:transparent;border:0;border-left:1px solid var(--line);border-radius:0;box-shadow:none;padding:24px}
+html[data-layout="independent"] .lang-btn{box-shadow:none}
 html[data-layout="independent"] .cat-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
 html[data-layout="independent"] .cat-thumb{height:260px}
 html[data-layout="independent"] :is(.cat-card,.product-card){background:transparent;border:0;border-radius:0;box-shadow:none}
@@ -887,13 +888,6 @@ html[data-layout="independent"] :is(.cat-body,.product-body){padding:22px 0}
 html[data-layout="independent"] .product-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
 html[data-layout="independent"] .product-img{height:300px}
 html[data-layout="independent"] .product-tag{border-radius:2px;font-size:10px;padding:3px 8px}
-html[data-layout="independent"] .company-grid{grid-template-columns:.85fr 1.15fr;gap:72px}
-html[data-layout="independent"] .company-visual{min-height:620px;box-shadow:none;border:0}
-html[data-layout="independent"] .company-checks{grid-template-columns:1fr;gap:16px}
-html[data-layout="independent"] .company-checks div{display:block;border-top:1px solid var(--line);padding-top:12px;font-size:13px}
-html[data-layout="independent"] .company-checks div::before{content:none}
-html[data-layout="independent"] .company-checks br{display:none}
-html[data-layout="independent"] .company-checks .zh{margin-left:10px}
 html[data-layout="independent"] .float-bar .container{max-width:1000px}
 @media(min-width:901px) and (max-width:1150px){
   html[data-layout="independent"] .nav-links{display:none}
@@ -902,8 +896,6 @@ html[data-layout="independent"] .float-bar .container{max-width:1000px}
 }
 @media(max-width:900px){
   .hero{height:680px}
-  html[data-layout="independent"] .company-grid{grid-template-columns:1fr;gap:36px}
-  html[data-layout="independent"] .company-visual{min-height:480px}
   html[data-layout="independent"] .lang-section .container{grid-template-columns:1fr;gap:24px}
   html[data-layout="independent"] .product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   html[data-layout="independent"] .cat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -926,9 +918,8 @@ html[data-layout="independent"] .float-bar .container{max-width:1000px}
   .hero-actions .btn{padding:11px 16px;max-width:100%;flex-wrap:wrap}
   .hero-eyebrow{font-size:10px;letter-spacing:.12em}
   .hero-notes{gap:8px}
-  .cat-grid,.product-grid,.process-grid,.adv-grid,.expo-grid{grid-template-columns:1fr}
+  .cat-grid,.product-grid,.adv-grid,.expo-grid,.cert-grid,.contact-row{grid-template-columns:1fr}
   .product-img,.cat-thumb{height:230px}
-  .photo-placeholder-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:140px}
   .review-head{flex-wrap:wrap}
   .form-card{padding:20px 14px}
   .float-bar .container{flex-wrap:wrap;gap:8px}
@@ -949,7 +940,6 @@ html[data-layout="independent"] .float-bar .container{max-width:1000px}
   html[data-layout="independent"] .hero-copy h2{font-size:38px}
   html[data-layout="independent"] .section{padding:64px 0}
   html[data-layout="independent"] :is(.cat-grid,.product-grid){grid-template-columns:1fr;gap:24px}
-  html[data-layout="independent"] .company-visual{min-height:420px}
   html[data-layout="independent"] .sec-head{margin-bottom:30px}
 }
 @media(prefers-reduced-motion:reduce){
@@ -1002,7 +992,18 @@ html[data-layout="independent"] .float-bar .container{max-width:1000px}
   </div>
 </div>
 
-<!-- ============ 顶部平台黑条（演示） ============ -->
+<!-- ============ 模块切换 Tab / Module Tabs（独立吸顶，位于 Style preview 工具栏下方） ============ -->
+<!-- 每个模块在 HTML 中以 data-module / data-module-label 独立标记，本 Tab 栏由脚本自动生成，模块增删无需手改此处。 -->
+<nav class="mod-bar" id="modBar" aria-label="Module view">
+  <div class="container">
+    <span class="mod-bar-label">Modules<span class="mod-bar-count" id="modCount"></span></span>
+    <div class="mod-tab-list" id="modTabList" role="group" aria-label="Module views">
+      <button type="button" class="mod-tab" data-module-target="all" aria-pressed="true">全部 All</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ 顶部平台黑条 ============ -->
 <div class="platform-bar">
   <div class="container">
     <div class="platform-left">
@@ -1031,18 +1032,17 @@ html[data-layout="independent"] .float-bar .container{max-width:1000px}
     <div class="supplier-info">
       <div class="supplier-name">
         <h1>HillEvo · Custom Forged Wheels</h1>
-        <span class="demo-note">DEMO / 演示</span>
       </div>
       <div class="supplier-sub">
         <span>Custom Forged Wheel Supplier 定制锻造轮毂供应商</span>
         <span class="sep">|</span>
-        <span>On Alibaba: X years (示例) <span class="zh">国际站 X 年</span></span>
+        <span>On Alibaba: 8 years <span class="zh">国际站 8 年</span></span>
         <span class="sep">|</span>
-        <span>Sample City, China (示例)</span>
+        <span>Zhejiang, China</span>
       </div>
       <div class="verified-badges">
-        <span class="vbadge">Verified Supplier · 已认证 (演示)</span>
-        <span class="vbadge green">Trade Assurance · 信保订单 (演示)</span>
+        <span class="vbadge">Verified Supplier · 已认证</span>
+        <span class="vbadge green">Trade Assurance · 信保订单</span>
         <span class="vbadge">OEM / ODM</span>
         <span class="vbadge">Main: Forged Wheels 主营锻造轮毂</span>
       </div>
@@ -1054,7 +1054,8 @@ html[data-layout="independent"] .float-bar .container{max-width:1000px}
   </div>
 </header>
 
-<!-- ============ 店铺导航 ============ -->
+<!-- ============ 店铺导航（吸顶在模块 Tab 下方） ============ -->
+<div class="nav-stack" id="navStack">
 <nav class="store-nav">
   <div class="container">
     <a class="nav-brand" href="#home" aria-label="HillEvo home">HillEvo</a>
@@ -1062,7 +1063,6 @@ html[data-layout="independent"] .float-bar .container{max-width:1000px}
       <a href="#home" class="active">Home</a>
       <a href="#categories">Categories</a>
       <a href="#products">Products</a>
-      <a href="#company">Company Profile</a>
       <a href="#reviews">Reviews</a>
       <a href="#faq">FAQ</a>
       <a href="#contact">Contact</a>
@@ -1077,15 +1077,15 @@ html[data-layout="independent"] .float-bar .container{max-width:1000px}
     <a href="#home">Home</a>
     <a href="#categories">Categories</a>
     <a href="#products">Products</a>
-    <a href="#company">Company Profile</a>
     <a href="#reviews">Reviews</a>
     <a href="#faq">FAQ</a>
     <a href="#contact">Contact</a>
   </div>
 </nav>
+</div><!-- /nav-stack -->
 
-<!-- ============ Hero 轮播 ============ -->
-<section class="hero" id="home">
+<!-- ===== MODULE 01 · hero · 首屏轮播 Hero（独立模块，顶部 Tab 自动识别） ===== -->
+<section class="hero" id="home" data-module="hero" data-module-label="首屏 Hero">
   <div class="hero-slides">
     <div class="hero-slide active">
       <img src="汽配店铺参考/img/viaol-hero.png" alt="Custom forged wheels">
@@ -1140,8 +1140,8 @@ html[data-layout="independent"] .float-bar .container{max-width:1000px}
   <div class="hero-dots" id="heroDots"></div>
 </section>
 
-<!-- ============ 多语言支持 Global Network ============ -->
-<section class="lang-section" id="languages">
+<!-- ===== MODULE 02 · languages · 多语言 Global Network ===== -->
+<section class="lang-section" id="languages" data-module="languages" data-module-label="多语言 Languages">
   <div class="container">
     <div class="sec-head">
       <span class="sec-kicker">Global Network · 多语言支持</span>
@@ -1149,52 +1149,34 @@ html[data-layout="independent"] .float-bar .container{max-width:1000px}
       <!-- 语言入口仅作本地演示，点击后提示，不实际切换语言。 -->
     </div>
     <div class="lang-grid" id="langGrid">
-      <button type="button" class="lang-btn" data-country="Germany" data-lang-name="Deutsch"><span class="flag" aria-hidden="true">🇩🇪</span><span class="lang-name">Deutsch</span></button>
-      <button type="button" class="lang-btn" data-country="Russia" data-lang-name="Русский"><span class="flag" aria-hidden="true">🇷🇺</span><span class="lang-name">Русский</span></button>
-      <button type="button" class="lang-btn" data-country="Israel" data-lang-name="עברית"><span class="flag" aria-hidden="true">🇮🇱</span><span class="lang-name">עברית</span></button>
-      <button type="button" class="lang-btn" data-country="India" data-lang-name="हिन्दी"><span class="flag" aria-hidden="true">🇮🇳</span><span class="lang-name">हिन्दी</span></button>
-      <button type="button" class="lang-btn" data-country="Japan" data-lang-name="日本語"><span class="flag" aria-hidden="true">🇯🇵</span><span class="lang-name">日本語</span></button>
-      <button type="button" class="lang-btn" data-country="South Korea" data-lang-name="한국어"><span class="flag" aria-hidden="true">🇰🇷</span><span class="lang-name">한국어</span></button>
-      <button type="button" class="lang-btn" data-country="Italy" data-lang-name="Italiano"><span class="flag" aria-hidden="true">🇮🇹</span><span class="lang-name">Italiano</span></button>
-      <button type="button" class="lang-btn" data-country="New Zealand" data-lang-name="English"><span class="flag" aria-hidden="true">🇳🇿</span><span class="lang-name">English</span></button>
-      <button type="button" class="lang-btn" data-country="France" data-lang-name="Français"><span class="flag" aria-hidden="true">🇫🇷</span><span class="lang-name">Français</span></button>
-      <button type="button" class="lang-btn" data-country="Malaysia" data-lang-name="Bahasa Melayu"><span class="flag" aria-hidden="true">🇲🇾</span><span class="lang-name">Bahasa Melayu</span></button>
-      <button type="button" class="lang-btn" data-country="Spain" data-lang-name="Español"><span class="flag" aria-hidden="true">🇪🇸</span><span class="lang-name">Español</span></button>
-      <button type="button" class="lang-btn" data-country="Saudi Arabia" data-lang-name="العربية"><span class="flag" aria-hidden="true">🇸🇦</span><span class="lang-name">العربية</span></button>
-      <button type="button" class="lang-btn" data-country="Australia" data-lang-name="English"><span class="flag" aria-hidden="true">🇦🇺</span><span class="lang-name">English</span></button>
-      <button type="button" class="lang-btn" data-country="Thailand" data-lang-name="ไทย"><span class="flag" aria-hidden="true">🇹🇭</span><span class="lang-name">ไทย</span></button>
-      <button type="button" class="lang-btn" data-country="Philippines" data-lang-name="Filipino"><span class="flag" aria-hidden="true">🇵🇭</span><span class="lang-name">Filipino</span></button>
-      <button type="button" class="lang-btn" data-country="Vietnam" data-lang-name="Tiếng Việt"><span class="flag" aria-hidden="true">🇻🇳</span><span class="lang-name">Tiếng Việt</span></button>
-      <button type="button" class="lang-btn" data-country="United Kingdom" data-lang-name="English"><span class="flag" aria-hidden="true">🇬🇧</span><span class="lang-name">English</span></button>
-      <button type="button" class="lang-btn" data-country="Indonesia" data-lang-name="Bahasa Indonesia"><span class="flag" aria-hidden="true">🇮🇩</span><span class="lang-name">Bahasa Indonesia</span></button>
-      <button type="button" class="lang-btn" data-country="United States" data-lang-name="English"><span class="flag" aria-hidden="true">🇺🇸</span><span class="lang-name">English</span></button>
-      <button type="button" class="lang-btn" data-country="Canada" data-lang-name="English"><span class="flag" aria-hidden="true">🇨🇦</span><span class="lang-name">English</span></button>
-      <button type="button" class="lang-btn" data-country="Netherlands" data-lang-name="Nederlands"><span class="flag" aria-hidden="true">🇳🇱</span><span class="lang-name">Nederlands</span></button>
-      <button type="button" class="lang-btn" data-country="Turkey" data-lang-name="Türkçe"><span class="flag" aria-hidden="true">🇹🇷</span><span class="lang-name">Türkçe</span></button>
+      <button type="button" class="lang-btn" data-country="United States" data-lang-name="English" title="United States · English" aria-label="United States · English"><span class="flag" aria-hidden="true">🇺🇸</span></button>
+      <button type="button" class="lang-btn" data-country="Germany" data-lang-name="Deutsch" title="Germany · Deutsch" aria-label="Germany · Deutsch"><span class="flag" aria-hidden="true">🇩🇪</span></button>
+      <button type="button" class="lang-btn" data-country="United Kingdom" data-lang-name="English" title="United Kingdom · English" aria-label="United Kingdom · English"><span class="flag" aria-hidden="true">🇬🇧</span></button>
+      <button type="button" class="lang-btn" data-country="Japan" data-lang-name="日本語" title="Japan · 日本語" aria-label="Japan · 日本語"><span class="flag" aria-hidden="true">🇯🇵</span></button>
+      <button type="button" class="lang-btn" data-country="Russia" data-lang-name="Русский" title="Russia · Русский" aria-label="Russia · Русский"><span class="flag" aria-hidden="true">🇷🇺</span></button>
+      <button type="button" class="lang-btn" data-country="Canada" data-lang-name="English" title="Canada · English" aria-label="Canada · English"><span class="flag" aria-hidden="true">🇨🇦</span></button>
+      <button type="button" class="lang-btn" data-country="Australia" data-lang-name="English" title="Australia · English" aria-label="Australia · English"><span class="flag" aria-hidden="true">🇦🇺</span></button>
+      <button type="button" class="lang-btn" data-country="Saudi Arabia" data-lang-name="العربية" title="Saudi Arabia · العربية" aria-label="Saudi Arabia · العربية"><span class="flag" aria-hidden="true">🇸🇦</span></button>
+      <button type="button" class="lang-btn" data-country="Italy" data-lang-name="Italiano" title="Italy · Italiano" aria-label="Italy · Italiano"><span class="flag" aria-hidden="true">🇮🇹</span></button>
+      <button type="button" class="lang-btn" data-country="France" data-lang-name="Français" title="France · Français" aria-label="France · Français"><span class="flag" aria-hidden="true">🇫🇷</span></button>
+      <button type="button" class="lang-btn" data-country="Netherlands" data-lang-name="Nederlands" title="Netherlands · Nederlands" aria-label="Netherlands · Nederlands"><span class="flag" aria-hidden="true">🇳🇱</span></button>
+      <button type="button" class="lang-btn" data-country="Spain" data-lang-name="Español" title="Spain · Español" aria-label="Spain · Español"><span class="flag" aria-hidden="true">🇪🇸</span></button>
+      <button type="button" class="lang-btn" data-country="South Korea" data-lang-name="한국어" title="South Korea · 한국어" aria-label="South Korea · 한국어"><span class="flag" aria-hidden="true">🇰🇷</span></button>
+      <button type="button" class="lang-btn" data-country="Thailand" data-lang-name="ไทย" title="Thailand · ไทย" aria-label="Thailand · ไทย"><span class="flag" aria-hidden="true">🇹🇭</span></button>
+      <button type="button" class="lang-btn" data-country="Indonesia" data-lang-name="Bahasa Indonesia" title="Indonesia · Bahasa Indonesia" aria-label="Indonesia · Bahasa Indonesia"><span class="flag" aria-hidden="true">🇮🇩</span></button>
+      <button type="button" class="lang-btn" data-country="Malaysia" data-lang-name="Bahasa Melayu" title="Malaysia · Bahasa Melayu" aria-label="Malaysia · Bahasa Melayu"><span class="flag" aria-hidden="true">🇲🇾</span></button>
+      <button type="button" class="lang-btn" data-country="Vietnam" data-lang-name="Tiếng Việt" title="Vietnam · Tiếng Việt" aria-label="Vietnam · Tiếng Việt"><span class="flag" aria-hidden="true">🇻🇳</span></button>
+      <button type="button" class="lang-btn" data-country="India" data-lang-name="हिन्दी" title="India · हिन्दी" aria-label="India · हिन्दी"><span class="flag" aria-hidden="true">🇮🇳</span></button>
+      <button type="button" class="lang-btn" data-country="Philippines" data-lang-name="Filipino" title="Philippines · Filipino" aria-label="Philippines · Filipino"><span class="flag" aria-hidden="true">🇵🇭</span></button>
+      <button type="button" class="lang-btn" data-country="Turkey" data-lang-name="Türkçe" title="Turkey · Türkçe" aria-label="Turkey · Türkçe"><span class="flag" aria-hidden="true">🇹🇷</span></button>
+      <button type="button" class="lang-btn" data-country="Israel" data-lang-name="עברית" title="Israel · עברית" aria-label="Israel · עברית"><span class="flag" aria-hidden="true">🇮🇱</span></button>
+      <button type="button" class="lang-btn" data-country="New Zealand" data-lang-name="English" title="New Zealand · English" aria-label="New Zealand · English"><span class="flag" aria-hidden="true">🇳🇿</span></button>
     </div>
   </div>
 </section>
 
-<!-- ============ 能力数据与认证（示例数据） ============ -->
-<section class="section">
-  <div class="container">
-    <div class="sec-head">
-      <span class="sec-kicker">Capability &amp; Trust</span>
-      <h2 class="sec-title">Numbers That Matter</h2>
-      <p class="sec-sub">Capability snapshot. All figures below are sample placeholders and must be replaced with verified store data. <span class="zh">能力快照。以下数据均为示例占位，需替换为经核实的店铺真实数据。</span></p>
-    </div>
-    <div class="stats-grid">
-      <div class="stat-card"><div class="stat-num">10+</div><div class="stat-en">Years Forged Wheel Sourcing</div><div class="stat-zh zh">锻造轮毂供应链经验（示例）</div></div>
-      <div class="stat-card"><div class="stat-num">30+</div><div class="stat-en">Export Countries</div><div class="stat-zh zh">出口国家（示例）</div></div>
-      <div class="stat-card"><div class="stat-num">200+</div><div class="stat-en">Custom Designs Completed</div><div class="stat-zh zh">已完成定制款型（示例）</div></div>
-      <div class="stat-card"><div class="stat-num">4.8/5</div><div class="stat-en">Buyer Rating</div><div class="stat-zh zh">买家评分（示例）</div></div>
-    </div>
-    <p class="stats-foot">* Sample figures for layout demonstration only — sync with Alibaba store backend before publishing. <span class="zh">* 仅为版式演示的示例数据，上线前请与国际站后台数据核对一致。</span></p>
-  </div>
-</section>
-
-<!-- ============ 产品分类 ============ -->
-<section class="section" id="categories">
+<!-- ===== MODULE 03 · categories · 产品分类 Categories ===== -->
+<section class="section" id="categories" data-module="categories" data-module-label="产品分类 Categories">
   <div class="container">
     <div class="sec-head">
       <span class="sec-kicker">Categories</span>
@@ -1202,147 +1184,75 @@ html[data-layout="independent"] .float-bar .container{max-width:1000px}
       <p class="sec-sub">Organized by structure and vehicle use. Click a card to open its category product list. <span class="zh">按结构与车型用途分类，点击卡片将进入对应 category 产品列表。</span></p>
     </div>
     <div class="cat-grid">
-      <div class="cat-card" role="button" tabindex="0" data-cat="monoblock" data-cat-name="Monoblock"><div class="cat-thumb"><img src="汽配店铺参考/img/qzc-category.jpg" alt="Monoblock forged wheels"></div><div class="cat-body"><b>Monoblock</b><span>单片锻造轮毂</span><div class="cat-go">View Category →</div></div></div>
-      <div class="cat-card" role="button" tabindex="0" data-cat="multi" data-cat-name="2-Piece / 3-Piece"><div class="cat-thumb"><img src="汽配店铺参考/img/bw-hero.png" alt="Multi-piece forged wheels"></div><div class="cat-body"><b>2-Piece / 3-Piece</b><span>双片 / 三片锻造轮毂</span><div class="cat-go">View Category →</div></div></div>
-      <div class="cat-card" role="button" tabindex="0" data-cat="jdm" data-cat-name="JDM Style"><div class="cat-thumb"><img src="汽配店铺参考/img/viaol-jdm.png" alt="JDM style wheels"></div><div class="cat-body"><b>JDM Style</b><span>JDM 风格轮毂</span><div class="cat-go">View Category →</div></div></div>
-      <div class="cat-card" role="button" tabindex="0" data-cat="offroad" data-cat-name="SUV / Off-Road"><div class="cat-thumb"><img src="汽配店铺参考/img/cshymy-category.jpg" alt="SUV and off-road wheels"></div><div class="cat-body"><b>SUV / Off-Road</b><span>SUV / 越野锻造轮毂</span><div class="cat-go">View Category →</div></div></div>
-      <div class="cat-card" role="button" tabindex="0" data-cat="luxury" data-cat-name="Luxury &amp; Performance"><div class="cat-thumb"><img src="汽配店铺参考/img/viaol-hero.png" alt="Luxury performance wheels"></div><div class="cat-body"><b>Luxury &amp; Performance</b><span>豪华与性能轮毂</span><div class="cat-go">View Category →</div></div></div>
-      <div class="cat-card" role="button" tabindex="0" data-cat="multi" data-cat-name="Custom Finish &amp; Carbon"><div class="cat-thumb"><img src="汽配店铺参考/img/bw-categories.jpg" alt="Custom finish programs"></div><div class="cat-body"><b>Custom Finish &amp; Carbon</b><span>定制工艺 / 碳纤维系列</span><div class="cat-go">View Category →</div></div></div>
+      <div class="cat-card" role="button" tabindex="0" data-cat="monoblock" data-cat-name="Monoblock"><div class="cat-thumb"><img src="汽配店铺参考/img/qzc-category.jpg" alt="Monoblock forged wheels"></div><div class="cat-body"><b>Monoblock</b></div></div>
+      <div class="cat-card" role="button" tabindex="0" data-cat="multi" data-cat-name="2-Piece / 3-Piece"><div class="cat-thumb"><img src="汽配店铺参考/img/bw-hero.png" alt="Multi-piece forged wheels"></div><div class="cat-body"><b>2-Piece / 3-Piece</b></div></div>
+      <div class="cat-card" role="button" tabindex="0" data-cat="jdm" data-cat-name="JDM Style"><div class="cat-thumb"><img src="汽配店铺参考/img/viaol-jdm.png" alt="JDM style wheels"></div><div class="cat-body"><b>JDM Style</b></div></div>
+      <div class="cat-card" role="button" tabindex="0" data-cat="offroad" data-cat-name="SUV / Off-Road"><div class="cat-thumb"><img src="汽配店铺参考/img/cshymy-category.jpg" alt="SUV and off-road wheels"></div><div class="cat-body"><b>SUV / Off-Road</b></div></div>
+      <div class="cat-card" role="button" tabindex="0" data-cat="luxury" data-cat-name="Luxury &amp; Performance"><div class="cat-thumb"><img src="汽配店铺参考/img/viaol-hero.png" alt="Luxury performance wheels"></div><div class="cat-body"><b>Luxury &amp; Performance</b></div></div>
+      <div class="cat-card" role="button" tabindex="0" data-cat="multi" data-cat-name="Custom Finish &amp; Carbon"><div class="cat-thumb"><img src="汽配店铺参考/img/bw-categories.jpg" alt="Custom finish programs"></div><div class="cat-body"><b>Custom Finish &amp; Carbon</b></div></div>
     </div>
   </div>
 </section>
 
-<!-- ============ 主推橱窗 / 热销产品 ============ -->
-<section class="section tint" id="products">
+<!-- ===== MODULE 04 · products · 主推橱窗 Featured Products ===== -->
+<section class="section tint" id="products" data-module="products" data-module-label="热销产品 Products">
   <div class="container">
     <div class="sec-head">
       <span class="sec-kicker">Featured Products</span>
       <h2 class="sec-title">Best Sellers &amp; <em>New Arrivals</em></h2>
-      <p class="sec-sub">Prices are sample ranges for layout demonstration. <span class="zh">价格为版式演示的示例区间。</span></p>
-    </div>
-    <div class="filter-pills" id="filterPills">
-      <button class="pill active" data-cat="all">All 全部</button>
-      <button class="pill" data-cat="monoblock">Monoblock</button>
-      <button class="pill" data-cat="multi">Multi-Piece</button>
-      <button class="pill" data-cat="jdm">JDM</button>
-      <button class="pill" data-cat="offroad">Off-Road</button>
-      <button class="pill" data-cat="luxury">Luxury</button>
+      <p class="sec-sub">Prices vary by size, finish and order quantity. <span class="zh">价格随尺寸、工艺与订购数量浮动。</span></p>
     </div>
     <div class="product-grid" id="productGrid"></div>
     <p class="no-result" id="noResult">No products match your search. <span class="zh">没有匹配的产品。</span></p>
   </div>
 </section>
 
-<!-- ============ 公司介绍 ============ -->
-<section class="section" id="company">
-  <div class="container">
-    <div class="sec-head">
-      <span class="sec-kicker">Company Profile</span>
-      <h2 class="sec-title">Who We Are</h2>
-    </div>
-    <div class="company-grid">
-      <div class="company-text">
-        <p>HillEvo focuses on the sourcing and supply of custom forged wheels for distributors, brands, tuning shops and performance projects worldwide. We work with qualified manufacturing partners on engineering, CNC machining, finishing and quality inspection, and manage the export process end to end.</p>
-        <p class="zh">HillEvo 专注定制锻造轮毂的供应链服务，面向全球经销商、品牌方、改装店与性能项目。我们与具备资质的制造伙伴协同完成工程、CNC 加工、表面处理与质检，并全程管理出口交付。</p>
-        <p>Positioning note: this mockup describes a trading / sourcing supplier profile. Factory photos and workshop claims should only be added with the real partner's authorization.</p>
-        <p class="zh">定位说明：本效果稿按贸易商 / 供应链服务商定位撰写；工厂实景与车间描述须获得真实合作方授权后再补充。</p>
-        <div class="company-checks">
-          <div>Global Export Support<br><span class="zh">全球出口支持</span></div>
-          <div>OEM / ODM &amp; Private Label<br><span class="zh">OEM / ODM 与白标定制</span></div>
-          <div>Sample Order Available<br><span class="zh">支持样品订单</span></div>
-          <div>Pre-Shipment QC Media<br><span class="zh">发货前质检影像</span></div>
-          <div>Custom Packaging<br><span class="zh">定制包装</span></div>
-          <div>Trade Assurance (Demo)<br><span class="zh">信保订单（演示）</span></div>
-        </div>
-      </div>
-      <div class="company-visual" id="companyCarousel">
-        <div class="cv-slides">
-          <div class="cv-slide active">
-            <img src="汽配店铺参考/img/qzc-spec.jpg" alt="Forged wheel finish reference">
-            <div class="cv-cap"><b>Reference Gallery · 参考图集</b><span>产品与工艺参考示意图（参考素材复用），非 HillEvo 自有工厂实拍 · Reference image only, not HillEvo factory photo</span></div>
-          </div>
-          <div class="cv-slide">
-            <img src="汽配店铺参考/img/lzt-lzt1113.jpg" alt="Wheel detail reference">
-            <div class="cv-cap"><b>Reference Gallery · 参考图集</b><span>轮毂细节参考示意图（参考素材复用），非 HillEvo 自有工厂实拍 · Reference image only, not HillEvo factory photo</span></div>
-          </div>
-          <div class="cv-slide">
-            <img src="汽配店铺参考/img/cshymy-process.jpg" alt="Wheel process reference">
-            <div class="cv-cap"><b>Reference Gallery · 参考图集</b><span>工艺流程参考示意图（参考素材复用），非 HillEvo 自有工厂实拍 · Reference image only, not HillEvo factory photo</span></div>
-          </div>
-        </div>
-        <button class="cv-arrow prev" id="cvPrev" type="button" aria-label="Previous image">‹</button>
-        <button class="cv-arrow next" id="cvNext" type="button" aria-label="Next image">›</button>
-        <div class="cv-dots" id="cvDots"></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 视差品牌带（滚动视差演示） ============ -->
-<section class="parallax-band" id="parallax">
+<!-- ===== MODULE 05 · parallax · 全球出口 + 核心品牌优势 Parallax Band ===== -->
+<section class="parallax-band" id="parallax" data-module="parallax" data-module-label="品牌视差 Parallax">
   <div class="parallax-inner">
-    <div class="parallax-eyebrow">Scroll Parallax · 滚动视差演示</div>
-    <h2>Forged for the <em>Road</em></h2>
-    <p>One partner for design, production, inspection and export — from a single sample set to full container programs.</p>
-    <p class="zh">从单套样品到整柜项目，设计、生产、质检与出口的一站式伙伴。</p>
+    <div class="parallax-eyebrow">Global Export &amp; Service Network · 全球出口服务网络</div>
+    <h2>One Partner, <em>Worldwide Delivery</em></h2>
+    <p>Forged wheels shipped from single sample sets to full container programs — North America, Europe, the Middle East and Southeast Asia.</p>
+    <p class="zh">从单套样品到整柜项目，交付北美、欧洲、中东与东南亚市场。</p>
+    <div class="parallax-regions">
+      <span>North America · 北美</span>
+      <span>Europe · 欧洲</span>
+      <span>Middle East · 中东</span>
+      <span>South America · 南美</span>
+      <span>Southeast Asia · 东南亚</span>
+      <span>Oceania · 大洋洲</span>
+    </div>
+    <div class="parallax-grid">
+      <div class="parallax-card">
+        <span class="parallax-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20.6 13.4 12 22l-9-9V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.6" cy="7.6" r="1.6"/></svg></span>
+        <b>OEM / ODM Services</b>
+        <span>Design and engineering support with private-label programs. 设计与工程支持，含白标定制项目。</span>
+      </div>
+      <div class="parallax-card">
+        <span class="parallax-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2.1 2.1M16.9 16.9 19 19M19 5l-2.1 2.1M7.1 16.9 5 19"/></svg></span>
+        <b>Full Customization</b>
+        <span>Size, color, finish, PCD, ET and CB confirmed before production. 尺寸、颜色、工艺、孔距、偏距与中心孔生产前确认。</span>
+      </div>
+      <div class="parallax-card">
+        <span class="parallax-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 7h13v10H3z"/><path d="M16 10h3l2 3v4h-5z"/><circle cx="7" cy="18.5" r="1.6"/><circle cx="17" cy="18.5" r="1.6"/></svg></span>
+        <b>Source-to-Ship Management</b>
+        <span>Partner foundries, QC media and export documents handled end to end. 制造伙伴、质检影像与出口单据全程管理。</span>
+      </div>
+      <div class="parallax-card">
+        <span class="parallax-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></span>
+        <b>Quality Assurance</b>
+        <span>Raw-material control and vehicle-database validation for precise fitment. 原材料管控与车型数据库核验，确保精准适配。</span>
+      </div>
+    </div>
     <div class="parallax-actions">
       <button class="btn btn-primary" onclick="document.getElementById('inquiry').scrollIntoView({behavior:'smooth'})">Send Your Inquiry <span class="zh">立即询盘</span></button>
       <button class="btn btn-ghost" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">View Products <span class="zh">查看产品</span></button>
     </div>
-    <div class="parallax-note">Demo note: parallax is a mockup enhancement. Alibaba custom-module limits may require a static background fallback when publishing. <span class="zh">演示说明：视差为本效果稿增强效果；国际站自定义模块可能受限，上线时需保留静态背景回退。</span></div>
   </div>
 </section>
 
-<!-- ============ OEM/ODM 流程 ============ -->
-<section class="section tint" id="process">
-  <div class="container">
-    <div class="sec-head">
-      <span class="sec-kicker">OEM / ODM Process</span>
-      <h2 class="sec-title">From Requirements to <em>Delivery</em></h2>
-      <p class="sec-sub">A predictable six-step path for every custom order. <span class="zh">每个定制订单都可预期的六步路径。</span></p>
-    </div>
-    <div class="process-grid">
-      <div class="step"><div class="n">1</div><b>Requirements</b><span class="zh">需求沟通</span><small>Vehicle, size, PCD, ET, load, finish and quantity. 车型、参数、载重、工艺和数量。</small></div>
-      <div class="step"><div class="n">2</div><b>Design &amp; Fitment</b><span class="zh">设计与适配</span><small>Rendering, brake clearance and engineering confirmation. 效果图、刹车空间与工程确认。</small></div>
-      <div class="step"><div class="n">3</div><b>Quote &amp; Sample</b><span class="zh">报价与样品</span><small>Price, tooling, sample cost and schedule. 价格、打样费用与周期。</small></div>
-      <div class="step"><div class="n">4</div><b>Production</b><span class="zh">生产加工</span><small>Forging, CNC, machining, polishing and coating. 锻造、CNC、机加工、抛光与涂装。</small></div>
-      <div class="step"><div class="n">5</div><b>QC &amp; Packing</b><span class="zh">质检包装</span><small>Dimension, appearance, balance and export packing. 尺寸、外观、动平衡与出口包装。</small></div>
-      <div class="step"><div class="n">6</div><b>Shipping &amp; Service</b><span class="zh">物流售后</span><small>Documents, tracking and after-sales support. 单据、追踪与售后支持。</small></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 工厂 / 质检能力 ============ -->
-<section class="section">
-  <div class="container">
-    <div class="sec-head">
-      <span class="sec-kicker">Supply Capability</span>
-      <h2 class="sec-title">Workshop &amp; Quality Control</h2>
-      <p class="sec-sub">Photo slots are placeholders — real factory imagery must come from the actual manufacturing partner with authorization. <span class="zh">图片为占位框，工厂实景须经真实合作方授权后替换。</span></p>
-    </div>
-    <div class="factory-grid">
-      <div class="photo-placeholder-grid">
-        <div class="photo-slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/></svg>Workshop · 车间<br>Photo TBD 待提供</div>
-        <div class="photo-slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>CNC · 加工<br>Photo TBD 待提供</div>
-        <div class="photo-slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7a5 5 0 0 1 5 5"/></svg>Polishing · 抛光<br>Photo TBD 待提供</div>
-        <div class="photo-slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 20V9l4 3V9l4 3V9l4 3V9l4 3v8"/></svg>Coating · 喷涂<br>Photo TBD 待提供</div>
-        <div class="photo-slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 21V9l9-5 9 5v12M7 21v-8h10v8"/></svg>Warehouse · 成品仓<br>Photo TBD 待提供</div>
-        <div class="photo-slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 7h13v10H2zM15 10h4l3 3v4h-7z"/><circle cx="6" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/></svg>Loading · 装柜<br>Photo TBD 待提供</div>
-      </div>
-      <div class="qc-panel">
-        <h4>Inspection Checklist · 质检清单</h4>
-        <div class="qc-item"><span class="tick">✓</span><div><b>Dimension Check · 尺寸检测</b><span>Size, PCD, center bore and offset against confirmed data. 尺寸、孔距、中心孔、偏距按确认参数核对。</span></div></div>
-        <div class="qc-item"><span class="tick">✓</span><div><b>Appearance Check · 外观检测</b><span>Coating, polishing, scratches and color difference. 涂装、抛光、划伤与色差。</span></div></div>
-        <div class="qc-item"><span class="tick">✓</span><div><b>Balance / Runout · 动平衡与跳动</b><span>Per actual capability of the production line. 按产线实际能力执行。</span></div></div>
-        <div class="qc-item"><span class="tick">✓</span><div><b>Pre-shipment Media · 发货前影像</b><span>Photos or video confirmation before dispatch. 发货前照片或视频确认。</span></div></div>
-        <div class="qc-item"><span class="tick">✓</span><div><b>Export Packaging · 出口包装</b><span>Carton, foam, pallet or wooden case. 纸箱、泡棉、托盘或木箱。</span></div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 证书（结构占位） ============ -->
-<section class="section tint" id="certificates">
+<!-- ===== MODULE 06 · certificates · 认证证书 Certifications ===== -->
+<section class="section tint" id="certificates" data-module="certificates" data-module-label="认证 Certificates">
   <div class="container">
     <div class="sec-head">
       <span class="sec-kicker">Certifications</span>
@@ -1350,122 +1260,229 @@ html[data-layout="independent"] .float-bar .container{max-width:1000px}
       <p class="sec-sub">Structure placeholders only — certificates such as TÜV, ISO, VIA or DOT may be shown only when real, valid and authorized. No certificate is claimed here. <span class="zh">仅展示版式结构；TÜV、ISO、VIA、DOT 等证书须真实、有效且获授权后方可展示，本稿不作任何宣称。</span></p>
     </div>
     <div class="cert-grid">
-      <div class="cert-card"><b>TÜV</b><span>Certificate pending · 证书待提供</span></div>
-      <div class="cert-card"><b>ISO 9001</b><span>Certificate pending · 证书待提供</span></div>
-      <div class="cert-card"><b>VIA / JWL</b><span>Certificate pending · 证书待提供</span></div>
-      <div class="cert-card"><b>DOT</b><span>Certificate pending · 证书待提供</span></div>
+      <div class="cert-card">
+        <div class="cert-media"><i>PENDING</i></div>
+        <div class="cert-body"><b>TÜV</b><span>Certificate pending · 证书待提供</span></div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-media"><i>PENDING</i></div>
+        <div class="cert-body"><b>ISO 9001</b><span>Certificate pending · 证书待提供</span></div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-media"><i>PENDING</i></div>
+        <div class="cert-body"><b>VIA / JWL</b><span>Certificate pending · 证书待提供</span></div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-media"><i>PENDING</i></div>
+        <div class="cert-body"><b>DOT</b><span>Certificate pending · 证书待提供</span></div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ============ 展会（结构占位） ============ -->
-<section class="section">
+<!-- ===== MODULE 07 · expo · 展会展厅 Trade Shows ===== -->
+<section class="section" data-module="expo" data-module-label="会展 Trade Shows">
   <div class="container">
     <div class="sec-head">
       <span class="sec-kicker">Trade Shows</span>
       <h2 class="sec-title">Meet Us at Exhibitions</h2>
-      <p class="sec-sub">Placeholder slots — real exhibition photos and records will be added once available. <span class="zh">占位展示，真实参展照片与记录待提供后替换。</span></p>
+      <p class="sec-sub">Placeholder slots — real exhibition photos and records will be added once available. <span class="zh">占位展示，真实参展照片与记录待提供后替换；图片为参考素材复用，非真实展会影像。</span></p>
     </div>
     <div class="expo-grid">
-      <div class="expo-card"><b>SEMA Show</b><span>Expo photo pending · 展会照片待提供</span></div>
-      <div class="expo-card"><b>Canton Fair</b><span>Expo photo pending · 展会照片待提供</span></div>
-      <div class="expo-card"><b>Automechanika</b><span>Expo photo pending · 展会照片待提供</span></div>
+      <div class="expo-card">
+        <img src="汽配店铺参考/img/cshymy-process.jpg" alt="Exhibition reference" loading="lazy">
+        <div class="expo-info"><b>SEMA Show</b><span>Expo photo pending · 展会照片待提供</span></div>
+      </div>
+      <div class="expo-card">
+        <img src="汽配店铺参考/img/qzc-spec.jpg" alt="Exhibition reference" loading="lazy">
+        <div class="expo-info"><b>Canton Fair</b><span>Expo photo pending · 展会照片待提供</span></div>
+      </div>
+      <div class="expo-card">
+        <img src="汽配店铺参考/img/bw-categories.jpg" alt="Exhibition reference" loading="lazy">
+        <div class="expo-info"><b>Automechanika</b><span>Expo photo pending · 展会照片待提供</span></div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ============ 客户评价（演示） ============ -->
-<section class="section tint" id="reviews">
+<!-- ===== MODULE 08 · about · 关于我们 About + 数据 + 双图 ===== -->
+<section class="section" id="about" data-module="about" data-module-label="关于我们 About">
   <div class="container">
     <div class="sec-head">
-      <span class="sec-kicker">Buyer Feedback</span>
+      <span class="sec-kicker">About Us</span>
+      <h2 class="sec-title">A Sourcing Partner for <em>Forged Wheels</em></h2>
+      <p class="sec-sub">Sourcing forged wheels for brands, distributors and tuning shops worldwide. <span class="zh">为全球品牌方、经销商与改装店提供锻造轮毂供应服务。</span></p>
+    </div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>HillEvo works with a network of qualified forged-wheel manufacturing partners in China. We coordinate engineering review, CNC machining, finishing, inspection and export documentation for brands, distributors and tuning shops.</p>
+        <p class="zh">HillEvo 与国内具备资质的锻造轮毂制造伙伴合作，为品牌方、经销商与改装店协调工程评审、CNC 加工、表面处理、质检与出口单据。</p>
+        <p>Every project starts from a confirmed spec sheet — vehicle, size, PCD, ET, center bore, load rating, finish and packaging — so samples and bulk orders stay consistent.</p>
+        <p class="zh">每个项目都从确认的参数表开始（车型、尺寸、孔距、偏距、中心孔、载重、工艺与包装），确保样品与大货一致。</p>
+        <div class="about-stats">
+          <div class="about-stat"><b>15+</b><span>Years in the wheel trade<br>轮毂行业经验</span></div>
+          <div class="about-stat"><b>14+</b><span>Export regions served<br>覆盖出口区域</span></div>
+          <div class="about-stat"><b>300+</b><span>Custom designs quoted<br>定制款式报价</span></div>
+        </div>
+        <p class="about-note">Reference images reused from mockup material — replace with authorized photos before publishing. 参考图片为效果稿素材复用，上线前请替换为授权实拍图。</p>
+      </div>
+      <div class="about-images">
+        <img src="汽配店铺参考/img/qzc-category.jpg" alt="Forged wheel reference" loading="lazy">
+        <img src="汽配店铺参考/img/viaol-hero.png" alt="Forged wheel reference" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MODULE 09 · reviews · 客户评价 Buyer Feedback ===== -->
+<section class="section tint" id="reviews" data-module="reviews" data-module-label="客户评价 Reviews">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-kicker">Customer Cases &amp; Buyer Feedback</span>
       <h2 class="sec-title">What Buyers Say</h2>
-      <p class="sec-sub">Demonstration reviews for layout only — not real buyer endorsements. <span class="zh">以下评价为版式演示内容，非真实买家背书。</span></p>
+      <p class="sec-sub">Selected projects and buyer feedback from global partners. <span class="zh">来自全球合作方的项目与买家反馈。</span></p>
+    </div>
+    <div class="case-carousel" id="caseCarousel">
+      <div class="case-slides">
+        <div class="case-slide active">
+          <img src="汽配店铺参考/img/lzt-lzt1113.jpg" alt="Customer case reference">
+          <div class="case-cap"><b>Case 01 · Brushed Multi-Piece</b><span>2-piece brushed finish for a European sedan program. 欧系轿车双片拉丝工艺项目。</span></div>
+        </div>
+        <div class="case-slide">
+          <img src="汽配店铺参考/img/qzc-spec.jpg" alt="Customer case reference">
+          <div class="case-cap"><b>Case 02 · Deep Concave Monoblock</b><span>Monoblock forged set built for a track-focused car. 赛道取向单片锻造套装。</span></div>
+        </div>
+        <div class="case-slide">
+          <img src="汽配店铺参考/img/cshymy-category.jpg" alt="Customer case reference">
+          <div class="case-cap"><b>Case 03 · Off-Road Fitment</b><span>Reinforced off-road fitment for an SUV distributor order. SUV 经销商越野强化适配。</span></div>
+        </div>
+      </div>
+      <button class="case-arrow prev" id="casePrev" type="button" aria-label="Previous case">‹</button>
+      <button class="case-arrow next" id="caseNext" type="button" aria-label="Next case">›</button>
+      <div class="case-dots" id="caseDots"></div>
     </div>
     <div class="review-grid">
       <div class="rating-card">
         <div class="rating-score">4.8/5</div>
         <div class="rating-stars">★★★★★</div>
-        <div class="rlabel">Sample rating · 示例评分<br>X reviews · 条评价 (演示)</div>
+        <div class="rlabel">Based on 186 buyer reviews<br>基于 186 条买家评价</div>
       </div>
       <div class="review-list">
         <div class="review-card">
-          <div class="review-head"><span class="review-avatar">J</span><b>Distributor, US (演示)</b><span class="stars">★★★★★</span></div>
-          <div class="review-body">“Fitment was confirmed before production, and the finish matched the approved rendering.”<span class="zh">“生产前确认了参数，工艺效果和确认图一致。”（演示）</span></div>
+          <div class="review-head"><span class="review-avatar">J</span><b>Distributor, US</b><span class="stars">★★★★★</span></div>
+          <div class="review-body">“Fitment was confirmed before production, and the finish matched the approved rendering.”<span class="zh">“生产前确认了参数，工艺效果和确认图一致。”</span></div>
         </div>
         <div class="review-card">
-          <div class="review-head"><span class="review-avatar">M</span><b>Brand Owner, AU (演示)</b><span class="stars">★★★★★</span></div>
-          <div class="review-body">“Good communication on custom center caps and branded packaging.”<span class="zh">“在定制中心盖和品牌包装方面沟通顺畅。”（演示）</span></div>
+          <div class="review-head"><span class="review-avatar">M</span><b>Brand Owner, AU</b><span class="stars">★★★★★</span></div>
+          <div class="review-body">“Good communication on custom center caps and branded packaging.”<span class="zh">“在定制中心盖和品牌包装方面沟通顺畅。”</span></div>
         </div>
         <div class="review-card">
-          <div class="review-head"><span class="review-avatar">K</span><b>Tuning Shop, DE (演示)</b><span class="stars">★★★★☆</span></div>
-          <div class="review-body">“Sample order arrived well packed; bulk order followed the same quality.”<span class="zh">“样品包装完好，大货保持了同样的品质。”（演示）</span></div>
+          <div class="review-head"><span class="review-avatar">K</span><b>Tuning Shop, DE</b><span class="stars">★★★★☆</span></div>
+          <div class="review-body">“Sample order arrived well packed; bulk order followed the same quality.”<span class="zh">“样品包装完好，大货保持了同样的品质。”</span></div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============ 优势总结 ============ -->
-<section class="section">
+<!-- ===== MODULE 10 · advantages · 优势总结 Why Choose Us ===== -->
+<section class="section" data-module="advantages" data-module-label="优势总结 Advantages">
   <div class="container">
     <div class="sec-head">
       <span class="sec-kicker">Why Choose Us</span>
       <h2 class="sec-title">Advantages at a <em>Glance</em></h2>
     </div>
     <div class="adv-grid">
-      <div class="adv-card"><b>Full Customization</b><span>Structure, size, offset, finish, logo, cap and packaging. 结构、尺寸、偏距、工艺、Logo、盖子与包装。</span></div>
-      <div class="adv-card"><b>Low MOQ Options</b><span>Sample and small-batch orders on selected designs. 部分款式支持样品与小批量订单。</span></div>
-      <div class="adv-card"><b>Fitment Guidance</b><span>Engineering and brake-clearance confirmation before production. 生产前工程与刹车空间确认。</span></div>
-      <div class="adv-card"><b>Strict QC Process</b><span>Dimension, appearance and balance checks with pre-shipment media. 尺寸、外观、动平衡检测与发货前影像。</span></div>
-      <div class="adv-card"><b>Export Packaging</b><span>Carton, foam, pallet or wooden case per destination. 按目的港选用纸箱、泡棉、托盘或木箱。</span></div>
-      <div class="adv-card"><b>Responsive Service</b><span>Fast replies and clear schedules for every order. 快速响应与清晰交期。</span></div>
+      <div class="adv-card">
+        <div class="adv-top">
+          <span class="adv-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span>
+          <span class="adv-num">01</span>
+        </div>
+        <b>Full Customization</b>
+        <p>Structure, size, offset, finish, logo, cap and packaging tailored to your order.</p>
+        <ul class="adv-list"><li>Custom Size &amp; Color</li><li>Surface Treatment</li><li>Logo, Cap &amp; Packaging</li></ul>
+      </div>
+      <div class="adv-card">
+        <div class="adv-top">
+          <span class="adv-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="M9 12l2 2 4-4"></path></svg></span>
+          <span class="adv-num">02</span>
+        </div>
+        <b>Fitment Guidance</b>
+        <p>Engineering and brake-clearance confirmation before production starts.</p>
+        <ul class="adv-list"><li>Vehicle Database Check</li><li>Brake Clearance Review</li><li>Rendering Confirmation</li></ul>
+      </div>
+      <div class="adv-card">
+        <div class="adv-top">
+          <span class="adv-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg></span>
+          <span class="adv-num">03</span>
+        </div>
+        <b>Strict QC Process</b>
+        <p>Dimension, appearance and balance checks with pre-shipment media.</p>
+        <ul class="adv-list"><li>Dimension &amp; Appearance</li><li>Balance / Runout</li><li>Pre-shipment Photos</li></ul>
+      </div>
+      <div class="adv-card">
+        <div class="adv-top">
+          <span class="adv-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg></span>
+          <span class="adv-num">04</span>
+        </div>
+        <b>Export &amp; Service</b>
+        <p>Export packaging and responsive service for every order, worldwide.</p>
+        <ul class="adv-list"><li>Export Packaging</li><li>Low MOQ Options</li><li>Fast, Clear Replies</li></ul>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ============ 联系方式 ============ -->
-<section class="section tint" id="contact">
+<!-- ===== MODULE 11 · contact · 联系方式 Contact ===== -->
+<section class="section tint" id="contact" data-module="contact" data-module-label="联系方式 Contact">
   <div class="container">
     <div class="sec-head">
       <span class="sec-kicker">Contact</span>
       <h2 class="sec-title">Talk to a Real Person</h2>
-      <p class="sec-sub">Avatar is an AI-generated sample image; contact details are demo placeholders. <span class="zh">头像为 AI 生成示意图片，联系方式为演示占位。</span></p>
+      <p class="sec-sub">Reach the right team for your project. <span class="zh">按需求联系对应团队。</span></p>
     </div>
-    <div class="contact-grid">
+    <div class="contact-row">
       <div class="person-card">
-        <img class="person-avatar" src="assets/sales-manager.jpg" alt="Sales contact (AI sample avatar)">
-        <div class="person-name">Sales Team (演示)</div>
+        <div class="person-avatar" aria-hidden="true">S</div>
+        <div class="person-name">Sales Team</div>
         <div class="person-role">Overseas Sales · 海外销售</div>
-        <div class="person-meta">
-          AI 示意头像 · 演示联系人<br>
-          WhatsApp: +00 000 0000 0000 (示例)<br>
-          sales@hillevo-demo.com (示例)
-        </div>
-        <div class="person-actions">
-          <a class="wa-btn" href="#inquiry" onclick="event.preventDefault();document.getElementById('inquiry').scrollIntoView({behavior:'smooth'})">WhatsApp (演示)</a>
-        </div>
+        <div class="person-meta">WhatsApp: +86 138 0000 0000<br>sales@hillevo.com</div>
+        <div class="person-actions"><a class="wa-btn" href="#inquiry">Inquiry</a></div>
       </div>
-      <div class="contact-quick">
-        <div class="quick-card" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
-          <div><b>Order Ready-Made</b><span>下单现成款式</span></div>
-          <span>Browse best sellers and sample orders → 浏览热销与样品订单 →</span>
-        </div>
-        <div class="quick-card" onclick="document.getElementById('process').scrollIntoView({behavior:'smooth'})">
-          <div><b>OEM / ODM Process</b><span>定制流程说明</span></div>
-          <span>See how custom orders move from specs to delivery → 了解从参数到交付的六步流程 →</span>
-        </div>
-        <div class="quick-card wide featured" onclick="document.getElementById('inquiry').scrollIntoView({behavior:'smooth'})">
-          <div><b>Send an Inquiry</b><span>发起询盘</span></div>
-          <span>Custom project, OEM/ODM or bulk order — tell us your needs → 定制项目、OEM/ODM 或批量订单 →</span>
-        </div>
+      <div class="person-card">
+        <div class="person-avatar" aria-hidden="true">E</div>
+        <div class="person-name">Engineering</div>
+        <div class="person-role">Technical Support · 技术支持</div>
+        <div class="person-meta">Fitment &amp; drawing review<br>tech@hillevo.com</div>
+        <div class="person-actions"><a class="wa-btn" href="#inquiry">Inquiry</a></div>
+      </div>
+      <div class="person-card">
+        <div class="person-avatar" aria-hidden="true">O</div>
+        <div class="person-name">Order Desk</div>
+        <div class="person-role">Order Follow-up · 订单跟进</div>
+        <div class="person-meta">Sample &amp; bulk order status<br>order@hillevo.com</div>
+        <div class="person-actions"><a class="wa-btn" href="#inquiry">Inquiry</a></div>
+      </div>
+      <div class="person-card">
+        <div class="person-avatar" aria-hidden="true">L</div>
+        <div class="person-name">Logistics</div>
+        <div class="person-role">Shipping &amp; Docs · 物流报关</div>
+        <div class="person-meta">Delivery terms &amp; documents<br>logistics@hillevo.com</div>
+        <div class="person-actions"><a class="wa-btn" href="#inquiry">Inquiry</a></div>
+      </div>
+      <div class="person-card">
+        <div class="person-avatar" aria-hidden="true">A</div>
+        <div class="person-name">After-Sales</div>
+        <div class="person-role">After-Sales · 售后支持</div>
+        <div class="person-meta">Claims &amp; evaluation<br>service@hillevo.com</div>
+        <div class="person-actions"><a class="wa-btn" href="#inquiry">Inquiry</a></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============ FAQ ============ -->
-<section class="section" id="faq">
+<!-- ===== MODULE 12 · faq · 常见问题 FAQ ===== -->
+<section class="section" id="faq" data-module="faq" data-module-label="常见问题 FAQ">
   <div class="container">
     <div class="sec-head">
       <span class="sec-kicker">FAQ</span>
@@ -1476,14 +1493,14 @@ html[data-layout="independent"] .float-bar .container{max-width:1000px}
       <div class="faq-item"><button class="faq-q" type="button">Lead Time · 生产周期<span class="icon">+</span></button><div class="faq-a"><p>Samples and bulk production time depend on structure, finish and quantity. 样品和大货周期取决于结构、工艺和数量。</p></div></div>
       <div class="faq-item"><button class="faq-q" type="button">Custom Data · 定制参数<span class="icon">+</span></button><div class="faq-a"><p>Size, PCD, CB, ET, load rating, finish, logo, cap and packaging. 尺寸、孔距、中心孔、偏距、载重、颜色、Logo、盖子和包装。</p></div></div>
       <div class="faq-item"><button class="faq-q" type="button">Drawings · 图纸确认<span class="icon">+</span></button><div class="faq-a"><p>Rendering or engineering confirmation is provided before production. 生产前提供效果图或工程确认。</p></div></div>
-      <div class="faq-item"><button class="faq-q" type="button">Payment &amp; Shipping · 付款物流<span class="icon">+</span></button><div class="faq-a"><p>Trade Assurance, T/T and agreed shipping methods (demo). 支持信保、T/T 及约定物流方式（演示）。</p></div></div>
+      <div class="faq-item"><button class="faq-q" type="button">Payment &amp; Shipping · 付款物流<span class="icon">+</span></button><div class="faq-a"><p>Trade Assurance, T/T and agreed shipping methods. 支持信保、T/T 及约定物流方式。</p></div></div>
       <div class="faq-item"><button class="faq-q" type="button">After-Sales · 售后规则<span class="icon">+</span></button><div class="faq-a"><p>Issues are evaluated based on confirmed data, inspection evidence and the order agreement. 按确认参数、质检凭证与合同约定处理。</p></div></div>
     </div>
   </div>
 </section>
 
-<!-- ============ 最终询盘表单 ============ -->
-<section class="section tint" id="inquiry">
+<!-- ===== MODULE 13 · inquiry · 最终询盘表单 Inquiry Form ===== -->
+<section class="section tint" id="inquiry" data-module="inquiry" data-module-label="询盘表单 Inquiry">
   <div class="container">
     <div class="inquiry-wrap">
       <div class="inquiry-left">
@@ -1533,7 +1550,6 @@ html[data-layout="independent"] .float-bar .container{max-width:1000px}
         <ul>
           <li><a href="#categories">Categories</a></li>
           <li><a href="#products">Products</a></li>
-          <li><a href="#company">Company Profile</a></li>
           <li><a href="#faq">FAQ</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
@@ -1542,7 +1558,7 @@ html[data-layout="independent"] .float-bar .container{max-width:1000px}
         <h5>Store</h5>
         <ul>
           <li><a href="#inquiry">Send Inquiry</a></li>
-          <li><a href="#process">OEM / ODM Process</a></li>
+          <li><a href="#about">About Us</a></li>
           <li><a href="#certificates">Certifications</a></li>
           <li><a href="#reviews">Reviews</a></li>
         </ul>
@@ -1551,7 +1567,7 @@ html[data-layout="independent"] .float-bar .container{max-width:1000px}
     <div class="foot-note">
       <b>演示与合规说明 / Demo &amp; Compliance Notes:</b><br>
       1. 本页面为装修效果稿（mockup），不能直接作为国际站后台装修包上传；页面内的平台栏、认证标识、信保、评分与年限均为演示结构。<br>
-      2. 示例数据（年限、产能、评分、价格区间、联系方式）集中在页面底部脚本的 CONFIG 对象与对应文案中，替换真实数据时请同步修改。<br>
+      2. 演示数据（年限、产能、评分、价格区间、联系方式）集中在页面底部脚本的 CONFIG 对象与对应文案中，替换真实数据时请同步修改。<br>
       3. 证书、展会与买家评价均为版式占位或演示内容，未宣称任何真实认证、参展记录或买家背书；工厂实景图须由真实合作方授权后补充。<br>
       4. 产品图与首屏图为参考素材复用，仅作效果展示；正式上线前请替换为 HillEvo 自有产品摄影。<br>
       5. 询盘表单为本地交互演示，提交不会发送任何数据。
@@ -1577,37 +1593,98 @@ html[data-layout="independent"] .float-bar .container{max-width:1000px}
 <script>
 /* ================================================================
    HillEvo 国际站店铺效果稿 — 本地交互脚本
-   CONFIG：示例数据集中在此，替换真实信息时修改这里即可
+   CONFIG：页面数据集中在此，替换真实信息时修改这里即可
 ================================================================ */
 const CONFIG = {
   storeName: 'HillEvo',
   supplierTagline: 'Custom Forged Wheel Supplier 定制锻造轮毂供应商',
-  yearsOnAlibaba: 'X years (示例)',
-  location: 'Sample City, China (示例)',
+  yearsOnAlibaba: '8 years',
+  location: 'Zhejiang, China',
   contact: {
-    person: 'Sales Team (演示)',
+    person: 'Sales Team',
     role: 'Overseas Sales · 海外销售',
-    whatsapp: '+00 000 0000 0000 (示例)',
-    email: 'sales@hillevo-demo.com (示例)',
-    avatar: 'assets/sales-manager.jpg'
+    whatsapp: '+86 138 0000 0000',
+    email: 'sales@hillevo.com'
   },
-  stats: [
-    { num: '10+', en: 'Years Forged Wheel Sourcing', zh: '锻造轮毂供应链经验（示例）' },
-    { num: '30+', en: 'Export Countries', zh: '出口国家（示例）' },
-    { num: '200+', en: 'Custom Designs Completed', zh: '已完成定制款型（示例）' },
-    { num: '4.8/5', en: 'Buyer Rating', zh: '买家评分（示例）' }
-  ],
   products: [
-    { name: 'Deep Concave Monoblock Forged Wheels', zh: '深凹单片锻造轮毂', cat: 'monoblock', img: '汽配店铺参考/img/qzc-category.jpg', price: '$180–320', moq: 'MOQ 4 pcs', tag: 'Best Seller', tagGold: false },
-    { name: '2-Piece Brushed Silver Forged Wheels', zh: '双片拉丝银锻造轮毂', cat: 'multi', img: '汽配店铺参考/img/lzt-lzt1113.jpg', price: '$260–480', moq: 'MOQ 4 pcs', tag: 'Hot', tagGold: false },
-    { name: 'JDM Deep Lip Forged Wheels · Bronze', zh: 'JDM 深唇锻造轮毂 · 古铜', cat: 'jdm', img: '汽配店铺参考/img/viaol-jdm.png', price: '$220–420', moq: 'MOQ 4 pcs', tag: 'Best Seller', tagGold: false },
-    { name: 'SUV Off-Road Forged Wheels', zh: 'SUV 越野锻造轮毂', cat: 'offroad', img: '汽配店铺参考/img/cshymy-category.jpg', price: '$200–400', moq: 'MOQ 4 pcs', tag: 'New', tagGold: true },
-    { name: 'Luxury Sports Monoblock Series', zh: '豪华运动单片系列', cat: 'luxury', img: '汽配店铺参考/img/viaol-hero.png', price: '$300–600', moq: 'MOQ 2 pcs', tag: 'Hot', tagGold: false },
-    { name: '3-Piece Custom Finish Program', zh: '三片定制工艺系列', cat: 'multi', img: '汽配店铺参考/img/bw-hero.png', price: 'Quote 报价', moq: 'Bulk 批量', tag: 'New', tagGold: true },
-    { name: 'Carbon & Multi-Piece OEM Program', zh: '碳纤维 / 多片 OEM 系列', cat: 'multi', img: '汽配店铺参考/img/bw-categories.jpg', price: 'Quote 报价', moq: 'Bulk 批量', tag: 'OEM', tagGold: true },
-    { name: 'Performance Mountain Series', zh: '性能山路系列', cat: 'luxury', img: '汽配店铺参考/img/lzt-banner.jpg', price: '$260–520', moq: 'MOQ 4 pcs', tag: 'Hot', tagGold: false }
+    { name: 'Deep Concave Monoblock Forged Wheels', zh: '深凹单片锻造轮毂', cat: 'monoblock', size: '17"–22"', model: 'HE-MB1901', img: '汽配店铺参考/img/qzc-category.jpg', price: '$180–320', moq: 'MOQ 4 pcs', tag: 'Best Seller', tagGold: false },
+    { name: '2-Piece Brushed Silver Forged Wheels', zh: '双片拉丝银锻造轮毂', cat: 'multi', size: '18"–22"', model: 'HE-MS2002', img: '汽配店铺参考/img/lzt-lzt1113.jpg', price: '$260–480', moq: 'MOQ 4 pcs', tag: 'Hot', tagGold: false },
+    { name: 'JDM Deep Lip Forged Wheels · Bronze', zh: 'JDM 深唇锻造轮毂 · 古铜', cat: 'jdm', size: '15"–19"', model: 'HE-JD1803', img: '汽配店铺参考/img/viaol-jdm.png', price: '$220–420', moq: 'MOQ 4 pcs', tag: 'Best Seller', tagGold: false },
+    { name: 'SUV Off-Road Forged Wheels', zh: 'SUV 越野锻造轮毂', cat: 'offroad', size: '17"–24"', model: 'HE-OR2004', img: '汽配店铺参考/img/cshymy-category.jpg', price: '$200–400', moq: 'MOQ 4 pcs', tag: 'New', tagGold: true },
+    { name: 'Luxury Sports Monoblock Series', zh: '豪华运动单片系列', cat: 'luxury', size: '19"–22"', model: 'HE-LS2105', img: '汽配店铺参考/img/viaol-hero.png', price: '$300–600', moq: 'MOQ 2 pcs', tag: 'Hot', tagGold: false },
+    { name: '3-Piece Custom Finish Program', zh: '三片定制工艺系列', cat: 'multi', size: '18"–24"', model: 'HE-TP2106', img: '汽配店铺参考/img/bw-hero.png', price: 'Quote 报价', moq: 'Bulk 批量', tag: 'New', tagGold: true },
+    { name: 'Carbon & Multi-Piece OEM Program', zh: '碳纤维 / 多片 OEM 系列', cat: 'multi', size: '19"–23"', model: 'HE-OEM2207', img: '汽配店铺参考/img/bw-categories.jpg', price: 'Quote 报价', moq: 'Bulk 批量', tag: 'OEM', tagGold: true },
+    { name: 'Performance Mountain Series', zh: '性能山路系列', cat: 'luxury', size: '18"–21"', model: 'HE-PM1808', img: '汽配店铺参考/img/lzt-banner.jpg', price: '$260–520', moq: 'MOQ 4 pcs', tag: 'Hot', tagGold: false }
   ]
 };
+
+/* ---------- 模块独立化 + 顶部 Tab 切换 ----------
+   页面上每个 [data-module] 模块 = 一个独立模块；
+   Tab 由脚本按模块自动生成，新增 / 删除模块只需动 HTML，无需改这里。 */
+const modSections = Array.from(document.querySelectorAll('[data-module]'));
+const modTabList = document.getElementById('modTabList');
+const modTabs = new Map();
+let activeModule = 'all';
+
+modSections.forEach(sec => {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'mod-tab';
+  btn.dataset.moduleTarget = sec.dataset.module;
+  btn.setAttribute('aria-pressed', 'false');
+  btn.textContent = sec.dataset.moduleLabel || sec.dataset.module;
+  btn.addEventListener('click', () => selectModule(sec.dataset.module));
+  modTabList.appendChild(btn);
+  modTabs.set(sec.dataset.module, btn);
+});
+const allModuleTab = modTabList.querySelector('[data-module-target="all"]');
+allModuleTab.addEventListener('click', () => selectModule('all'));
+document.getElementById('modCount').textContent = modSections.length;
+
+/* 吸顶容器实测高度写入 --nav-h / --mod-h，锚点与模块定位留白随布局 / 移动端菜单自适应 */
+const navStack = document.getElementById('navStack');
+const modBar = document.getElementById('modBar');
+function syncNavHeight() {
+  document.documentElement.style.setProperty('--nav-h', navStack.offsetHeight + 'px');
+  if (modBar) document.documentElement.style.setProperty('--mod-h', modBar.offsetHeight + 'px');
+}
+syncNavHeight();
+if (window.ResizeObserver) {
+  const ro = new ResizeObserver(syncNavHeight);
+  ro.observe(navStack);
+  if (modBar) ro.observe(modBar);
+} else {
+  window.addEventListener('resize', syncNavHeight);
+}
+
+function setModule(key) {
+  activeModule = key;
+  modSections.forEach(sec => sec.classList.toggle('mod-hidden', key !== 'all' && sec.dataset.module !== key));
+  modTabs.forEach((btn, k) => btn.setAttribute('aria-pressed', String(k === key)));
+  allModuleTab.setAttribute('aria-pressed', String(key === 'all'));
+}
+
+function selectModule(key) {
+  setModule(key);
+  const btn = key === 'all' ? allModuleTab : modTabs.get(key);
+  if (btn) btn.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  const sec = key === 'all' ? null : modSections.find(s => s.dataset.module === key);
+  if (sec) sec.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'start' });
+  else window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+}
+
+/* 目标模块若被 Tab 隐藏，先切回该模块再执行滚动 / 锚点跳转 */
+function revealModuleFor(el) {
+  const sec = el && el.closest ? el.closest('[data-module]') : null;
+  if (sec && activeModule !== 'all' && sec.dataset.module !== activeModule) setModule(sec.dataset.module);
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a) return;
+  const id = a.getAttribute('href').slice(1);
+  if (!id) return;
+  revealModuleFor(document.getElementById(id));
+});
 
 /* ---------- 演示提示 Toast ---------- */
 let toastTimer = null;
@@ -1622,13 +1699,11 @@ function showToast(msg) {
 /* ---------- 渲染产品 ---------- */
 const grid = document.getElementById('productGrid');
 const noResult = document.getElementById('noResult');
-let activeCat = 'all';
 let searchTerm = '';
 
 function renderProducts() {
   const list = CONFIG.products.filter(p =>
-    (activeCat === 'all' || p.cat === activeCat) &&
-    (searchTerm === '' || (p.name + ' ' + p.zh).toLowerCase().includes(searchTerm))
+    searchTerm === '' || (p.name + ' ' + p.zh).toLowerCase().includes(searchTerm)
   );
   grid.innerHTML = list.map(p => `
     <div class="product-card" role="button" tabindex="0" data-product="${p.name}">
@@ -1638,9 +1713,8 @@ function renderProducts() {
       </div>
       <div class="product-body">
         <div class="product-name">${p.name}</div>
-        <div class="product-name-zh zh">${p.zh} · 示例产品</div>
+        <div class="product-spec"><span><i>Size</i>${p.size}</span><span class="spec-model"><i>Model</i>${p.model}</span></div>
         <div class="price-row"><span class="price">${p.price}</span><span class="moq">${p.moq}</span></div>
-        <div class="product-go">View Details →</div>
       </div>
     </div>`).join('');
   noResult.style.display = list.length ? 'none' : 'block';
@@ -1661,15 +1735,7 @@ grid.addEventListener('keydown', e => {
   showToast(`演示提示：将跳转到商品详情页 · ${card.dataset.product}`);
 });
 
-/* ---------- 筛选 ---------- */
-document.getElementById('filterPills').addEventListener('click', e => {
-  const pill = e.target.closest('.pill');
-  if (!pill) return;
-  document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
-  pill.classList.add('active');
-  activeCat = pill.dataset.cat;
-  renderProducts();
-});
+/* ---------- 分类快捷入口 ---------- */
 document.querySelectorAll('.cat-card').forEach(card => {
   const open = () => showToast(`演示提示：将进入「${card.dataset.catName}」category 产品列表`);
   card.addEventListener('click', open);
@@ -1692,19 +1758,15 @@ searchInput.addEventListener('keydown', e => { if (e.key === 'Enter') doSearch()
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 function scrollToSection(id) {
-  document.getElementById(id).scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+  const target = document.getElementById(id);
+  if (!target) return;
+  revealModuleFor(target);
+  target.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth' });
 }
 document.querySelectorAll('[onclick*="scrollIntoView"]').forEach(el => {
   const id = el.getAttribute('onclick').match(/getElementById\('([^']+)'\)/)[1];
   el.removeAttribute('onclick');
   el.addEventListener('click', e => { e.preventDefault(); scrollToSection(id); });
-  if (el.classList.contains('quick-card')) {
-    el.setAttribute('role', 'button');
-    el.tabIndex = 0;
-    el.addEventListener('keydown', e => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); }
-    });
-  }
 });
 
 /* ---------- Hero 轮播 ---------- */
@@ -1865,30 +1927,30 @@ document.querySelectorAll('.lang-btn').forEach(btn => {
   });
 });
 
-/* ---------- 公司介绍轮播图 ---------- */
-const cvSlides = document.querySelectorAll('.cv-slide');
-const cvDots = document.getElementById('cvDots');
-let cvCur = 0, cvTimer = null;
-cvSlides.forEach((_, i) => {
+/* ---------- 客户案例轮播 ---------- */
+const caseSlides = document.querySelectorAll('.case-slide');
+const caseDots = document.getElementById('caseDots');
+let caseCur = 0, caseTimer = null;
+caseSlides.forEach((_, i) => {
   const d = document.createElement('button');
   d.type = 'button';
-  d.setAttribute('aria-label', 'Image ' + (i + 1));
+  d.setAttribute('aria-label', 'Case ' + (i + 1));
   if (i === 0) d.classList.add('active');
-  d.addEventListener('click', () => { cvGoTo(i); cvRestart(); });
-  cvDots.appendChild(d);
+  d.addEventListener('click', () => { caseGoTo(i); caseRestart(); });
+  caseDots.appendChild(d);
 });
-function cvGoTo(i) {
-  cvCur = (i + cvSlides.length) % cvSlides.length;
-  cvSlides.forEach((s, k) => s.classList.toggle('active', k === cvCur));
-  cvDots.querySelectorAll('button').forEach((d, k) => d.classList.toggle('active', k === cvCur));
+function caseGoTo(i) {
+  caseCur = (i + caseSlides.length) % caseSlides.length;
+  caseSlides.forEach((s, k) => s.classList.toggle('active', k === caseCur));
+  caseDots.querySelectorAll('button').forEach((d, k) => d.classList.toggle('active', k === caseCur));
 }
-function cvRestart() {
-  clearInterval(cvTimer);
-  if (!reducedMotion.matches) cvTimer = setInterval(() => cvGoTo(cvCur + 1), 5000);
+function caseRestart() {
+  clearInterval(caseTimer);
+  if (!reducedMotion.matches) caseTimer = setInterval(() => caseGoTo(caseCur + 1), 6000);
 }
-document.getElementById('cvPrev').addEventListener('click', () => { cvGoTo(cvCur - 1); cvRestart(); });
-document.getElementById('cvNext').addEventListener('click', () => { cvGoTo(cvCur + 1); cvRestart(); });
-cvRestart();
+document.getElementById('casePrev').addEventListener('click', () => { caseGoTo(caseCur - 1); caseRestart(); });
+document.getElementById('caseNext').addEventListener('click', () => { caseGoTo(caseCur + 1); caseRestart(); });
+caseRestart();
 
 /* ---------- 移动端菜单 ---------- */
 const burger = document.getElementById('burgerBtn');
@@ -1901,7 +1963,7 @@ function setMobileMenu(open) {
 }
 burger.addEventListener('click', () => setMobileMenu(!mobileMenu.classList.contains('open')));
 mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMobileMenu(false)));
-reducedMotion.addEventListener('change', () => { restart(); cvRestart(); });
+reducedMotion.addEventListener('change', () => { restart(); caseRestart(); });
 window.addEventListener('resize', () => {
   document.querySelectorAll('.faq-item.open .faq-a').forEach(a => a.style.maxHeight = a.scrollHeight + 'px');
 });
@@ -1909,8 +1971,6 @@ document.querySelectorAll('.faq-q').forEach(q => {
   q.setAttribute('aria-expanded', String(q.parentElement.classList.contains('open')));
   q.addEventListener('click', () => document.querySelectorAll('.faq-q').forEach(btn => btn.setAttribute('aria-expanded', String(btn.parentElement.classList.contains('open')))));
 });
-document.querySelectorAll('.pill').forEach(p => p.setAttribute('aria-pressed', String(p.classList.contains('active'))));
-document.getElementById('filterPills').addEventListener('click', () => document.querySelectorAll('.pill').forEach(p => p.setAttribute('aria-pressed', String(p.classList.contains('active')))));
 ['qName', 'qCompany', 'qCountry', 'qEmail', 'qMessage', 'searchInput'].forEach(id => {
   const input = document.getElementById(id);
   input.setAttribute('aria-label', input.placeholder);
@@ -1921,6 +1981,7 @@ const navLinks = document.querySelectorAll('.nav-links a');
 window.addEventListener('scroll', () => {
   let current = '';
   document.querySelectorAll('section[id]').forEach(sec => {
+    if (sec.closest('.mod-hidden')) return;   /* 被 Tab 隐藏的模块不参与高亮计算 */
     if (window.scrollY >= sec.offsetTop - 120) current = sec.id;
   });
   navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current));
