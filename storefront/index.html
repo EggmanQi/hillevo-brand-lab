@@ -62,7 +62,7 @@ body{
   -webkit-font-smoothing:antialiased;
   text-rendering:optimizeLegibility;
 }
-h1,h2,h3,h4,.sec-title,.rating-score{font-family:var(--font-display)}
+h1,h2,h3,h4{font-family:var(--font-display)}
 ::selection{background:var(--gold);color:var(--gold-ink)}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
@@ -320,20 +320,6 @@ button{font-family:inherit;cursor:pointer}
   background:linear-gradient(180deg,#0E1319 0%,#0B0F14 100%);
   border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);
 }
-.sec-head{margin-bottom:40px;max-width:860px}
-.sec-kicker{
-  display:inline-flex;align-items:center;gap:10px;color:var(--gold);
-  font-size:11.5px;letter-spacing:.26em;text-transform:uppercase;font-weight:700;
-}
-.sec-kicker::before{content:"";width:26px;height:1px;background:linear-gradient(90deg,var(--gold),rgba(var(--gold-rgb),.25))}
-.sec-title{font-size:34px;line-height:1.2;font-weight:800;margin-top:12px;letter-spacing:.005em;text-wrap:balance}
-.sec-title em{
-  font-style:normal;color:var(--gold-hi);
-  background:linear-gradient(100deg,var(--gold-hi),var(--gold-deco));
-  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-}
-.sec-sub{color:#C6CDD3;font-size:14.5px;line-height:1.75;margin-top:10px;max-width:800px}
-
 /* ============ 全球站点 / 多语言支持 Global Network ============ */
 .lang-section{
   position:relative;overflow:hidden;padding:58px 0 54px;
@@ -342,10 +328,7 @@ button{font-family:inherit;cursor:pointer}
     linear-gradient(180deg,#0C1117 0%,var(--bg) 100%);
   border-bottom:1px solid var(--line);
 }
-.lang-section .sec-head{margin-bottom:30px;text-align:center;max-width:760px;margin-left:auto;margin-right:auto}
-.lang-section .sec-kicker{justify-content:center}
-.lang-section .sec-kicker::after{content:"";width:26px;height:1px;background:linear-gradient(90deg,rgba(var(--gold-rgb),.25),var(--gold))}
-.lang-section .sec-title{margin-top:12px}
+.lang-section .ai-shop-section-header{margin-bottom:30px}
 .lang-grid{
   display:flex;flex-wrap:wrap;justify-content:center;gap:12px;
   max-width:1120px;margin:0 auto;
@@ -367,55 +350,163 @@ button{font-family:inherit;cursor:pointer}
 .lang-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .lang-btn .flag{font-size:30px;line-height:1}
 
-/* ============ 产品分类 Categories ============ */
-.cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.cat-card{
-  display:flex;flex-direction:column;overflow:hidden;cursor:pointer;
-  border:1px solid var(--line);border-radius:var(--radius);background:var(--bg-3);
-  box-shadow:0 16px 36px rgba(0,0,0,.16);
-  transition:border-color .25s,transform .25s,box-shadow .25s;
+/* ============ 产品分类 Categories（viaol 像素级复制：9 卡片 · 黑底 + 店铺配色） ============ */
+.ai-shop-categories{
+  background:
+    radial-gradient(900px 480px at 50% -12%,rgba(var(--gold-rgb),.075),transparent 64%),
+    var(--bg);
+  padding:100px 0;position:relative;overflow:hidden;
+  border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);
 }
-.cat-card:hover,.cat-card:focus-visible{
-  border-color:var(--gold-line);transform:translateY(-4px);
-  box-shadow:0 22px 42px rgba(0,0,0,.45),0 0 0 1px rgba(var(--gold-rgb),.08);outline:none;
+.ai-shop-container{width:90%;max-width:1400px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
+.ai-shop-section-header{text-align:center;margin-bottom:50px}
+.ai-shop-section-header h2{
+  font-family:var(--font-display);font-size:2.5rem;position:relative;padding-bottom:15px;
+  text-align:center;color:var(--sec-h-color,var(--silver));margin-bottom:15px;font-weight:700;line-height:1.3;letter-spacing:-.5px;
 }
-.cat-thumb{position:relative;height:184px;overflow:hidden;background:#000}
-.cat-thumb::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 55%,rgba(5,7,9,.45))}
-.cat-thumb img{width:100%;height:100%;object-fit:cover;filter:saturate(1.04) contrast(1.04);transition:transform .5s ease}
-.cat-card:hover .cat-thumb img{transform:scale(1.05)}
-.cat-body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:6px}
-.cat-body b{font-family:var(--font-display);font-size:21px;font-weight:800;color:var(--silver);letter-spacing:.012em;line-height:1.25}
-.cat-body b::after{content:"";display:block;width:36px;height:2px;margin-top:11px;border-radius:2px;background:linear-gradient(90deg,var(--gold-hi),transparent)}
+.ai-shop-section-header h2:after{
+  content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%) scaleX(0);
+  width:80px;height:4px;background:var(--sec-h-accent,var(--gold));transition:transform .6s ease;border-radius:2px;
+}
+.ai-shop-section-header.active h2:after{transform:translateX(-50%) scaleX(1)}
+.ai-shop-section-header p{font-size:1.1rem;max-width:700px;margin:0 auto;color:var(--sec-h-sub,var(--gray));line-height:1.6}
+.ai-shop-category-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(350px,1fr));gap:32px}
+.ai-shop-category-card{
+  background:linear-gradient(165deg,var(--bg-3),var(--bg-2));
+  border-radius:12px;overflow:hidden;
+  box-shadow:0 12px 30px rgba(0,0,0,.3);
+  transition:all .4s cubic-bezier(.165,.84,.44,1);
+  text-align:center;padding:32px 24px;position:relative;display:flex;flex-direction:column;
+  transform-style:preserve-3d;border:1px solid var(--line);
+}
+.ai-shop-category-card:hover{transform:translateY(-10px);box-shadow:0 26px 52px rgba(0,0,0,.55);border-color:var(--gold-line)}
+.ai-shop-category-card:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.ai-shop-category-image{position:relative;margin-bottom:24px;border-radius:8px;overflow:hidden;width:100%;aspect-ratio:1/1;background:var(--bg-2);cursor:pointer}
+.ai-shop-category-image img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.165,.84,.44,1)}
+.ai-shop-category-card:hover .ai-shop-category-image img{transform:scale(1.08)}
+.ai-shop-image-overlay{position:absolute;top:0;left:0;width:100%;height:100%;background:linear-gradient(to top,rgba(4,6,9,.72),transparent 55%);opacity:0;transition:all .4s ease;pointer-events:none}
+.ai-shop-category-card:hover .ai-shop-image-overlay{opacity:1}
+.ai-shop-category-card h3{font-family:var(--font-display);margin:0 0 12px;transition:color .3s;font-size:1.5rem;color:var(--silver);font-weight:700;line-height:1.3}
+.ai-shop-category-card:hover h3{color:var(--gold-hi)}
+.ai-shop-category-card p{margin-bottom:24px;flex-grow:1;color:var(--gray);line-height:1.6;font-size:1rem}
+.ai-shop-btn-wrapper{display:flex;width:100%;text-decoration:none;margin-top:auto}
+.ai-shop-btn{
+  display:flex;align-items:center;justify-content:center;width:100%;padding:14px 32px;
+  border-radius:6px;font-weight:600;text-align:center;cursor:pointer;
+  transition:all .3s cubic-bezier(.175,.885,.32,1.275);
+  font-family:var(--font-display);border:none;font-size:1rem;line-height:1.3;
+}
+.ai-shop-btn-outline{background:transparent;border:2px solid var(--gold-line);color:var(--gold-hi)}
+.ai-shop-btn-outline:hover{background:var(--gold);color:var(--gold-ink);border-color:var(--gold)}
+/* Lightbox（分类 / 能力模块共用） */
+.ai-shop-lightbox{
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  background:rgba(4,6,9,.94);z-index:1000;display:flex;justify-content:center;align-items:center;
+  opacity:0;pointer-events:none;transition:opacity .4s ease;backdrop-filter:blur(8px);
+}
+.ai-shop-lightbox.active{opacity:1;pointer-events:auto}
+.ai-shop-lightbox-content{position:relative;width:85%;height:85%;max-width:1200px;display:flex;justify-content:center;align-items:center;background:transparent;border-radius:12px}
+.ai-shop-lightbox-img{
+  display:block;width:100%;height:100%;object-fit:contain;object-position:center;
+  border-radius:8px;box-shadow:0 20px 50px rgba(0,0,0,.5);
+  transform:scale(.95);transition:transform .4s cubic-bezier(.165,.84,.44,1);
+}
+.ai-shop-lightbox.active .ai-shop-lightbox-img{transform:scale(1)}
+.ai-shop-close{
+  position:absolute;top:-50px;right:0;color:#fff;font-size:40px;line-height:1;
+  cursor:pointer;transition:all .3s;z-index:1001;
+  background:rgba(255,255,255,.1);width:48px;height:48px;
+  display:flex;align-items:center;justify-content:center;border-radius:50%;
+}
+.ai-shop-close:hover{color:var(--gold-hi);background:rgba(255,255,255,.2);transform:rotate(90deg)}
+/* Reveal 动画（分类 / 能力模块共用） */
+.ai-shop-reveal{opacity:0;transition:all 1s cubic-bezier(.165,.84,.44,1)}
+.ai-shop-reveal.active{opacity:1;transform:translate(0,0)}
+.ai-shop-reveal-up{transform:translateY(60px)}
+.ai-shop-reveal-left{transform:translateX(-40px)}
+.ai-shop-reveal-right{transform:translateX(40px)}
 
-/* ============ 主推/热销产品 ============ */
-.product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.product-card{
-  background:var(--bg-3);border:1px solid var(--line);border-radius:var(--radius);
+/* ============ 类别热区 + 推荐商品（bwforged 像素级复制 · 4 组 × 8 商品） ============ */
+.rec-block{margin-bottom:46px}
+.rec-block:last-child{margin-bottom:0}
+.hz-zone{
+  position:relative;overflow:hidden;border-radius:10px;cursor:pointer;
+  border:1px solid var(--line);
+  background:
+    radial-gradient(720px 200px at 50% 0%,rgba(var(--gold-rgb),.10),transparent 72%),
+    linear-gradient(165deg,var(--bg-3),var(--bg-2));
+  min-height:136px;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 14px 34px rgba(0,0,0,.4);
+  transition:border-color .3s ease,box-shadow .3s ease;
+}
+.hz-zone:hover,.hz-zone:focus-visible{border-color:var(--gold-line);box-shadow:0 20px 44px rgba(0,0,0,.56)}
+.hz-zone:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.hz-label{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:12px;padding:26px 20px;text-align:center;pointer-events:none;
+}
+.hz-label b{
+  font-family:var(--font-display);font-size:42px;font-weight:800;color:var(--silver);
+  letter-spacing:.03em;line-height:1.1;
+}
+.hz-line{display:block;width:92px;height:2px;border-radius:2px;background:var(--gold);box-shadow:0 0 14px rgba(var(--gold-rgb),.55)}
+.hz-label span:last-child{font-size:15px;color:var(--gray);letter-spacing:.16em;text-transform:uppercase}
+.rec-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:18px}
+.rec-card{
+  background:var(--bg-3);border:1px solid var(--line);border-radius:10px;
   overflow:hidden;display:flex;flex-direction:column;cursor:pointer;
-  box-shadow:0 16px 36px rgba(0,0,0,.16);
+  box-shadow:0 10px 26px rgba(0,0,0,.16);
   transition:border-color .25s,transform .25s,box-shadow .25s;
 }
-.product-card:hover{border-color:var(--gold-line);transform:translateY(-4px);box-shadow:0 22px 42px rgba(0,0,0,.48)}
-.product-card:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.product-img{position:relative;height:200px;overflow:hidden;background:#000}
-.product-img img{width:100%;height:100%;object-fit:cover;filter:saturate(1.04) contrast(1.04);transition:transform .45s}
-.product-card:hover .product-img img{transform:scale(1.05)}
-.product-tag{
-  position:absolute;top:11px;left:11px;background:var(--accent-secondary);color:var(--gold-ink);font-size:11.5px;
-  padding:4px 11px;border-radius:999px;letter-spacing:.04em;font-weight:700;
-  box-shadow:0 4px 14px rgba(0,0,0,.35);
+.rec-card:hover{border-color:var(--gold-line);transform:translateY(-4px);box-shadow:0 18px 36px rgba(0,0,0,.42)}
+.rec-card:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.rec-img{position:relative;width:100%;aspect-ratio:1/1;overflow:hidden;background:#000}
+.rec-img img{width:100%;height:100%;object-fit:cover;transition:transform .45s}
+.rec-card:hover .rec-img img{transform:scale(1.05)}
+.rec-info{padding:14px 14px 16px;display:flex;flex-direction:column;flex:1;gap:8px}
+.rec-title{
+  font-size:13.5px;font-weight:600;color:#E9ECEF;line-height:1.45;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  min-height:calc(1.45em * 2);
 }
-.product-tag.gold{background:var(--accent-secondary);color:var(--gold-ink)}
-.product-body{padding:18px;display:flex;flex-direction:column;flex:1}
-.product-name{font-size:16px;font-weight:800;color:#FAF8F2;line-height:1.4;min-height:44px;letter-spacing:.004em}
-.product-spec{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.product-spec span{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#D6DDE3;border:1px solid var(--line-soft);background:var(--bg-2);border-radius:6px;padding:4px 10px;white-space:nowrap}
-.product-spec i{font-style:normal;color:var(--muted);letter-spacing:.02em;font-size:10.5px;text-transform:uppercase}
-.product-spec span.spec-model{color:var(--gold-hi);border-color:var(--gold-line);background:var(--gold-soft);font-weight:700;letter-spacing:.03em}
-.price-row{display:flex;align-items:center;justify-content:space-between;margin:auto 0 0;padding-top:13px;border-top:1px solid var(--line-soft);gap:8px}
-.price{color:var(--gold-hi);font-family:var(--font-display);font-weight:800;font-size:18px;letter-spacing:.01em}
-.moq{font-size:12px;color:var(--gold-hi);border:1px solid var(--gold-line);background:var(--gold-soft);padding:3px 11px;border-radius:999px;white-space:nowrap;font-weight:700;letter-spacing:.02em}
-.no-result{display:none;text-align:center;color:var(--gray);padding:40px 0;grid-column:1/-1}
+.rec-price{color:var(--gold-hi);font-family:var(--font-display);font-weight:800;font-size:17px;letter-spacing:.01em}
+.rec-moq-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:10px;border-top:1px solid var(--line-soft)}
+.rec-moq{font-size:11.5px;color:var(--muted)}
+.rec-sold{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.no-result{display:none;text-align:center;color:var(--gray);padding:40px 0}
+
+/* ============ 全球合作客户（世界地图 + 国旗 + 支付方式） ============ */
+.global-map{
+  position:relative;overflow:hidden;border-radius:var(--radius);
+  border:1px solid var(--line);background:#05070A;
+}
+.global-map>img{width:100%;display:block;opacity:.94}
+.global-map::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(90% 70% at 50% 40%,transparent 52%,rgba(5,7,10,.66) 100%);
+}
+.map-pins span{
+  position:absolute;z-index:2;font-size:26px;line-height:1;
+  filter:drop-shadow(0 4px 8px rgba(0,0,0,.6));
+  animation:pinPulse 3.2s ease-in-out infinite;
+}
+@keyframes pinPulse{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.map-count{
+  position:absolute;left:50%;transform:translateX(-50%);bottom:18px;z-index:3;
+  background:rgba(8,11,15,.78);border:1px solid var(--gold-line);border-radius:999px;
+  padding:8px 22px;color:#E8ECEF;font-size:13.5px;letter-spacing:.04em;
+}
+.map-count b{color:var(--gold-hi);font-family:var(--font-display);font-size:17px;margin-right:4px}
+.pay-strip{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:26px}
+.pay-label{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#9AA5AD;font-weight:700}
+.pay-icons{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.pay-icons img{
+  width:74px;height:44px;object-fit:contain;padding:8px 10px;background:#fff;
+  border:1px solid rgba(255,255,255,.14);border-radius:8px;
+  box-shadow:0 6px 16px rgba(0,0,0,.34);
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+.pay-icons img:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(0,0,0,.5)}
 
 /* ============ 证书（竖长条：图 + 名称 + 说明） ============ */
 .cert-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
@@ -444,75 +535,41 @@ button{font-family:inherit;cursor:pointer}
 .cert-card b{color:#F7F5EF;font-size:16px;font-family:var(--font-display);letter-spacing:.02em}
 .cert-card span{color:#ABB5BD;font-size:12.5px;line-height:1.6}
 
-/* ============ 展会（图集：图片 + 标题 + 说明） ============ */
-.expo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.expo-card{
-  position:relative;overflow:hidden;aspect-ratio:4/3;background:#000;
-  border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 16px 36px rgba(0,0,0,.16);
+/* ============ 展会 Exhibition（viaol 像素级复制：图 + 白卡文字信息） ============ */
+.ai-shop-exhibition{
+  background:var(--bg);padding:80px 0;position:relative;
+  border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);
 }
-.expo-card img{width:100%;height:100%;object-fit:cover;filter:saturate(1.04) contrast(1.04);transition:transform .5s ease}
-.expo-card:hover img{transform:scale(1.05)}
-.expo-card::after{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(180deg,transparent 42%,rgba(5,7,9,.92));
+.ai-shop-exhibition .ai-shop-container{max-width:1200px}
+.ai-shop-exhibition-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:30px}
+.ai-shop-exhibition-item{
+  border-radius:8px;overflow:hidden;border:1px solid var(--line);
+  background:linear-gradient(165deg,var(--bg-3),var(--bg-2));
+  box-shadow:0 14px 34px rgba(0,0,0,.3);
+  transition:all .4s ease;position:relative;transform-style:preserve-3d;
 }
-.expo-info{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:18px 20px;display:flex;flex-direction:column;gap:4px}
-.expo-card b{color:#F7F5EF;font-size:16px;font-family:var(--font-display);letter-spacing:.02em}
-.expo-card span{color:#C4CCD3;font-size:12.5px;line-height:1.6}
+.ai-shop-exhibition-item:hover{transform:translateY(-10px);box-shadow:0 24px 50px rgba(0,0,0,.55);border-color:var(--gold-line)}
+.ai-shop-exhibition-info{padding:25px;background:transparent;position:relative;z-index:2}
+.ai-shop-exhibition-info h3{font-family:var(--font-display);font-size:1.75rem;color:var(--silver);margin-bottom:15px;font-weight:600;line-height:1.3}
+.ai-shop-exhibition-info p{color:var(--gray);margin-bottom:15px;line-height:1.6}
+.ai-shop-exhibition-image{width:100%;height:250px;object-fit:cover;transition:transform .6s ease;cursor:pointer}
+.ai-shop-exhibition-item:hover .ai-shop-exhibition-image{transform:scale(1.05)}
 
-/* ============ 评价 Reviews（客户案例轮播 + 评分 + 评价列表） ============ */
-.case-carousel{
-  position:relative;overflow:hidden;margin-bottom:26px;aspect-ratio:16/7;max-height:440px;background:#000;
-  border:1px solid var(--gold-line);border-radius:var(--radius);box-shadow:0 22px 50px rgba(0,0,0,.35);
+/* ============ 评价 Reviews（客户反馈图 banner） ============ */
+.fb-banner{
+  position:relative;overflow:hidden;border-radius:var(--radius);
+  border:1px solid var(--gold-line);box-shadow:0 22px 50px rgba(0,0,0,.35);
+  background:#000;
 }
-.case-slides{position:absolute;inset:0}
-.case-slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility .7s}
-.case-slide.active{opacity:1;visibility:visible}
-.case-slide img{width:100%;height:100%;object-fit:cover}
-.case-carousel::after{
+.fb-banner img{width:100%;display:block}
+.fb-banner::after{
   content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(180deg,rgba(5,7,9,.08) 40%,rgba(5,7,9,.9));
+  background:linear-gradient(180deg,rgba(5,7,9,.16) 0%,transparent 22%,transparent 78%,rgba(5,7,9,.55) 100%);
 }
-.case-cap{position:absolute;left:24px;right:24px;bottom:20px;z-index:3;display:flex;flex-direction:column;gap:4px}
-.case-cap b{color:var(--gold-hi);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase}
-.case-cap span{color:#E0E5E9;font-size:13px;line-height:1.6}
-.case-arrow{
-  position:absolute;top:50%;transform:translateY(-50%);z-index:4;
-  width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.28);
-  background:rgba(8,11,15,.6);color:#F2F1EC;font-size:20px;line-height:1;
-  display:flex;align-items:center;justify-content:center;transition:.18s;
+.fb-note{
+  position:absolute;left:24px;bottom:16px;z-index:2;font-size:12px;color:#C3CBD1;line-height:1.6;
+  background:rgba(8,11,15,.55);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:6px 12px;
 }
-.case-arrow:hover{background:var(--gold);color:var(--gold-ink);border-color:var(--gold)}
-.case-arrow.prev{left:16px}
-.case-arrow.next{right:16px}
-.case-dots{position:absolute;top:18px;right:22px;z-index:4;display:flex;gap:8px}
-.case-dots button{width:8px;height:8px;border-radius:50%;border:0;background:rgba(255,255,255,.42);padding:0;transition:.2s}
-.case-dots button.active{background:var(--gold);width:22px;border-radius:999px}
-.review-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:22px}
-.rating-card{
-  background:radial-gradient(80% 70% at 50% 0%,rgba(var(--gold-rgb),.16),transparent 70%),linear-gradient(160deg,var(--bg-3),var(--bg-2));
-  border:1px solid var(--line);border-top:2px solid var(--gold);
-  border-radius:var(--radius);padding:30px;text-align:center;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  box-shadow:0 18px 38px rgba(0,0,0,.18);
-}
-.rating-score{font-size:52px;font-weight:800;color:var(--gold-hi);line-height:1;letter-spacing:-.01em}
-.rating-stars{color:var(--gold-hi);font-size:19px;letter-spacing:5px;margin:10px 0 6px}
-.rating-card .rlabel{font-size:13.5px;color:#C3CBD1;line-height:1.7}
-.review-list{display:flex;flex-direction:column;gap:14px}
-.review-card{
-  background:var(--bg-3);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;
-  box-shadow:0 14px 32px rgba(0,0,0,.14);
-}
-.review-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.review-avatar{
-  width:38px;height:38px;border-radius:50%;background:var(--gold-soft);border:1px solid var(--gold-line);
-  color:var(--gold-hi);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13.5px;
-}
-.review-head b{font-size:14px;color:#F2F1EC}
-.review-head .stars{color:var(--gold-hi);font-size:12px;margin-left:auto;letter-spacing:2px}
-.review-body{font-size:14px;color:#CCD2D7;font-style:normal;line-height:1.75}
-.review-body .zh{display:block;margin-top:6px;color:#B7C0C7;line-height:1.7}
 
 /* ============ 优势总结 Advantages（编号卡片 + 要点） ============ */
 .adv-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
@@ -538,49 +595,20 @@ button{font-family:inherit;cursor:pointer}
 .adv-list li{position:relative;padding-left:20px;font-size:12.7px;color:#C3CBD1;line-height:1.6}
 .adv-list li::before{content:"✓";position:absolute;left:0;top:0;color:var(--gold-hi);font-weight:700}
 
-/* ============ 联系方式 Contact（联系人卡片横排 5 个） ============ */
-.contact-row{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
-.person-card{
-  background:radial-gradient(90% 70% at 50% 0%,rgba(var(--gold-rgb),.12),transparent 65%),linear-gradient(165deg,var(--bg-3),var(--bg-2));
-  border:1px solid var(--line);border-radius:var(--radius);
-  padding:26px 18px;display:flex;flex-direction:column;align-items:center;text-align:center;
-  box-shadow:0 20px 44px rgba(0,0,0,.2);
-  transition:border-color .2s,transform .2s,box-shadow .2s;
+/* ============ 关于我们 About（viaol 像素级复制：标题 stack + 左文 + 无边框数据 + 右侧单张轮播大图） ============ */
+.about-grid{display:flex;gap:40px;align-items:center}
+.about-text{flex:1;min-width:0}
+.about-text p{color:#E9ECEF;font-size:16px;line-height:1.6;margin-bottom:15px}
+.about-text p.about-note{color:var(--muted);font-size:12.4px;line-height:1.7;margin-bottom:0;margin-top:15px}
+.ai-shop-stats{display:flex;margin-top:30px;gap:30px}
+.ai-shop-stat-item{text-align:center}
+.ai-shop-stat-item h3{font-family:var(--font-display);font-size:3rem;color:var(--gold);margin-bottom:5px;font-weight:700;line-height:1.3}
+.ai-shop-stat-item p{color:#E9ECEF;margin-bottom:15px;line-height:1.6}
+.about-images{flex:1;min-width:0;display:flex}
+.about-carousel{
+  position:relative;width:100%;aspect-ratio:16/11;border-radius:12px;overflow:hidden;
+  border:1px solid var(--line);box-shadow:0 18px 40px rgba(0,0,0,.4);background:#000;
 }
-.person-card:hover{border-color:var(--gold-line);transform:translateY(-3px);box-shadow:0 24px 48px rgba(0,0,0,.28)}
-.person-avatar{
-  width:64px;height:64px;border-radius:50%;border:1px solid var(--gold-line);background:var(--gold-soft);
-  color:var(--gold-hi);display:flex;align-items:center;justify-content:center;
-  font-family:var(--font-display);font-weight:800;font-size:22px;letter-spacing:.02em;
-}
-.person-name{font-size:15.5px;font-weight:800;margin-top:14px;color:#F7F5EF}
-.person-role{font-size:12.5px;color:var(--gold-hi);margin-top:4px}
-.person-meta{font-size:12px;color:#BAC4CB;margin-top:10px;line-height:1.7;overflow-wrap:anywhere}
-.person-actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;justify-content:center;width:100%}
-.wa-btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;
-  background:linear-gradient(180deg,#20A45C,#137A44);color:#fff;border-radius:8px;
-  padding:10px 16px;font-weight:600;font-size:13px;border:0;transition:.18s;box-shadow:0 8px 20px rgba(18,140,74,.25);
-}
-.wa-btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
-
-/* ============ 关于我们 About（简介 + 数据 + 双图） ============ */
-.about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:start}
-.about-text p{color:#CCD2D7;font-size:14.6px;line-height:1.85}
-.about-text p+p{margin-top:12px}
-.about-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
-.about-stat{
-  border:1px solid var(--line);border-radius:12px;padding:18px 16px;
-  background:linear-gradient(165deg,var(--bg-3),var(--bg-2));
-}
-.about-stat b{display:block;font-family:var(--font-display);font-size:26px;color:var(--gold-hi);letter-spacing:.02em;line-height:1.1}
-.about-stat span{display:block;margin-top:6px;font-size:12.4px;color:#B7C0C8;line-height:1.6}
-.about-images{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.about-images img{
-  width:100%;height:100%;min-height:280px;object-fit:cover;
-  border-radius:var(--radius);border:1px solid var(--line);
-}
-.about-note{margin-top:22px;font-size:12.4px;color:#98A3AB;line-height:1.7}
 
 /* ============ FAQ ============ */
 .faq-list{max-width:900px;margin:0 auto}
@@ -598,41 +626,35 @@ button{font-family:inherit;cursor:pointer}
   display:inline-flex;align-items:center;justify-content:center;
 }
 .faq-item.open .faq-q .icon{transform:rotate(45deg)}
-.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.faq-a{max-height:none;overflow:visible}
 .faq-a p{padding:0 22px 20px;color:#BCC6CD;font-size:14px;line-height:1.8}
 
-/* ============ 最终询盘表单 ============ */
-.inquiry-wrap{
-  display:grid;grid-template-columns:1fr 1.1fr;gap:30px;align-items:stretch;
-  background:
-    radial-gradient(80% 100% at 100% 0%,rgba(var(--gold-rgb),.14),transparent 55%),
-    linear-gradient(150deg,var(--bg-3) 0%,var(--bg-2) 55%,#0A0D11 100%);
-  border:1px solid var(--gold-line);
-  border-radius:18px;padding:40px;position:relative;overflow:hidden;
-  box-shadow:0 28px 60px rgba(0,0,0,.28);
+/* ============ 最终询盘表单（国际站 fastFeedback 风格） ============ */
+.fastfb-card{
+  max-width:760px;margin:0 auto;
+  background:linear-gradient(165deg,var(--bg-3),var(--bg-2));
+  border:1px solid var(--line);border-radius:14px;padding:30px 32px;
+  box-shadow:0 24px 54px rgba(0,0,0,.24);
 }
-.inquiry-wrap::before{
-  content:"";position:absolute;top:-80px;right:-80px;width:260px;height:260px;border-radius:50%;
-  background:radial-gradient(circle,rgba(var(--gold-rgb),.18),transparent 70%);pointer-events:none;
-}
-.inquiry-left h3{font-size:27px;font-weight:800;color:#F8F6F1;line-height:1.28}
-.inquiry-left .zh{display:block;margin-top:8px;color:#C1CBD2;font-size:14px}
-.spec-list{display:grid;grid-template-columns:1fr 1fr;gap:14px 22px;margin-top:24px}
-.spec-list div{display:flex;flex-direction:column;border-left:2px solid var(--gold-line);padding-left:14px}
-.spec-list b{font-size:13.8px;color:var(--gold-hi);font-weight:700}
-.spec-list span{font-size:12.5px;color:#AEB8C0;line-height:1.6;margin-top:2px}
-.form-card{background:rgba(7,10,13,.72);border:1px solid rgba(255,255,255,.11);border-radius:12px;padding:28px;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
-.form-grid .full{grid-column:1/-1}
-.form-grid input,.form-grid textarea{
-  width:100%;background:#090C10;border:1px solid rgba(255,255,255,.14);border-radius:8px;
-  color:#F5F3EE;padding:12px 14px;font-size:14px;outline:none;font-family:inherit;
+.fb-row{display:grid;grid-template-columns:110px 1fr;gap:16px;align-items:start;padding:14px 0}
+.fb-row+.fb-row{border-top:1px solid var(--line-soft)}
+.fb-label{font-size:14px;color:#C8CFD5;padding-top:10px;font-weight:600}
+.fb-value{font-size:15px;color:#F2F1EC;padding-top:10px;font-weight:700}
+.fb-input{position:relative}
+.fb-input textarea{
+  width:100%;min-height:140px;resize:vertical;
+  background:#090C10;border:1px solid rgba(255,255,255,.14);border-radius:8px;
+  color:#F5F3EE;padding:12px 14px 34px;font-size:14px;outline:none;font-family:inherit;line-height:1.7;
   transition:border-color .18s,box-shadow .18s;
 }
-.form-grid input::placeholder,.form-grid textarea::placeholder{color:#97A3AC}
-.form-grid input:focus,.form-grid textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(var(--gold-rgb),.14)}
-.form-grid textarea{resize:vertical;min-height:112px}
-.form-note{font-size:12.3px;color:#A7B1B9;margin-top:12px;line-height:1.65}
+.fb-input textarea::placeholder{color:#97A3AC}
+.fb-input textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(var(--gold-rgb),.14)}
+.fb-count{position:absolute;right:12px;bottom:10px;font-size:12px;color:#8A959E}
+.fb-row-check{grid-template-columns:1fr;padding-top:10px}
+.fb-check{display:flex;align-items:flex-start;gap:10px;font-size:13.5px;color:#BCC6CD;line-height:1.6;cursor:pointer}
+.fb-check input{margin-top:4px;accent-color:var(--gold)}
+.fb-check b{color:var(--gold-hi)}
+.fb-actions{display:flex;gap:12px;margin-top:20px}
 .form-msg{
   display:none;margin-top:14px;border:1px solid var(--gold-line);background:var(--gold-soft);
   color:var(--gold-hi);border-radius:8px;padding:14px 16px;font-size:13.5px;line-height:1.7;
@@ -685,60 +707,79 @@ footer p,footer li{font-size:13px;color:#B4BEC6;line-height:1.75}
 }
 .foot-note b{color:var(--gold-hi)}
 
-/* ============ 视差品牌带（滚动视差演示） ============ */
-.parallax-band{
-  position:relative;min-height:460px;overflow:hidden;
-  display:flex;align-items:center;justify-content:center;text-align:center;
-  background:url("汽配店铺参考/img/lzt-banner.jpg") no-repeat fixed center/cover;
-  border-top:1px solid var(--gold-line);border-bottom:1px solid var(--gold-line);
+/* ============ 公司能力展示 Capabilities（viaol 像素级复制：深色分区 + 轮播 + 能力清单） ============ */
+.ai-shop-capabilities{
+  background:
+    radial-gradient(900px 460px at 50% -10%,rgba(var(--gold-rgb),.07),transparent 66%),
+    var(--bg);
+  padding:80px 0;position:relative;overflow:hidden;
+  border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);
 }
-.parallax-band::before{
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(6,8,10,.95) 0%,rgba(6,8,10,.58) 45%,rgba(6,8,10,.58) 55%,rgba(6,8,10,.95) 100%);
+.ai-shop-capabilities .ai-shop-container{max-width:1200px}
+.ai-shop-capabilities-content{display:flex;gap:48px;align-items:stretch}
+/* 轮播区 */
+.ai-shop-capabilities-carousel{
+  flex:1;position:relative;overflow:hidden;border-radius:12px;
+  border:1px solid var(--line);box-shadow:0 18px 40px rgba(0,0,0,.45);
+  min-height:500px;background:#000;
 }
-.parallax-inner{position:relative;z-index:1;max-width:1060px;padding:64px 20px}
-.parallax-eyebrow{
-  display:inline-flex;align-items:center;gap:10px;
-  font-size:12.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-hi);font-weight:700;
+.ai-shop-carousel-wrapper{width:100%;height:100%;position:absolute;top:0;left:0}
+.ai-shop-slide{
+  position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;
+  transition:opacity .8s ease,transform .8s ease;transform:scale(1.05);z-index:1;
 }
-.parallax-eyebrow::before,.parallax-eyebrow::after{content:"";width:26px;height:1px;background:var(--gold)}
-.parallax-inner h2{font-size:46px;font-weight:800;line-height:1.15;color:#fff;letter-spacing:.03em;margin:14px 0 14px}
-.parallax-inner h2 em{font-style:normal;color:var(--gold-hi)}
-.parallax-inner p{color:#E2E6E9;max-width:660px;margin:0 auto;font-size:15.2px;line-height:1.75}
-.parallax-inner p.zh{margin-top:6px;color:#C8D0D6}
-/* 视差带内整合「全球出口网络 + 核心品牌优势」 */
-.parallax-regions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:24px}
-.parallax-regions span{
-  font-size:12.4px;color:#E4E9EC;border:1px solid rgba(255,255,255,.22);border-radius:999px;
-  padding:5px 13px;background:rgba(9,12,16,.5);
+.ai-shop-slide.ai-shop-active{opacity:1;transform:scale(1);z-index:2}
+.ai-shop-slide img{width:100%;height:100%;object-fit:cover;display:block;cursor:pointer}
+.ai-shop-carousel-nav{position:absolute;bottom:24px;right:24px;z-index:10;display:flex;gap:12px}
+.ai-shop-nav-link{text-decoration:none;display:flex;align-items:center;justify-content:center}
+.ai-shop-nav-btn{
+  width:44px;height:44px;border-radius:50%;background:rgba(8,10,12,.72);
+  backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.24);color:#fff;
+  font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:all .3s ease;padding:0;
 }
-.parallax-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px;text-align:left}
-.parallax-card{
-  background:rgba(9,12,16,.62);border:1px solid rgba(255,255,255,.14);border-radius:12px;
-  padding:20px 18px;backdrop-filter:blur(6px);transition:border-color .2s,background .2s;
+.ai-shop-nav-btn:hover{background:var(--gold);border-color:var(--gold);color:var(--gold-ink);transform:translateY(-2px);box-shadow:0 4px 12px rgba(var(--gold-rgb),.4)}
+.ai-shop-carousel-dots{position:absolute;bottom:36px;left:24px;z-index:10;display:flex;gap:10px;align-items:center}
+.ai-shop-dot{
+  width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.32);
+  cursor:pointer;transition:all .3s ease;border:1px solid rgba(0,0,0,.18);padding:0;
 }
-.parallax-card:hover{border-color:var(--gold-line);background:rgba(9,12,16,.78)}
-.parallax-ico{
-  width:36px;height:36px;border-radius:50%;border:1px solid var(--gold-line);background:var(--gold-soft);
-  color:var(--gold-hi);display:flex;align-items:center;justify-content:center;margin-bottom:12px;
+.ai-shop-dot:hover{background:rgba(255,255,255,.7)}
+.ai-shop-dot.ai-shop-active{width:28px;border-radius:5px;background:var(--gold);border-color:var(--gold)}
+/* 能力清单 */
+.ai-shop-capabilities-list{flex:1;display:flex;flex-direction:column;justify-content:center}
+.ai-shop-capability-item{
+  display:flex;margin-bottom:24px;align-items:center;padding:20px;border-radius:12px;
+  background:linear-gradient(165deg,var(--bg-3),var(--bg-2));
+  border:1px solid var(--line);box-shadow:0 10px 26px rgba(0,0,0,.28);transition:all .3s ease;
 }
-.parallax-ico svg{width:17px;height:17px}
-.parallax-card b{display:block;font-family:var(--font-display);font-size:15px;color:#F7F5EF;letter-spacing:.01em}
-.parallax-card span{display:block;margin-top:6px;font-size:12.6px;color:#C6CDD3;line-height:1.7}
-.parallax-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
-/* 触屏/无线端：固定背景视差失效，回退为静态 */
-@media (hover:none){.parallax-band{background-attachment:scroll}}
+.ai-shop-capability-item:last-child{margin-bottom:0}
+.ai-shop-capability-item:hover{border-color:var(--gold-line);box-shadow:0 16px 34px rgba(0,0,0,.5);transform:translateX(8px)}
+.ai-shop-capability-icon{
+  font-size:1.75rem;margin-right:24px;color:var(--gold-hi);width:64px;height:64px;min-width:64px;
+  background:rgba(var(--gold-rgb),.14);border:1px solid var(--gold-line);border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 6px 16px rgba(0,0,0,.35);transition:transform .4s cubic-bezier(.175,.885,.32,1.275),background .3s ease,border-color .3s ease;
+}
+.ai-shop-capability-icon i{color:#fff;display:flex;align-items:center;justify-content:center}
+.ai-shop-capability-item:hover .ai-shop-capability-icon{transform:rotateY(180deg);background:var(--gold);border-color:var(--gold)}
+.ai-shop-capability-text{display:flex;flex-direction:column;justify-content:center}
+.ai-shop-capability-text h3{font-family:var(--font-display);margin:0 0 6px;font-size:1.35rem;line-height:1.3;color:var(--silver);font-weight:700}
+.ai-shop-capability-text p{color:var(--gray);margin:0;font-size:1rem;line-height:1.6}
+@media (max-width:900px){
+  .ai-shop-capabilities-content{flex-direction:column}
+  .ai-shop-capabilities-carousel{min-height:400px}
+}
 @media (max-width:640px){
-  .parallax-band{min-height:400px}
-  .parallax-inner h2{font-size:28px}
-  .parallax-grid{grid-template-columns:1fr}
-  .case-arrow{display:none}
+  .ai-shop-capabilities{padding:56px 0}
+  .ai-shop-capabilities-carousel{min-height:300px}
+  .ai-shop-capability-item{padding:16px}
+  .ai-shop-capability-icon{width:52px;height:52px;min-width:52px;margin-right:16px}
 }
 
 /* ============ 响应式 ============ */
 @media (max-width:1024px){
-  .product-grid{grid-template-columns:repeat(3,1fr)}
-  .adv-grid,.parallax-grid{grid-template-columns:repeat(2,1fr)}
+  .adv-grid{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:900px){
   .nav-links{display:none}
@@ -746,11 +787,10 @@ footer p,footer li{font-size:13px;color:#B4BEC6;line-height:1.75}
   .nav-search input{width:130px}
   .hero{height:500px}
   .hero-copy h2{font-size:34px}
-  .cat-grid{grid-template-columns:repeat(2,1fr)}
-  .about-grid,.review-grid,.inquiry-wrap{grid-template-columns:1fr}
+  .ai-shop-category-grid{grid-template-columns:repeat(2,1fr)}
+  .about-grid{flex-direction:column;align-items:stretch}
   .cert-grid{grid-template-columns:repeat(2,1fr)}
-  .expo-grid{grid-template-columns:1fr 1fr}
-  .contact-row{grid-template-columns:repeat(3,1fr)}
+  .ai-shop-exhibition-gallery{grid-template-columns:1fr 1fr}
 }
 @media (max-width:640px){
   .section{padding:48px 0}
@@ -759,25 +799,29 @@ footer p,footer li{font-size:13px;color:#B4BEC6;line-height:1.75}
   .mod-tab{padding:6px 12px;font-size:12px}
   .hero{height:460px}
   .hero-copy h2{font-size:28px}
-  .sec-title{font-size:27px}
-  .sec-head{margin-bottom:30px}
-  .inquiry-wrap{padding:28px 20px}
-  .inquiry-left h3{font-size:22px}
+  .ai-shop-section-header{margin-bottom:30px}
+  .ai-shop-section-header h2{font-size:26px}
   .adv-card{padding:22px 18px}
-  .cat-thumb{height:150px}
-  .product-img{height:160px}
-  .person-card{padding:22px 16px}
-  .about-stats,.about-images{grid-template-columns:1fr}
+  .ai-shop-category-grid{grid-template-columns:1fr}
+  .hz-zone{min-height:110px}
+  .hz-label{padding:20px 14px;gap:10px}
+  .hz-label b{font-size:26px}
+  .hz-line{width:64px}
+  .hz-label span:last-child{font-size:12.5px}
+  .ai-shop-stats{flex-direction:column;gap:20px}
   .hero-notes{gap:10px;font-size:12px}
   .hero-arrow{display:none}
-  .product-grid{grid-template-columns:repeat(2,1fr)}
-  .form-grid{grid-template-columns:1fr}
-  .form-grid .full{grid-column:auto}
+  .rec-grid{grid-template-columns:repeat(2,1fr)}
+  .fastfb-card{padding:22px 16px}
+  .fb-row{grid-template-columns:1fr;gap:4px}
+  .fb-label{padding-top:0}
   .supplier .brand-mark{width:96px;height:96px;padding:10px}
   .lang-section{padding:40px 0 38px}
   .lang-grid{gap:8px}
   .lang-btn{width:50px;height:50px;border-radius:14px}
   .lang-btn .flag{font-size:26px}
+  .map-pins span{font-size:18px}
+  .map-count{padding:6px 16px;font-size:12px}
   .platform-left a.hide-sm{display:none}
   .supplier-actions{margin-left:0;width:100%}
   .supplier-actions .btn{flex:1}
@@ -785,7 +829,6 @@ footer p,footer li{font-size:13px;color:#B4BEC6;line-height:1.75}
   .foot-grid{grid-template-columns:1fr}
   .float-bar .container{gap:10px}
   .float-text span{display:none}
-  .spec-list{grid-template-columns:1fr}
 }
 /* ============ Preview controls / 预览选项 ============ */
 .preview-toolbar{position:relative;z-index:130;background:var(--bg-2);border-bottom:1px solid var(--line);color:var(--silver)}
@@ -803,14 +846,14 @@ html[data-theme="white"] .nav-burger{color:var(--silver);background:var(--bg-3)}
 html[data-theme="white"] .mod-bar{background:var(--bg-3);border-color:var(--line)}
 html[data-theme="white"] .mod-tab{border-color:var(--line);background:var(--bg-2);color:var(--gray)}
 html[data-theme="white"] .mod-tab:hover{background:var(--gold-soft);color:var(--gold)}
-html[data-theme="white"] .cat-card:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+html[data-theme="white"] .rec-card:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .sw-white i:nth-child(1){background:#fff}.sw-white i:nth-child(2){background:#7C5B2F}.sw-white i:nth-child(3){background:#EEF0F2}.sw-white i:nth-child(4){background:#20262C}
 .nav-brand{display:none;font-family:var(--font-display);font-weight:800;letter-spacing:.13em;font-size:21px;white-space:nowrap}
 :focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 section[id],[data-module]{scroll-margin-top:calc(var(--mod-h,0px) + var(--nav-h,108px) + 12px)}
 .container>*{min-width:0}
-.product-card,.cat-card,.adv-card,.review-card,.form-card,.inquiry-left,.parallax-card,.cert-card{min-width:0;overflow-wrap:anywhere}
-.price-row{flex-wrap:wrap}
+.rec-card,.ai-shop-category-card,.adv-card,.fastfb-card,.cert-card{min-width:0;overflow-wrap:anywhere}
+.rec-moq-row{flex-wrap:wrap}
 
 /* White is a complete surface palette, independent of the layout option. */
 html[data-theme="white"]{
@@ -824,19 +867,18 @@ html[data-theme="white"]{
 }
 html[data-theme="white"] body{background:var(--bg)}
 html[data-theme="white"] :is(.section.tint,.lang-section,footer){background:var(--bg-2)}
-html[data-theme="white"] :is(.platform-bar,.store-nav,.theme-panel,.float-bar,.toast,.form-card){background:var(--bg-3);border-color:var(--line);color:var(--silver);box-shadow:0 8px 28px rgba(25,32,38,.07)}
-html[data-theme="white"] :is(.theme-toggle,.theme-option,.theme-option b,.platform-logo,.nav-links a,.mobile-menu a,.product-name,.cert-card b,.expo-card b,.review-head b,.adv-card b,.person-name,.faq-q,.inquiry-left h3,.float-text b){color:var(--silver)}
+html[data-theme="white"] :is(.platform-bar,.store-nav,.theme-panel,.float-bar,.toast,.fastfb-card){background:var(--bg-3);border-color:var(--line);color:var(--silver);box-shadow:0 8px 28px rgba(25,32,38,.07)}
+html[data-theme="white"] :is(.theme-toggle,.theme-option,.theme-option b,.platform-logo,.nav-links a,.mobile-menu a,.product-name,.cert-card b,.adv-card b,.faq-q,.fb-label,.fb-value,.float-text b){color:var(--silver)}
 html[data-theme="white"] :is(.theme-toggle,.theme-swatch,.lang-btn,.nav-burger){border-color:var(--line)}
-html[data-theme="white"] :is(.theme-option small,.theme-panel-title,.platform-left a,.platform-right a,.sec-sub,.about-text p,.about-stat span,.about-note,.cert-card span,.expo-card span,.rating-card .rlabel,.review-body,.review-body .zh,.adv-card span,.adv-card>p,.adv-list li,.person-meta,.faq-a p,.inquiry-left .zh,.spec-list span,.form-note,.float-text span,.float-close,footer p,footer li,.foot-note){color:var(--gray)}
+html[data-theme="white"] :is(.theme-option small,.theme-panel-title,.platform-left a,.platform-right a,.about-text p,.about-note,.cert-card span,.adv-card span,.adv-card>p,.adv-list li,.faq-a p,.fb-check,.fb-count,.float-text span,.float-close,footer p,footer li,.foot-note){color:var(--gray)}
 html[data-theme="white"] :is(.theme-option:hover,.theme-toggle:hover,.theme-toggle[aria-expanded="true"],.lang-btn:hover){background:var(--gold-soft);color:var(--gold)}
 html[data-theme="white"] :is(.nav-links a.active,.nav-links a:hover,.mobile-menu a:hover,.faq-q:hover){color:var(--gold)}
 html[data-theme="white"] .lang-btn{background:var(--bg-3);color:var(--silver);box-shadow:none}
-html[data-theme="white"] .product-spec span{color:var(--gray);border-color:var(--line)}
-html[data-theme="white"] .product-spec span.spec-model{color:var(--gold);border-color:var(--gold-line);background:var(--gold-soft)}
-html[data-theme="white"] :is(.cat-card,.product-card,.rating-card,.review-card,.adv-card,.person-card,.about-stat,.cert-card,.inquiry-wrap){box-shadow:0 8px 28px rgba(25,32,38,.05)}
-html[data-theme="white"] .inquiry-wrap{background:linear-gradient(135deg,#fff,#F4F5F6)}
-html[data-theme="white"] :is(.nav-search input,.nav-search button,.form-grid input,.form-grid textarea){background:var(--bg);color:var(--silver);border-color:var(--line)}
-html[data-theme="white"] :is(.nav-search input,.form-grid input,.form-grid textarea)::placeholder{color:var(--muted)}
+html[data-theme="white"] :is(.rec-card,.adv-card,.cert-card,.fastfb-card){box-shadow:0 8px 28px rgba(25,32,38,.05)}
+html[data-theme="white"] .pay-icons img{border-color:rgba(10,20,30,.12);box-shadow:0 4px 12px rgba(25,32,38,.08)}
+html[data-theme="white"] .fastfb-card{background:linear-gradient(135deg,#fff,#F4F5F6)}
+html[data-theme="white"] :is(.nav-search input,.nav-search button,.fb-input textarea){background:var(--bg);color:var(--silver);border-color:var(--line)}
+html[data-theme="white"] :is(.nav-search input,.fb-input textarea)::placeholder{color:var(--muted)}
 html[data-theme="white"] .btn-ghost{border-color:var(--line);color:var(--silver);background:transparent}
 html[data-theme="white"] .btn-ghost:hover{border-color:var(--gold);color:var(--gold);background:var(--gold-soft)}
 html[data-theme="white"] .supplier{background:var(--bg-2);color:var(--silver);border-color:var(--line)}
@@ -846,9 +888,9 @@ html[data-theme="white"] :is(.supplier-sub,.supplier .zh){color:var(--gray)}
 html[data-theme="white"] .supplier-sub .sep{color:var(--muted)}
 html[data-theme="white"] :is(.supplier .vbadge,.supplier .vbadge.green){color:var(--gold);background:var(--gold-soft);border-color:var(--gold-line)}
 html[data-theme="white"] .supplier .brand-mark{background:#fff;border-color:var(--line);box-shadow:none}
-html[data-theme="white"] :is(.hero,.parallax-band){--silver:#F7F5EF;--gray:#CFD5D9;--gold:#CBB17C;--gold-hi:#E2C898;--gold-deco:#F0D8A6;--gold-line:rgba(203,177,124,.4);--gold-soft:rgba(203,177,124,.14);color:#F7F5EF}
-html[data-theme="white"] :is(.hero,.parallax-band) .btn-ghost{color:#F7F5EF;border-color:rgba(255,255,255,.5)}
-html[data-theme="white"] :is(.hero,.parallax-band) .btn-ghost .zh{color:#CFD5D9}
+html[data-theme="white"] .hero{--silver:#F7F5EF;--gray:#CFD5D9;--gold:#CBB17C;--gold-hi:#E2C898;--gold-deco:#F0D8A6;--gold-line:rgba(203,177,124,.4);--gold-soft:rgba(203,177,124,.14);color:#F7F5EF}
+html[data-theme="white"] .hero .btn-ghost{color:#F7F5EF;border-color:rgba(255,255,255,.5)}
+html[data-theme="white"] .hero .btn-ghost .zh{color:#CFD5D9}
 html[data-theme="white"] .hero-arrow{color:#F7F5EF}
 
 /* Independent-site editorial preview: same brand, content and URL. */
@@ -868,26 +910,19 @@ html[data-layout="independent"] .nav-search input{width:140px}
 html[data-layout="independent"] .hero{height:720px}
 html[data-layout="independent"] .hero-copy{padding-bottom:42px}
 html[data-layout="independent"] .hero-copy h2{font-size:clamp(40px,4.3vw,66px);font-weight:500;letter-spacing:-.035em;max-width:780px;line-height:1.08}
-html[data-layout="independent"] :is(.sec-title,.parallax-inner h2){font-size:clamp(34px,3.5vw,54px);font-weight:500;letter-spacing:-.035em}
+html[data-layout="independent"] .ai-shop-section-header h2{font-size:clamp(34px,3.5vw,54px);font-weight:500;letter-spacing:-.035em}
 html[data-layout="independent"] .section{padding:110px 0}
-html[data-layout="independent"] .sec-head{margin-bottom:48px;max-width:780px}
-html[data-layout="independent"] .sec-sub{max-width:650px}
+html[data-layout="independent"] .ai-shop-section-header{margin:0 auto 48px;max-width:780px}
+html[data-layout="independent"] .ai-shop-section-header p{max-width:650px}
 html[data-layout="independent"] .zh{font-size:.8em}
-html[data-layout="independent"] .sec-sub>.zh{display:block;margin-top:8px}
+html[data-layout="independent"] .ai-shop-section-header p>.zh{display:block;margin-top:8px}
 html[data-layout="independent"] .hero-notes{font-size:11px;gap:18px}
 html[data-layout="independent"] .lang-section{padding:36px 0}
 html[data-layout="independent"] .lang-section .container{display:grid;grid-template-columns:1fr 2fr;gap:36px;align-items:center}
-html[data-layout="independent"] .lang-section .sec-head{text-align:left;margin:0}
-html[data-layout="independent"] .lang-section .sec-title{font-size:28px}
 html[data-layout="independent"] .lang-grid{justify-content:flex-start;gap:8px}
 html[data-layout="independent"] .lang-btn{box-shadow:none}
-html[data-layout="independent"] .cat-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
-html[data-layout="independent"] .cat-thumb{height:260px}
-html[data-layout="independent"] :is(.cat-card,.product-card){background:transparent;border:0;border-radius:0;box-shadow:none}
-html[data-layout="independent"] :is(.cat-body,.product-body){padding:22px 0}
-html[data-layout="independent"] .product-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
-html[data-layout="independent"] .product-img{height:300px}
-html[data-layout="independent"] .product-tag{border-radius:2px;font-size:10px;padding:3px 8px}
+html[data-layout="independent"] .ai-shop-category-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+html[data-layout="independent"] .rec-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
 html[data-layout="independent"] .float-bar .container{max-width:1000px}
 @media(min-width:901px) and (max-width:1150px){
   html[data-layout="independent"] .nav-links{display:none}
@@ -897,8 +932,8 @@ html[data-layout="independent"] .float-bar .container{max-width:1000px}
 @media(max-width:900px){
   .hero{height:680px}
   html[data-layout="independent"] .lang-section .container{grid-template-columns:1fr;gap:24px}
-  html[data-layout="independent"] .product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  html[data-layout="independent"] .cat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  html[data-layout="independent"] .rec-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  html[data-layout="independent"] .ai-shop-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   html[data-layout="independent"] .hero{height:740px}
   html[data-layout="independent"] .section{padding:76px 0}
 }
@@ -918,10 +953,8 @@ html[data-layout="independent"] .float-bar .container{max-width:1000px}
   .hero-actions .btn{padding:11px 16px;max-width:100%;flex-wrap:wrap}
   .hero-eyebrow{font-size:10px;letter-spacing:.12em}
   .hero-notes{gap:8px}
-  .cat-grid,.product-grid,.adv-grid,.expo-grid,.cert-grid,.contact-row{grid-template-columns:1fr}
-  .product-img,.cat-thumb{height:230px}
-  .review-head{flex-wrap:wrap}
-  .form-card{padding:20px 14px}
+  .ai-shop-category-grid,.adv-grid,.ai-shop-exhibition-gallery,.cert-grid{grid-template-columns:1fr}
+  .fastfb-card{padding:22px 16px}
   .float-bar .container{flex-wrap:wrap;gap:8px}
   .float-text{flex:1 1 70%;font-size:12px}
   .float-text b{font-size:13px}
@@ -939,13 +972,12 @@ html[data-layout="independent"] .float-bar .container{max-width:1000px}
   html[data-layout="independent"] .hero{height:820px}
   html[data-layout="independent"] .hero-copy h2{font-size:38px}
   html[data-layout="independent"] .section{padding:64px 0}
-  html[data-layout="independent"] :is(.cat-grid,.product-grid){grid-template-columns:1fr;gap:24px}
-  html[data-layout="independent"] .sec-head{margin-bottom:30px}
+  html[data-layout="independent"] :is(.ai-shop-category-grid,.rec-grid){grid-template-columns:1fr;gap:24px}
+  html[data-layout="independent"] .ai-shop-section-header{margin-bottom:30px}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
-  .parallax-band{background-attachment:scroll}
 }
 </style>
 </head>
@@ -1065,7 +1097,6 @@ html[data-layout="independent"] .float-bar .container{max-width:1000px}
       <a href="#products">Products</a>
       <a href="#reviews">Reviews</a>
       <a href="#faq">FAQ</a>
-      <a href="#contact">Contact</a>
     </div>
     <div class="nav-search">
       <input type="text" id="searchInput" placeholder="Search wheels… 搜索轮毂">
@@ -1079,7 +1110,6 @@ html[data-layout="independent"] .float-bar .container{max-width:1000px}
     <a href="#products">Products</a>
     <a href="#reviews">Reviews</a>
     <a href="#faq">FAQ</a>
-    <a href="#contact">Contact</a>
   </div>
 </nav>
 </div><!-- /nav-stack -->
@@ -1143,10 +1173,9 @@ html[data-layout="independent"] .float-bar .container{max-width:1000px}
 <!-- ===== MODULE 02 · languages · 多语言 Global Network ===== -->
 <section class="lang-section" id="languages" data-module="languages" data-module-label="多语言 Languages">
   <div class="container">
-    <div class="sec-head">
-      <span class="sec-kicker">Global Network · 多语言支持</span>
-      <h2 class="sec-title">Select Your <em>Region</em> &amp; Language</h2>
-      <!-- 语言入口仅作本地演示，点击后提示，不实际切换语言。 -->
+    <!-- 语言入口仅作本地演示，点击后提示，不实际切换语言。 -->
+    <div class="ai-shop-section-header ai-shop-reveal ai-shop-reveal-up">
+      <h2>Select Your Region &amp; Language</h2>
     </div>
     <div class="lang-grid" id="langGrid">
       <button type="button" class="lang-btn" data-country="United States" data-lang-name="English" title="United States · English" aria-label="United States · English"><span class="flag" aria-hidden="true">🇺🇸</span></button>
@@ -1175,89 +1204,193 @@ html[data-layout="independent"] .float-bar .container{max-width:1000px}
   </div>
 </section>
 
-<!-- ===== MODULE 03 · categories · 产品分类 Categories ===== -->
-<section class="section" id="categories" data-module="categories" data-module-label="产品分类 Categories">
-  <div class="container">
-    <div class="sec-head">
-      <span class="sec-kicker">Categories</span>
-      <h2 class="sec-title">Shop by <em>Category</em></h2>
-      <p class="sec-sub">Organized by structure and vehicle use. Click a card to open its category product list. <span class="zh">按结构与车型用途分类，点击卡片将进入对应 category 产品列表。</span></p>
+<!-- ===== MODULE 03 · categories · 产品分类 Categories（viaol 像素级复制 · 9 类） ===== -->
+<section class="ai-shop-categories" id="categories" data-module="categories" data-module-label="产品分类 Categories">
+  <div class="ai-shop-container">
+    <div class="ai-shop-section-header ai-shop-reveal ai-shop-reveal-up">
+      <h2>Premium Forged Wheel Categories</h2>
+      <p>Explore our comprehensive range of custom forged wheels for JDM, Luxury, Off-road, and more. Engineered for performance and tailored to your unique style.</p>
     </div>
-    <div class="cat-grid">
-      <div class="cat-card" role="button" tabindex="0" data-cat="monoblock" data-cat-name="Monoblock"><div class="cat-thumb"><img src="汽配店铺参考/img/qzc-category.jpg" alt="Monoblock forged wheels"></div><div class="cat-body"><b>Monoblock</b></div></div>
-      <div class="cat-card" role="button" tabindex="0" data-cat="multi" data-cat-name="2-Piece / 3-Piece"><div class="cat-thumb"><img src="汽配店铺参考/img/bw-hero.png" alt="Multi-piece forged wheels"></div><div class="cat-body"><b>2-Piece / 3-Piece</b></div></div>
-      <div class="cat-card" role="button" tabindex="0" data-cat="jdm" data-cat-name="JDM Style"><div class="cat-thumb"><img src="汽配店铺参考/img/viaol-jdm.png" alt="JDM style wheels"></div><div class="cat-body"><b>JDM Style</b></div></div>
-      <div class="cat-card" role="button" tabindex="0" data-cat="offroad" data-cat-name="SUV / Off-Road"><div class="cat-thumb"><img src="汽配店铺参考/img/cshymy-category.jpg" alt="SUV and off-road wheels"></div><div class="cat-body"><b>SUV / Off-Road</b></div></div>
-      <div class="cat-card" role="button" tabindex="0" data-cat="luxury" data-cat-name="Luxury &amp; Performance"><div class="cat-thumb"><img src="汽配店铺参考/img/viaol-hero.png" alt="Luxury performance wheels"></div><div class="cat-body"><b>Luxury &amp; Performance</b></div></div>
-      <div class="cat-card" role="button" tabindex="0" data-cat="multi" data-cat-name="Custom Finish &amp; Carbon"><div class="cat-thumb"><img src="汽配店铺参考/img/bw-categories.jpg" alt="Custom finish programs"></div><div class="cat-body"><b>Custom Finish &amp; Carbon</b></div></div>
+    <div class="ai-shop-category-grid">
+      <div class="ai-shop-category-card ai-shop-reveal ai-shop-reveal-up" role="button" tabindex="0" data-cat-name="Forged Wheel -1Piece" style="transition-delay:.1s">
+        <div class="ai-shop-category-image">
+          <img src="汽配店铺参考/img/cat-01.jpg" alt="Forged Wheel -1Piece" data-role="ai-shop-lightbox-trigger" loading="lazy">
+          <div class="ai-shop-image-overlay"></div>
+        </div>
+        <h3>Forged Wheel -1Piece</h3>
+        <p>High-performance monoblock forged wheels</p>
+        <a class="ai-shop-btn-wrapper" href="#products"><button class="ai-shop-btn ai-shop-btn-outline">View Details</button></a>
+      </div>
+      <div class="ai-shop-category-card ai-shop-reveal ai-shop-reveal-up" role="button" tabindex="0" data-cat-name="Forged Wheel -2Piece" style="transition-delay:.2s">
+        <div class="ai-shop-category-image">
+          <img src="汽配店铺参考/img/cat-02.jpg" alt="Forged Wheel -2Piece" data-role="ai-shop-lightbox-trigger" loading="lazy">
+          <div class="ai-shop-image-overlay"></div>
+        </div>
+        <h3>Forged Wheel -2Piece</h3>
+        <p>Customizable two-piece forged construction</p>
+        <a class="ai-shop-btn-wrapper" href="#products"><button class="ai-shop-btn ai-shop-btn-outline">View Details</button></a>
+      </div>
+      <div class="ai-shop-category-card ai-shop-reveal ai-shop-reveal-up" role="button" tabindex="0" data-cat-name="Deep Concave Forged Wheels" style="transition-delay:.3s">
+        <div class="ai-shop-category-image">
+          <img src="汽配店铺参考/img/cat-03.jpg" alt="Deep Concave Forged Wheels" data-role="ai-shop-lightbox-trigger" loading="lazy">
+          <div class="ai-shop-image-overlay"></div>
+        </div>
+        <h3>Deep Concave Forged Wheels</h3>
+        <p>Aggressive deep concave styling</p>
+        <a class="ai-shop-btn-wrapper" href="#products"><button class="ai-shop-btn ai-shop-btn-outline">View Details</button></a>
+      </div>
+      <div class="ai-shop-category-card ai-shop-reveal ai-shop-reveal-up" role="button" tabindex="0" data-cat-name="JDM Style Forged Wheels" style="transition-delay:.4s">
+        <div class="ai-shop-category-image">
+          <img src="汽配店铺参考/img/cat-04.jpg" alt="JDM Style Forged Wheels" data-role="ai-shop-lightbox-trigger" loading="lazy">
+          <div class="ai-shop-image-overlay"></div>
+        </div>
+        <h3>JDM Style Forged Wheels</h3>
+        <p>Authentic Japanese domestic market designs</p>
+        <a class="ai-shop-btn-wrapper" href="#products"><button class="ai-shop-btn ai-shop-btn-outline">View Details</button></a>
+      </div>
+      <div class="ai-shop-category-card ai-shop-reveal ai-shop-reveal-up" role="button" tabindex="0" data-cat-name="Luxury Forged Wheels" style="transition-delay:.5s">
+        <div class="ai-shop-category-image">
+          <img src="汽配店铺参考/img/cat-05.jpg" alt="Luxury Forged Wheels" data-role="ai-shop-lightbox-trigger" loading="lazy">
+          <div class="ai-shop-image-overlay"></div>
+        </div>
+        <h3>Luxury Forged Wheels</h3>
+        <p>Premium aesthetics for luxury vehicles</p>
+        <a class="ai-shop-btn-wrapper" href="#products"><button class="ai-shop-btn ai-shop-btn-outline">View Details</button></a>
+      </div>
+      <div class="ai-shop-category-card ai-shop-reveal ai-shop-reveal-up" role="button" tabindex="0" data-cat-name="Forged Off-road Wheel" style="transition-delay:.6s">
+        <div class="ai-shop-category-image">
+          <img src="汽配店铺参考/img/cat-06.jpg" alt="Forged Off-road Wheel" data-role="ai-shop-lightbox-trigger" loading="lazy">
+          <div class="ai-shop-image-overlay"></div>
+        </div>
+        <h3>Forged Off-road Wheel</h3>
+        <p>Rugged durability for extreme terrains</p>
+        <a class="ai-shop-btn-wrapper" href="#products"><button class="ai-shop-btn ai-shop-btn-outline">View Details</button></a>
+      </div>
+      <div class="ai-shop-category-card ai-shop-reveal ai-shop-reveal-up" role="button" tabindex="0" data-cat-name="Forged Drag Racing Wheels" style="transition-delay:.7s">
+        <div class="ai-shop-category-image">
+          <img src="汽配店铺参考/img/cat-07.jpg" alt="Forged Drag Racing Wheels" data-role="ai-shop-lightbox-trigger" loading="lazy">
+          <div class="ai-shop-image-overlay"></div>
+        </div>
+        <h3>Forged Drag Racing Wheels</h3>
+        <p>Lightweight performance for the track</p>
+        <a class="ai-shop-btn-wrapper" href="#products"><button class="ai-shop-btn ai-shop-btn-outline">View Details</button></a>
+      </div>
+      <div class="ai-shop-category-card ai-shop-reveal ai-shop-reveal-up" role="button" tabindex="0" data-cat-name="Super Single Foged Wheels" style="transition-delay:.8s">
+        <div class="ai-shop-category-image">
+          <img src="汽配店铺参考/img/cat-08.jpg" alt="Super Single Foged Wheels" data-role="ai-shop-lightbox-trigger" loading="lazy">
+          <div class="ai-shop-image-overlay"></div>
+        </div>
+        <h3>Super Single Foged Wheels</h3>
+        <p>Heavy-duty single wheel conversions</p>
+        <a class="ai-shop-btn-wrapper" href="#products"><button class="ai-shop-btn ai-shop-btn-outline">View Details</button></a>
+      </div>
+      <div class="ai-shop-category-card ai-shop-reveal ai-shop-reveal-up" role="button" tabindex="0" data-cat-name="Forged Dually Wheels" style="transition-delay:.9s">
+        <div class="ai-shop-category-image">
+          <img src="汽配店铺参考/img/cat-09.jpg" alt="Forged Dually Wheels" data-role="ai-shop-lightbox-trigger" loading="lazy">
+          <div class="ai-shop-image-overlay"></div>
+        </div>
+        <h3>Forged Dually Wheels</h3>
+        <p>Dual rear-wheel stability for trucks</p>
+        <a class="ai-shop-btn-wrapper" href="#products"><button class="ai-shop-btn ai-shop-btn-outline">View Details</button></a>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ===== MODULE 04 · products · 主推橱窗 Featured Products ===== -->
+<!-- ===== MODULE 04 · products · 类别热区 + 推荐商品（bwforged 像素级复制 · 4 组 × 8 商品） ===== -->
 <section class="section tint" id="products" data-module="products" data-module-label="热销产品 Products">
   <div class="container">
-    <div class="sec-head">
-      <span class="sec-kicker">Featured Products</span>
-      <h2 class="sec-title">Best Sellers &amp; <em>New Arrivals</em></h2>
-      <p class="sec-sub">Prices vary by size, finish and order quantity. <span class="zh">价格随尺寸、工艺与订购数量浮动。</span></p>
-    </div>
-    <div class="product-grid" id="productGrid"></div>
+    <div id="productGroups"></div>
     <p class="no-result" id="noResult">No products match your search. <span class="zh">没有匹配的产品。</span></p>
   </div>
 </section>
 
-<!-- ===== MODULE 05 · parallax · 全球出口 + 核心品牌优势 Parallax Band ===== -->
-<section class="parallax-band" id="parallax" data-module="parallax" data-module-label="品牌视差 Parallax">
-  <div class="parallax-inner">
-    <div class="parallax-eyebrow">Global Export &amp; Service Network · 全球出口服务网络</div>
-    <h2>One Partner, <em>Worldwide Delivery</em></h2>
-    <p>Forged wheels shipped from single sample sets to full container programs — North America, Europe, the Middle East and Southeast Asia.</p>
-    <p class="zh">从单套样品到整柜项目，交付北美、欧洲、中东与东南亚市场。</p>
-    <div class="parallax-regions">
-      <span>North America · 北美</span>
-      <span>Europe · 欧洲</span>
-      <span>Middle East · 中东</span>
-      <span>South America · 南美</span>
-      <span>Southeast Asia · 东南亚</span>
-      <span>Oceania · 大洋洲</span>
+<!-- ===== MODULE 05 · capabilities · 公司能力展示（viaol 像素级复制） ===== -->
+<section class="ai-shop-capabilities" id="capabilities" data-module="capabilities" data-module-label="公司能力 Capabilities">
+  <div class="ai-shop-container">
+    <div class="ai-shop-section-header ai-shop-reveal ai-shop-reveal-up">
+      <h2>Forged Wheel Manufacturing</h2>
+      <p>Professional OEM/ODM services with full-size forged blanks and precision CNC machining.</p>
     </div>
-    <div class="parallax-grid">
-      <div class="parallax-card">
-        <span class="parallax-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20.6 13.4 12 22l-9-9V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.6" cy="7.6" r="1.6"/></svg></span>
-        <b>OEM / ODM Services</b>
-        <span>Design and engineering support with private-label programs. 设计与工程支持，含白标定制项目。</span>
+    <div class="ai-shop-capabilities-content">
+      <div class="ai-shop-capabilities-carousel ai-shop-reveal ai-shop-reveal-left" data-carousel>
+        <div class="ai-shop-carousel-wrapper" data-role="carousel-wrapper">
+          <div class="ai-shop-slide ai-shop-active" data-role="slide">
+            <img src="汽配店铺参考/img/cap-01.jpg" alt="Manufacturing Environment" data-role="ai-shop-lightbox-trigger" loading="lazy">
+          </div>
+          <div class="ai-shop-slide" data-role="slide">
+            <img src="汽配店铺参考/img/cap-02.jpg" alt="CNC Machining" data-role="ai-shop-lightbox-trigger" loading="lazy">
+          </div>
+          <div class="ai-shop-slide" data-role="slide">
+            <img src="汽配店铺参考/img/cap-03.jpg" alt="Production Process" data-role="ai-shop-lightbox-trigger" loading="lazy">
+          </div>
+        </div>
+        <div class="ai-shop-carousel-nav">
+          <a class="ai-shop-nav-link" href="#capabilities"><button class="ai-shop-nav-btn prev" data-role="prev" aria-label="Previous slide">❮</button></a>
+          <a class="ai-shop-nav-link" href="#capabilities"><button class="ai-shop-nav-btn next" data-role="next" aria-label="Next slide">❯</button></a>
+        </div>
+        <div class="ai-shop-carousel-dots" data-role="dots-container">
+          <div class="ai-shop-dot ai-shop-active" data-index="0"></div>
+          <div class="ai-shop-dot" data-index="1"></div>
+          <div class="ai-shop-dot" data-index="2"></div>
+        </div>
       </div>
-      <div class="parallax-card">
-        <span class="parallax-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2.1 2.1M16.9 16.9 19 19M19 5l-2.1 2.1M7.1 16.9 5 19"/></svg></span>
-        <b>Full Customization</b>
-        <span>Size, color, finish, PCD, ET and CB confirmed before production. 尺寸、颜色、工艺、孔距、偏距与中心孔生产前确认。</span>
+      <div class="ai-shop-capabilities-list">
+        <div class="ai-shop-capability-item ai-shop-reveal ai-shop-reveal-right" style="transition-delay:.1s">
+          <div class="ai-shop-capability-icon"><i class="fas">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512" width="16px" height="16px"><path fill="#ffffff" d="M308.5 135.3c7.1-6.3 9.9-16.2 6.2-25c-2.3-5.3-4.8-10.5-7.6-15.5L304 89.4c-3-5-6.3-9.9-9.8-14.6c-5.7-7.6-15.7-10.1-24.7-7.1l-28.2 9.3c-10.7-8.8-23-16-36.2-20.9L199 27.1c-1.9-9.3-9.1-16.7-18.5-17.8C173.9 8.4 167.2 8 160.4 8l-.7 0c-6.8 0-13.5 .4-20.1 1.2c-9.4 1.1-16.6 8.6-18.5 17.8L115 56.1c-13.3 5-25.5 12.1-36.2 20.9L50.5 67.8c-9-3-19-.5-24.7 7.1c-3.5 4.7-6.8 9.6-9.9 14.6l-3 5.3c-2.8 5-5.3 10.2-7.6 15.6c-3.7 8.7-.9 18.6 6.2 25l22.2 19.8C32.6 161.9 32 168.9 32 176s.6 14.1 1.7 20.9L11.5 216.7c-7.1 6.3-9.9 16.2-6.2 25c2.3 5.3 4.8 10.5 7.6 15.6l3 5.2c3 5.1 6.3 9.9 9.9 14.6c5.7 7.6 15.7 10.1 24.7 7.1l28.2-9.3c10.7 8.8 23 16 36.2 20.9l6.1 29.1c1.9 9.3 9.1 16.7 18.5 17.8c6.7 .8 13.5 1.2 20.4 1.2s13.7-.4 20.4-1.2c9.4-1.1 16.6-8.6 18.5-17.8l6.1-29.1c13.3-5 25.5-12.1 36.2-20.9l28.2 9.3c9 3 19 .5 24.7-7.1c3.5-4.7 6.8-9.5 9.8-14.6l3.1-5.4c2.8-5 5.3-10.2 7.6-15.5c3.7-8.7 .9-18.6-6.2-25l-22.2-19.8c1.1-6.8 1.7-13.8 1.7-20.9s-.6-14.1-1.7-20.9l22.2-19.8zM112 176a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zM504.7 500.5c6.3 7.1 16.2 9.9 25 6.2c5.3-2.3 10.5-4.8 15.5-7.6l5.4-3.1c5-3 9.9-6.3 14.6-9.8c7.6-5.7 10.1-15.7 7.1-24.7l-9.3-28.2c8.8-10.7 16-23 20.9-36.2l29.1-6.1c9.3-1.9 16.7-9.1 17.8-18.5c.8-6.7 1.2-13.5 1.2-20.4s-.4-13.7-1.2-20.4c-1.1-9.4-8.6-16.6-17.8-18.5L583.9 307c-5-13.3-12.1-25.5-20.9-36.2l9.3-28.2c3-9 .5-19-7.1-24.7c-4.7-3.5-9.6-6.8-14.6-9.9l-5.3-3c-5-2.8-10.2-5.3-15.6-7.6c-8.7-3.7-18.6-.9-25 6.2l-19.8 22.2c-6.8-1.1-13.8-1.7-20.9-1.7s-14.1 .6-20.9 1.7l-19.8-22.2c-6.3-7.1-16.2-9.9-25-6.2c-5.3 2.3-10.5 4.8-15.6 7.6l-5.2 3c-5.1 3-9.9 6.3-14.6 9.9c-7.6 5.7-10.1 15.7-7.1 24.7l9.3 28.2c-8.8 10.7-16 23-20.9 36.2L315.1 313c-9.3 1.9-16.7 9.1-17.8 18.5c-.8 6.7-1.2 13.5-1.2 20.4s.4 13.7 1.2 20.4c1.1 9.4 8.6 16.6 17.8 18.5l29.1 6.1c5 13.3 12.1 25.5 20.9 36.2l-9.3 28.2c-3 9-.5 19 7.1 24.7c4.7 3.5 9.5 6.8 14.6 9.8l5.4 3.1c5 2.8 10.2 5.3 15.5 7.6c8.7 3.7 18.6 .9 25-6.2l19.8-22.2c6.8 1.1 13.8 1.7 20.9 1.7s14.1-.6 20.9-1.7l19.8 22.2zM464 304a48 48 0 1 1 0 96 48 48 0 1 1 0-96z"/></svg>
+          </i></div>
+          <div class="ai-shop-capability-text">
+            <h3>Full Customization</h3>
+            <p>Tailored dimensions, PCD, ET, CB, and custom finishes for any vehicle.</p>
+          </div>
+        </div>
+        <div class="ai-shop-capability-item ai-shop-reveal ai-shop-reveal-right" style="transition-delay:.2s">
+          <div class="ai-shop-capability-icon"><i class="fas">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="16px" height="16px"><path fill="#ffffff" d="M362.7 19.3L314.3 67.7 444.3 197.7l48.4-48.4c25-25 25-65.5 0-90.5L453.3 19.3c-25-25-65.5-25-90.5 0zm-71 71L58.6 323.5c-10.4 10.4-18 23.3-22.2 37.4L1 481.2C-1.5 489.7 .8 498.8 7 505s15.3 8.5 23.7 6.1l120.3-35.4c14.1-4.2 27-11.8 37.4-22.2L421.7 220.3 291.7 90.3z"/></svg>
+          </i></div>
+          <div class="ai-shop-capability-text">
+            <h3>OEM &amp; ODM Services</h3>
+            <p>Over 15 years of expertise with a professional design and engineering team.</p>
+          </div>
+        </div>
+        <div class="ai-shop-capability-item ai-shop-reveal ai-shop-reveal-right" style="transition-delay:.3s">
+          <div class="ai-shop-capability-icon"><i class="fas">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="16px" height="16px"><path fill="#ffffff" d="M160 32c0-17.7 14.3-32 32-32l32 0c17.7 0 32 14.3 32 32c17.7 0 32 14.3 32 32l0 224c0 17.7-14.3 32-32 32c0 17.7-14.3 32-32 32l-32 0c-17.7 0-32-14.3-32-32c-17.7 0-32-14.3-32-32l0-224c0-17.7 14.3-32 32-32zM32 448l288 0c70.7 0 128-57.3 128-128s-57.3-128-128-128l0-64c106 0 192 86 192 192c0 49.2-18.5 94-48.9 128l16.9 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-160 0L32 512c-17.7 0-32-14.3-32-32s14.3-32 32-32zm80-64l192 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-192 0c-8.8 0-16-7.2-16-16s7.2-16 16-16z"/></svg>
+          </i></div>
+          <div class="ai-shop-capability-text">
+            <h3>Precision CNC Machining</h3>
+            <p>Advanced manufacturing ensuring perfect fitment and structural integrity.</p>
+          </div>
+        </div>
+        <div class="ai-shop-capability-item ai-shop-reveal ai-shop-reveal-right" style="transition-delay:.4s">
+          <div class="ai-shop-capability-icon"><i class="fas">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" width="16px" height="16px"><path fill="#ffffff" d="M64 32C46.3 32 32 46.3 32 64l0 240 0 48 0 80c0 26.5 21.5 48 48 48l416 0c26.5 0 48-21.5 48-48l0-128 0-151.8c0-18.2-19.4-29.7-35.4-21.1L352 215.4l0-63.2c0-18.2-19.4-29.7-35.4-21.1L160 215.4 160 64c0-17.7-14.3-32-32-32L64 32z"/></svg>
+          </i></div>
+          <div class="ai-shop-capability-text">
+            <h3>Complete Production Line</h3>
+            <p>From raw forged blanks to final coating with strict quality control.</p>
+          </div>
+        </div>
       </div>
-      <div class="parallax-card">
-        <span class="parallax-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 7h13v10H3z"/><path d="M16 10h3l2 3v4h-5z"/><circle cx="7" cy="18.5" r="1.6"/><circle cx="17" cy="18.5" r="1.6"/></svg></span>
-        <b>Source-to-Ship Management</b>
-        <span>Partner foundries, QC media and export documents handled end to end. 制造伙伴、质检影像与出口单据全程管理。</span>
-      </div>
-      <div class="parallax-card">
-        <span class="parallax-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></span>
-        <b>Quality Assurance</b>
-        <span>Raw-material control and vehicle-database validation for precise fitment. 原材料管控与车型数据库核验，确保精准适配。</span>
-      </div>
-    </div>
-    <div class="parallax-actions">
-      <button class="btn btn-primary" onclick="document.getElementById('inquiry').scrollIntoView({behavior:'smooth'})">Send Your Inquiry <span class="zh">立即询盘</span></button>
-      <button class="btn btn-ghost" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">View Products <span class="zh">查看产品</span></button>
     </div>
   </div>
 </section>
 
-<!-- ===== MODULE 06 · certificates · 认证证书 Certifications ===== -->
+<!-- Lightbox（分类 / 能力模块共用） -->
+<div class="ai-shop-lightbox" data-role="ai-shop-lightbox" aria-hidden="true">
+  <div class="ai-shop-lightbox-content">
+    <span class="ai-shop-close" data-role="ai-shop-lightbox-close" role="button" tabindex="0" aria-label="Close">×</span>
+    <img class="ai-shop-lightbox-img" data-role="ai-shop-lightbox-img" src="" alt="Full View">
+  </div>
+</div>
+
+<!-- ===== MODULE 07 · certificates · 认证证书 Certifications ===== -->
 <section class="section tint" id="certificates" data-module="certificates" data-module-label="认证 Certificates">
   <div class="container">
-    <div class="sec-head">
-      <span class="sec-kicker">Certifications</span>
-      <h2 class="sec-title">Quality Credentials</h2>
-      <p class="sec-sub">Structure placeholders only — certificates such as TÜV, ISO, VIA or DOT may be shown only when real, valid and authorized. No certificate is claimed here. <span class="zh">仅展示版式结构；TÜV、ISO、VIA、DOT 等证书须真实、有效且获授权后方可展示，本稿不作任何宣称。</span></p>
+    <div class="ai-shop-section-header ai-shop-reveal ai-shop-reveal-up">
+      <h2>Quality Credentials</h2>
+      <p>Structure placeholders only — certificates such as TÜV, ISO, VIA or DOT may be shown only when real, valid and authorized. No certificate is claimed here. <span class="zh">仅展示版式结构；TÜV、ISO、VIA、DOT 等证书须真实、有效且获授权后方可展示，本稿不作任何宣称。</span></p>
     </div>
     <div class="cert-grid">
       <div class="cert-card">
@@ -1280,117 +1413,152 @@ html[data-layout="independent"] .float-bar .container{max-width:1000px}
   </div>
 </section>
 
-<!-- ===== MODULE 07 · expo · 展会展厅 Trade Shows ===== -->
-<section class="section" data-module="expo" data-module-label="会展 Trade Shows">
-  <div class="container">
-    <div class="sec-head">
-      <span class="sec-kicker">Trade Shows</span>
-      <h2 class="sec-title">Meet Us at Exhibitions</h2>
-      <p class="sec-sub">Placeholder slots — real exhibition photos and records will be added once available. <span class="zh">占位展示，真实参展照片与记录待提供后替换；图片为参考素材复用，非真实展会影像。</span></p>
+<!-- ===== MODULE 08 · expo · 展会展厅 Trade Shows（viaol 像素级复制） ===== -->
+<section class="ai-shop-exhibition" data-module="expo" data-module-label="会展 Trade Shows">
+  <div class="ai-shop-container">
+    <div class="ai-shop-section-header ai-shop-reveal ai-shop-reveal-up">
+      <h2>Global Exhibitions</h2>
+      <p>Showcasing our premium forged wheel hubs and automotive innovations worldwide</p>
     </div>
-    <div class="expo-grid">
-      <div class="expo-card">
-        <img src="汽配店铺参考/img/cshymy-process.jpg" alt="Exhibition reference" loading="lazy">
-        <div class="expo-info"><b>SEMA Show</b><span>Expo photo pending · 展会照片待提供</span></div>
+    <div class="ai-shop-exhibition-gallery">
+      <div class="ai-shop-exhibition-item ai-shop-reveal ai-shop-reveal-up" style="transition-delay:.1s">
+        <img src="汽配店铺参考/img/cshymy-process.jpg" alt="International Auto Show" class="ai-shop-exhibition-image" data-role="ai-shop-lightbox-trigger" loading="lazy">
+        <div class="ai-shop-exhibition-info">
+          <h3>International Auto Show</h3>
+          <p>Presenting our latest custom forged wheels for luxury and sports vehicles.</p>
+        </div>
       </div>
-      <div class="expo-card">
-        <img src="汽配店铺参考/img/qzc-spec.jpg" alt="Exhibition reference" loading="lazy">
-        <div class="expo-info"><b>Canton Fair</b><span>Expo photo pending · 展会照片待提供</span></div>
+      <div class="ai-shop-exhibition-item ai-shop-reveal ai-shop-reveal-up" style="transition-delay:.2s">
+        <img src="汽配店铺参考/img/qzc-spec.jpg" alt="Global Automechanika" class="ai-shop-exhibition-image" data-role="ai-shop-lightbox-trigger" loading="lazy">
+        <div class="ai-shop-exhibition-info">
+          <h3>Global Automechanika</h3>
+          <p>Connecting with car modification enthusiasts and global auto repair shops.</p>
+        </div>
       </div>
-      <div class="expo-card">
-        <img src="汽配店铺参考/img/bw-categories.jpg" alt="Exhibition reference" loading="lazy">
-        <div class="expo-info"><b>Automechanika</b><span>Expo photo pending · 展会照片待提供</span></div>
+      <div class="ai-shop-exhibition-item ai-shop-reveal ai-shop-reveal-up" style="transition-delay:.3s">
+        <img src="汽配店铺参考/img/bw-categories.jpg" alt="SEMA Show Showcase" class="ai-shop-exhibition-image" data-role="ai-shop-lightbox-trigger" loading="lazy">
+        <div class="ai-shop-exhibition-info">
+          <h3>SEMA Show Showcase</h3>
+          <p>Demonstrating our OEM/ODM capabilities and full-size forged blank inventory.</p>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ===== MODULE 08 · about · 关于我们 About + 数据 + 双图 ===== -->
+<!-- ===== MODULE 09 · about · 关于我们 About（viaol 像素级复制：左文 + 无边框数据 + 右侧轮播大图） ===== -->
 <section class="section" id="about" data-module="about" data-module-label="关于我们 About">
-  <div class="container">
-    <div class="sec-head">
-      <span class="sec-kicker">About Us</span>
-      <h2 class="sec-title">A Sourcing Partner for <em>Forged Wheels</em></h2>
-      <p class="sec-sub">Sourcing forged wheels for brands, distributors and tuning shops worldwide. <span class="zh">为全球品牌方、经销商与改装店提供锻造轮毂供应服务。</span></p>
+  <div class="ai-shop-container">
+    <div class="ai-shop-section-header ai-shop-reveal ai-shop-reveal-up">
+      <h2>A Sourcing Partner for Forged Wheels</h2>
+      <p>Sourcing forged wheels for brands, distributors and tuning shops worldwide.</p>
     </div>
     <div class="about-grid">
-      <div class="about-text">
+      <div class="about-text ai-shop-reveal ai-shop-reveal-left">
         <p>HillEvo works with a network of qualified forged-wheel manufacturing partners in China. We coordinate engineering review, CNC machining, finishing, inspection and export documentation for brands, distributors and tuning shops.</p>
-        <p class="zh">HillEvo 与国内具备资质的锻造轮毂制造伙伴合作，为品牌方、经销商与改装店协调工程评审、CNC 加工、表面处理、质检与出口单据。</p>
         <p>Every project starts from a confirmed spec sheet — vehicle, size, PCD, ET, center bore, load rating, finish and packaging — so samples and bulk orders stay consistent.</p>
-        <p class="zh">每个项目都从确认的参数表开始（车型、尺寸、孔距、偏距、中心孔、载重、工艺与包装），确保样品与大货一致。</p>
-        <div class="about-stats">
-          <div class="about-stat"><b>15+</b><span>Years in the wheel trade<br>轮毂行业经验</span></div>
-          <div class="about-stat"><b>14+</b><span>Export regions served<br>覆盖出口区域</span></div>
-          <div class="about-stat"><b>300+</b><span>Custom designs quoted<br>定制款式报价</span></div>
+        <div class="ai-shop-stats">
+          <div class="ai-shop-stat-item"><h3>15+</h3><p>Years in the wheel trade</p></div>
+          <div class="ai-shop-stat-item"><h3>14+</h3><p>Export regions served</p></div>
+          <div class="ai-shop-stat-item"><h3>300+</h3><p>Custom designs quoted</p></div>
         </div>
-        <p class="about-note">Reference images reused from mockup material — replace with authorized photos before publishing. 参考图片为效果稿素材复用，上线前请替换为授权实拍图。</p>
+        <p class="about-note">Reference images reused from mockup material — replace with authorized photos before publishing.</p>
       </div>
-      <div class="about-images">
-        <img src="汽配店铺参考/img/qzc-category.jpg" alt="Forged wheel reference" loading="lazy">
-        <img src="汽配店铺参考/img/viaol-hero.png" alt="Forged wheel reference" loading="lazy">
+      <div class="about-images ai-shop-reveal ai-shop-reveal-right">
+        <div class="about-carousel" data-carousel>
+          <div class="ai-shop-carousel-wrapper">
+            <div class="ai-shop-slide ai-shop-active" data-role="slide">
+              <img src="汽配店铺参考/img/qzc-category.jpg" alt="Forged wheel reference" data-role="ai-shop-lightbox-trigger" loading="lazy">
+            </div>
+            <div class="ai-shop-slide" data-role="slide">
+              <img src="汽配店铺参考/img/viaol-hero.png" alt="Forged wheel reference" data-role="ai-shop-lightbox-trigger" loading="lazy">
+            </div>
+            <div class="ai-shop-slide" data-role="slide">
+              <img src="汽配店铺参考/img/bw-hero.png" alt="Forged wheel reference" data-role="ai-shop-lightbox-trigger" loading="lazy">
+            </div>
+          </div>
+          <div class="ai-shop-carousel-nav">
+            <a class="ai-shop-nav-link" href="#about"><button class="ai-shop-nav-btn prev" data-role="prev" aria-label="Previous image">❮</button></a>
+            <a class="ai-shop-nav-link" href="#about"><button class="ai-shop-nav-btn next" data-role="next" aria-label="Next image">❯</button></a>
+          </div>
+          <div class="ai-shop-carousel-dots" data-role="dots-container">
+            <div class="ai-shop-dot ai-shop-active" data-index="0"></div>
+            <div class="ai-shop-dot" data-index="1"></div>
+            <div class="ai-shop-dot" data-index="2"></div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ===== MODULE 09 · reviews · 客户评价 Buyer Feedback ===== -->
+<!-- ===== MODULE 10 · reviews · 客户评价 Buyer Feedback ===== -->
 <section class="section tint" id="reviews" data-module="reviews" data-module-label="客户评价 Reviews">
   <div class="container">
-    <div class="sec-head">
-      <span class="sec-kicker">Customer Cases &amp; Buyer Feedback</span>
-      <h2 class="sec-title">What Buyers Say</h2>
-      <p class="sec-sub">Selected projects and buyer feedback from global partners. <span class="zh">来自全球合作方的项目与买家反馈。</span></p>
+    <div class="ai-shop-section-header ai-shop-reveal ai-shop-reveal-up">
+      <h2>What Buyers Say</h2>
+      <p>Real conversations with buyers worldwide. <span class="zh">来自全球买家的真实反馈。</span></p>
     </div>
-    <div class="case-carousel" id="caseCarousel">
-      <div class="case-slides">
-        <div class="case-slide active">
-          <img src="汽配店铺参考/img/lzt-lzt1113.jpg" alt="Customer case reference">
-          <div class="case-cap"><b>Case 01 · Brushed Multi-Piece</b><span>2-piece brushed finish for a European sedan program. 欧系轿车双片拉丝工艺项目。</span></div>
-        </div>
-        <div class="case-slide">
-          <img src="汽配店铺参考/img/qzc-spec.jpg" alt="Customer case reference">
-          <div class="case-cap"><b>Case 02 · Deep Concave Monoblock</b><span>Monoblock forged set built for a track-focused car. 赛道取向单片锻造套装。</span></div>
-        </div>
-        <div class="case-slide">
-          <img src="汽配店铺参考/img/cshymy-category.jpg" alt="Customer case reference">
-          <div class="case-cap"><b>Case 03 · Off-Road Fitment</b><span>Reinforced off-road fitment for an SUV distributor order. SUV 经销商越野强化适配。</span></div>
-        </div>
-      </div>
-      <button class="case-arrow prev" id="casePrev" type="button" aria-label="Previous case">‹</button>
-      <button class="case-arrow next" id="caseNext" type="button" aria-label="Next case">›</button>
-      <div class="case-dots" id="caseDots"></div>
+    <div class="fb-banner">
+      <img src="汽配店铺参考/img/customer-feedback.jpg" alt="Customer feedback chat screenshots from buyers worldwide">
+      <div class="fb-note">Feedback conversations shown as illustration. <span class="zh">反馈对话为效果示意。</span></div>
     </div>
-    <div class="review-grid">
-      <div class="rating-card">
-        <div class="rating-score">4.8/5</div>
-        <div class="rating-stars">★★★★★</div>
-        <div class="rlabel">Based on 186 buyer reviews<br>基于 186 条买家评价</div>
+  </div>
+</section>
+
+<!-- ===== MODULE 11 · global · 全球合作客户 Global Customers（世界地图 + 支付方式） ===== -->
+<section class="section" id="global" data-module="global" data-module-label="全球客户 Global">
+  <div class="container">
+    <div class="ai-shop-section-header ai-shop-reveal ai-shop-reveal-up">
+      <h2>Trusted Worldwide</h2>
+      <p>Serving distributors, brands and tuning shops across 40+ countries. <span class="zh">服务 40+ 国家的经销商、品牌方与改装店。</span></p>
+    </div>
+    <div class="global-map">
+      <img src="汽配店铺参考/img/world-map.jpg" alt="World map of customer regions">
+      <div class="map-pins" aria-hidden="true">
+        <span style="left:16%;top:34%" title="United States">🇺🇸</span>
+        <span style="left:13%;top:22%" title="Canada">🇨🇦</span>
+        <span style="left:45%;top:26%" title="United Kingdom">🇬🇧</span>
+        <span style="left:47%;top:30%" title="Germany">🇩🇪</span>
+        <span style="left:52%;top:38%" title="Italy">🇮🇹</span>
+        <span style="left:45%;top:35%" title="Spain">🇪🇸</span>
+        <span style="left:59%;top:26%" title="Russia">🇷🇺</span>
+        <span style="left:56%;top:44%" title="Saudi Arabia">🇸🇦</span>
+        <span style="left:52%;top:66%" title="South Africa">🇿🇦</span>
+        <span style="left:66%;top:44%" title="India">🇮🇳</span>
+        <span style="left:78%;top:36%" title="Japan">🇯🇵</span>
+        <span style="left:73%;top:48%" title="Thailand">🇹🇭</span>
+        <span style="left:75%;top:57%" title="Indonesia">🇮🇩</span>
+        <span style="left:79%;top:70%" title="Australia">🇦🇺</span>
+        <span style="left:25%;top:60%" title="Brazil">🇧🇷</span>
+        <span style="left:28%;top:72%" title="Argentina">🇦🇷</span>
       </div>
-      <div class="review-list">
-        <div class="review-card">
-          <div class="review-head"><span class="review-avatar">J</span><b>Distributor, US</b><span class="stars">★★★★★</span></div>
-          <div class="review-body">“Fitment was confirmed before production, and the finish matched the approved rendering.”<span class="zh">“生产前确认了参数，工艺效果和确认图一致。”</span></div>
-        </div>
-        <div class="review-card">
-          <div class="review-head"><span class="review-avatar">M</span><b>Brand Owner, AU</b><span class="stars">★★★★★</span></div>
-          <div class="review-body">“Good communication on custom center caps and branded packaging.”<span class="zh">“在定制中心盖和品牌包装方面沟通顺畅。”</span></div>
-        </div>
-        <div class="review-card">
-          <div class="review-head"><span class="review-avatar">K</span><b>Tuning Shop, DE</b><span class="stars">★★★★☆</span></div>
-          <div class="review-body">“Sample order arrived well packed; bulk order followed the same quality.”<span class="zh">“样品包装完好，大货保持了同样的品质。”</span></div>
-        </div>
+      <div class="map-count"><b>40+</b>Countries Served · 服务国家</div>
+    </div>
+    <div class="pay-strip">
+      <span class="pay-label">We Accept · 支付方式</span>
+      <div class="pay-icons">
+        <img src="汽配店铺参考/img/pay/visa.svg" alt="Visa" title="Visa" loading="lazy">
+        <img src="汽配店铺参考/img/pay/mastercard.svg" alt="Mastercard" title="Mastercard" loading="lazy">
+        <img src="汽配店铺参考/img/pay/amex.svg" alt="American Express" title="American Express" loading="lazy">
+        <img src="汽配店铺参考/img/pay/paypal.svg" alt="PayPal" title="PayPal" loading="lazy">
+        <img src="汽配店铺参考/img/pay/applepay.svg" alt="Apple Pay" title="Apple Pay" loading="lazy">
+        <img src="汽配店铺参考/img/pay/googlepay.svg" alt="Google Pay" title="Google Pay" loading="lazy">
+        <img src="汽配店铺参考/img/pay/klarna.svg" alt="Klarna" title="Klarna · Pay Later" loading="lazy">
+        <img src="汽配店铺参考/img/pay/payoneer.svg" alt="Payoneer" title="Payoneer" loading="lazy">
+        <img src="汽配店铺参考/img/pay/westernunion.svg" alt="Western Union" title="Western Union" loading="lazy">
+        <img src="汽配店铺参考/img/pay/tt.svg" alt="T/T bank transfer" title="T/T · Bank Transfer" loading="lazy">
+        <img src="汽配店铺参考/img/pay/lc.svg" alt="L/C letter of credit" title="L/C · Letter of Credit" loading="lazy">
       </div>
     </div>
   </div>
 </section>
 
-<!-- ===== MODULE 10 · advantages · 优势总结 Why Choose Us ===== -->
+<!-- ===== MODULE 12 · advantages · 优势总结 Why Choose Us ===== -->
 <section class="section" data-module="advantages" data-module-label="优势总结 Advantages">
   <div class="container">
-    <div class="sec-head">
-      <span class="sec-kicker">Why Choose Us</span>
-      <h2 class="sec-title">Advantages at a <em>Glance</em></h2>
+    <div class="ai-shop-section-header ai-shop-reveal ai-shop-reveal-up">
+      <h2>Advantages at a Glance</h2>
     </div>
     <div class="adv-grid">
       <div class="adv-card">
@@ -1433,102 +1601,51 @@ html[data-layout="independent"] .float-bar .container{max-width:1000px}
   </div>
 </section>
 
-<!-- ===== MODULE 11 · contact · 联系方式 Contact ===== -->
-<section class="section tint" id="contact" data-module="contact" data-module-label="联系方式 Contact">
-  <div class="container">
-    <div class="sec-head">
-      <span class="sec-kicker">Contact</span>
-      <h2 class="sec-title">Talk to a Real Person</h2>
-      <p class="sec-sub">Reach the right team for your project. <span class="zh">按需求联系对应团队。</span></p>
-    </div>
-    <div class="contact-row">
-      <div class="person-card">
-        <div class="person-avatar" aria-hidden="true">S</div>
-        <div class="person-name">Sales Team</div>
-        <div class="person-role">Overseas Sales · 海外销售</div>
-        <div class="person-meta">WhatsApp: +86 138 0000 0000<br>sales@hillevo.com</div>
-        <div class="person-actions"><a class="wa-btn" href="#inquiry">Inquiry</a></div>
-      </div>
-      <div class="person-card">
-        <div class="person-avatar" aria-hidden="true">E</div>
-        <div class="person-name">Engineering</div>
-        <div class="person-role">Technical Support · 技术支持</div>
-        <div class="person-meta">Fitment &amp; drawing review<br>tech@hillevo.com</div>
-        <div class="person-actions"><a class="wa-btn" href="#inquiry">Inquiry</a></div>
-      </div>
-      <div class="person-card">
-        <div class="person-avatar" aria-hidden="true">O</div>
-        <div class="person-name">Order Desk</div>
-        <div class="person-role">Order Follow-up · 订单跟进</div>
-        <div class="person-meta">Sample &amp; bulk order status<br>order@hillevo.com</div>
-        <div class="person-actions"><a class="wa-btn" href="#inquiry">Inquiry</a></div>
-      </div>
-      <div class="person-card">
-        <div class="person-avatar" aria-hidden="true">L</div>
-        <div class="person-name">Logistics</div>
-        <div class="person-role">Shipping &amp; Docs · 物流报关</div>
-        <div class="person-meta">Delivery terms &amp; documents<br>logistics@hillevo.com</div>
-        <div class="person-actions"><a class="wa-btn" href="#inquiry">Inquiry</a></div>
-      </div>
-      <div class="person-card">
-        <div class="person-avatar" aria-hidden="true">A</div>
-        <div class="person-name">After-Sales</div>
-        <div class="person-role">After-Sales · 售后支持</div>
-        <div class="person-meta">Claims &amp; evaluation<br>service@hillevo.com</div>
-        <div class="person-actions"><a class="wa-btn" href="#inquiry">Inquiry</a></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== MODULE 12 · faq · 常见问题 FAQ ===== -->
+<!-- ===== MODULE 13 · faq · 常见问题 FAQ ===== -->
 <section class="section" id="faq" data-module="faq" data-module-label="常见问题 FAQ">
   <div class="container">
-    <div class="sec-head">
-      <span class="sec-kicker">FAQ</span>
-      <h2 class="sec-title">Frequently Asked Questions</h2>
+    <div class="ai-shop-section-header ai-shop-reveal ai-shop-reveal-up">
+      <h2>Frequently Asked Questions</h2>
     </div>
     <div class="faq-list">
-      <div class="faq-item open"><button class="faq-q" type="button">MOQ · 最小起订量<span class="icon">+</span></button><div class="faq-a"><p>Selected designs can start from 1–4 pieces; OEM bulk orders have higher MOQ. 部分款式 1–4 件起，OEM 批量订单另议。</p></div></div>
-      <div class="faq-item"><button class="faq-q" type="button">Lead Time · 生产周期<span class="icon">+</span></button><div class="faq-a"><p>Samples and bulk production time depend on structure, finish and quantity. 样品和大货周期取决于结构、工艺和数量。</p></div></div>
-      <div class="faq-item"><button class="faq-q" type="button">Custom Data · 定制参数<span class="icon">+</span></button><div class="faq-a"><p>Size, PCD, CB, ET, load rating, finish, logo, cap and packaging. 尺寸、孔距、中心孔、偏距、载重、颜色、Logo、盖子和包装。</p></div></div>
-      <div class="faq-item"><button class="faq-q" type="button">Drawings · 图纸确认<span class="icon">+</span></button><div class="faq-a"><p>Rendering or engineering confirmation is provided before production. 生产前提供效果图或工程确认。</p></div></div>
-      <div class="faq-item"><button class="faq-q" type="button">Payment &amp; Shipping · 付款物流<span class="icon">+</span></button><div class="faq-a"><p>Trade Assurance, T/T and agreed shipping methods. 支持信保、T/T 及约定物流方式。</p></div></div>
-      <div class="faq-item"><button class="faq-q" type="button">After-Sales · 售后规则<span class="icon">+</span></button><div class="faq-a"><p>Issues are evaluated based on confirmed data, inspection evidence and the order agreement. 按确认参数、质检凭证与合同约定处理。</p></div></div>
+      <div class="faq-item open"><button class="faq-q" type="button" aria-expanded="true">MOQ · 最小起订量<span class="icon">+</span></button><div class="faq-a"><p>Selected designs can start from 1–4 pieces; OEM bulk orders have higher MOQ. 部分款式 1–4 件起，OEM 批量订单另议。</p></div></div>
+      <div class="faq-item open"><button class="faq-q" type="button" aria-expanded="true">Lead Time · 生产周期<span class="icon">+</span></button><div class="faq-a"><p>Samples and bulk production time depend on structure, finish and quantity. 样品和大货周期取决于结构、工艺和数量。</p></div></div>
+      <div class="faq-item open"><button class="faq-q" type="button" aria-expanded="true">Custom Data · 定制参数<span class="icon">+</span></button><div class="faq-a"><p>Size, PCD, CB, ET, load rating, finish, logo, cap and packaging. 尺寸、孔距、中心孔、偏距、载重、颜色、Logo、盖子和包装。</p></div></div>
+      <div class="faq-item open"><button class="faq-q" type="button" aria-expanded="true">Drawings · 图纸确认<span class="icon">+</span></button><div class="faq-a"><p>Rendering or engineering confirmation is provided before production. 生产前提供效果图或工程确认。</p></div></div>
+      <div class="faq-item open"><button class="faq-q" type="button" aria-expanded="true">Payment &amp; Shipping · 付款物流<span class="icon">+</span></button><div class="faq-a"><p>Trade Assurance, T/T and agreed shipping methods. 支持信保、T/T 及约定物流方式。</p></div></div>
+      <div class="faq-item open"><button class="faq-q" type="button" aria-expanded="true">After-Sales · 售后规则<span class="icon">+</span></button><div class="faq-a"><p>Issues are evaluated based on confirmed data, inspection evidence and the order agreement. 按确认参数、质检凭证与合同约定处理。</p></div></div>
     </div>
   </div>
 </section>
 
-<!-- ===== MODULE 13 · inquiry · 最终询盘表单 Inquiry Form ===== -->
+<!-- ===== MODULE 14 · inquiry · 询盘直通车 Fast Feedback（国际站风格） ===== -->
 <section class="section tint" id="inquiry" data-module="inquiry" data-module-label="询盘表单 Inquiry">
   <div class="container">
-    <div class="inquiry-wrap">
-      <div class="inquiry-left">
-        <h3>Send Your Wheel Specifications for a Fast Quote</h3>
-        <span class="zh">提交轮毂参数，快速获取报价</span>
-        <div class="spec-list">
-          <div><b>Vehicle Model · 车型</b><span>Year, make, model / 年份、品牌、车型</span></div>
-          <div><b>Size · 尺寸</b><span>Diameter and width / 直径与宽度</span></div>
-          <div><b>PCD / CB / ET</b><span>Bolt pattern, center bore, offset / 孔距、中心孔、偏距</span></div>
-          <div><b>Quantity · 数量</b><span>Sample or bulk order / 样品或批量</span></div>
-          <div><b>Construction · 结构</b><span>Monoblock, 2-piece, 3-piece / 单片、双片、三片</span></div>
-          <div><b>Finish &amp; Logo · 工艺标识</b><span>Color, machining, cap, packaging / 颜色、机加工、盖、包装</span></div>
+    <div class="ai-shop-section-header ai-shop-reveal ai-shop-reveal-up">
+      <h2>Send Message to Supplier</h2>
+      <p>Tell us your product name, color, size, quantity and material — we reply within 24 hours. <span class="zh">告诉我们产品名称、颜色、尺寸、数量与材质，我们将在 24 小时内回复。</span></p>
+    </div>
+    <div class="fastfb-card">
+      <div class="fb-row">
+        <span class="fb-label">To:</span>
+        <div class="fb-value">HillEvo Sales Team · 半山驭弧 销售团队</div>
+      </div>
+      <div class="fb-row">
+        <span class="fb-label">Message:</span>
+        <div class="fb-input">
+          <textarea id="qMessage" maxlength="8000" placeholder="Enter your inquiry details such as product name, color, size, quantity, material, etc. 请输入询盘详情：产品名称、颜色、尺寸、数量、材质等。"></textarea>
+          <span class="fb-count" id="fbCount">0/8000</span>
         </div>
       </div>
-      <div class="form-card">
-        <div class="form-grid">
-          <input type="text" id="qName" placeholder="Name · 姓名">
-          <input type="text" id="qCompany" placeholder="Company · 公司">
-          <input type="text" id="qCountry" placeholder="Country · 国家">
-          <input type="text" id="qEmail" placeholder="Email / WhatsApp">
-          <textarea class="full" id="qMessage" placeholder="Vehicle and wheel requirements · 车型与轮毂需求（尺寸、孔距、偏距、数量、工艺等）"></textarea>
-        </div>
-        <p class="form-note">Demo form: nothing is sent to any server. 演示表单：信息不会被发送到任何服务器。</p>
-        <div class="form-msg" id="formMsg"></div>
-        <div class="hero-actions" style="margin-top:16px">
-          <button class="btn btn-primary" id="sendInquiry">Send Inquiry · 发送询盘</button>
-          <button class="btn btn-ghost" type="button" id="clearInquiry">Clear · 清空</button>
-        </div>
+      <div class="fb-row fb-row-check">
+        <label class="fb-check" for="fbCard">
+          <input type="checkbox" id="fbCard" checked>
+          <span>I agree to share my <b>Business Card</b> to the supplier. <span class="zh">我同意向供应商分享我的名片。</span></span>
+        </label>
+      </div>
+      <div class="form-msg" id="formMsg"></div>
+      <div class="fb-actions">
+        <button class="btn btn-primary" id="sendInquiry">Send · 发送</button>
       </div>
     </div>
   </div>
@@ -1551,7 +1668,6 @@ html[data-layout="independent"] .float-bar .container{max-width:1000px}
           <li><a href="#categories">Categories</a></li>
           <li><a href="#products">Products</a></li>
           <li><a href="#faq">FAQ</a></li>
-          <li><a href="#contact">Contact</a></li>
         </ul>
       </div>
       <div class="foot-col">
@@ -1606,15 +1722,64 @@ const CONFIG = {
     whatsapp: '+86 138 0000 0000',
     email: 'sales@hillevo.com'
   },
-  products: [
-    { name: 'Deep Concave Monoblock Forged Wheels', zh: '深凹单片锻造轮毂', cat: 'monoblock', size: '17"–22"', model: 'HE-MB1901', img: '汽配店铺参考/img/qzc-category.jpg', price: '$180–320', moq: 'MOQ 4 pcs', tag: 'Best Seller', tagGold: false },
-    { name: '2-Piece Brushed Silver Forged Wheels', zh: '双片拉丝银锻造轮毂', cat: 'multi', size: '18"–22"', model: 'HE-MS2002', img: '汽配店铺参考/img/lzt-lzt1113.jpg', price: '$260–480', moq: 'MOQ 4 pcs', tag: 'Hot', tagGold: false },
-    { name: 'JDM Deep Lip Forged Wheels · Bronze', zh: 'JDM 深唇锻造轮毂 · 古铜', cat: 'jdm', size: '15"–19"', model: 'HE-JD1803', img: '汽配店铺参考/img/viaol-jdm.png', price: '$220–420', moq: 'MOQ 4 pcs', tag: 'Best Seller', tagGold: false },
-    { name: 'SUV Off-Road Forged Wheels', zh: 'SUV 越野锻造轮毂', cat: 'offroad', size: '17"–24"', model: 'HE-OR2004', img: '汽配店铺参考/img/cshymy-category.jpg', price: '$200–400', moq: 'MOQ 4 pcs', tag: 'New', tagGold: true },
-    { name: 'Luxury Sports Monoblock Series', zh: '豪华运动单片系列', cat: 'luxury', size: '19"–22"', model: 'HE-LS2105', img: '汽配店铺参考/img/viaol-hero.png', price: '$300–600', moq: 'MOQ 2 pcs', tag: 'Hot', tagGold: false },
-    { name: '3-Piece Custom Finish Program', zh: '三片定制工艺系列', cat: 'multi', size: '18"–24"', model: 'HE-TP2106', img: '汽配店铺参考/img/bw-hero.png', price: 'Quote 报价', moq: 'Bulk 批量', tag: 'New', tagGold: true },
-    { name: 'Carbon & Multi-Piece OEM Program', zh: '碳纤维 / 多片 OEM 系列', cat: 'multi', size: '19"–23"', model: 'HE-OEM2207', img: '汽配店铺参考/img/bw-categories.jpg', price: 'Quote 报价', moq: 'Bulk 批量', tag: 'OEM', tagGold: true },
-    { name: 'Performance Mountain Series', zh: '性能山路系列', cat: 'luxury', size: '18"–21"', model: 'HE-PM1808', img: '汽配店铺参考/img/lzt-banner.jpg', price: '$260–520', moq: 'MOQ 4 pcs', tag: 'Hot', tagGold: false }
+  /* 4 组热区 × 8 商品（bwforged 类别热区 + 推荐商品平铺） */
+  productGroups: [
+    {
+      id: 'monoblock', label: 'Monoblock', sub: 'Forged Wheel · 1 Piece',
+      img: '汽配店铺参考/img/hz-monoblock.png',
+      products: [
+        { name: 'Hot Selling Forged Custom Deep Concave Monoblock Wheels 5x114.3 5x120 5x112', zh: '热销定制深凹单片锻造轮毂', price: '$180–300', moq: 'Min. Order 1 piece', sold: '1 sold', img: '汽配店铺参考/img/p01.png' },
+        { name: 'Forged 6061-T6 Monoblock Concave Wheel Rims 17-24 Inch', zh: '6061-T6 单片深凹锻造轮毂', price: '$210–350', moq: 'Min. Order 4 pieces', sold: '12 sold', img: '汽配店铺参考/img/p02.png' },
+        { name: 'Custom Brushed Titanium Monoblock Forged Wheels', zh: '定制拉丝钛色单片锻造轮毂', price: '$260–430', moq: 'Min. Order 4 pieces', sold: '8 sold', img: '汽配店铺参考/img/p03.png' },
+        { name: 'Deep Concave Gloss Black Monoblock Rims 18-22 Inch', zh: '深凹亮黑单片锻造轮辋', price: '$195–340', moq: 'Min. Order 4 pieces', sold: '23 sold', img: '汽配店铺参考/img/p04.jpg' },
+        { name: 'Custom Color Satin Monoblock Forged Wheel Set', zh: '定制缎面单片锻造轮毂套装', price: '$220–380', moq: 'Min. Order 1 set', sold: '5 sold', img: '汽配店铺参考/img/p05.png' },
+        { name: 'Lightweight Racing Monoblock Forged Wheels', zh: '轻量化竞技单片锻造轮毂', price: '$240–410', moq: 'Min. Order 4 pieces', sold: '15 sold', img: '汽配店铺参考/img/p06.png' },
+        { name: 'Diamond Cut Deep Concave Monoblock Wheels 5x130', zh: '钻石切割深凹单片锻造轮毂', price: '$250–420', moq: 'Min. Order 4 pieces', sold: '9 sold', img: '汽配店铺参考/img/p07.jpg' },
+        { name: 'SUV Monoblock Forged Wheel Rims 20-24 Inch', zh: 'SUV 单片锻造轮毂 20-24 寸', price: '$230–400', moq: 'Min. Order 4 pieces', sold: '18 sold', img: '汽配店铺参考/img/p08.png' }
+      ]
+    },
+    {
+      id: 'multi', label: '2-Piece / 3-Piece', sub: 'Multi-Piece Forged Wheels',
+      img: '汽配店铺参考/img/hz-multi.png',
+      products: [
+        { name: 'Hot Selling Forged Custom 2 Piece Wheels 5x112 5x130 Carbon Fiber', zh: '热销定制双片锻造轮毂 碳纤维', price: '$300–560', moq: 'Min. Order 1 piece', sold: '1 sold', img: '汽配店铺参考/img/p09.png' },
+        { name: '2-Piece Brushed Silver Forged Wheels with Custom Lip', zh: '双片拉丝银锻造轮毂定制唇边', price: '$260–480', moq: 'Min. Order 4 pieces', sold: '14 sold', img: '汽配店铺参考/img/p10.png' },
+        { name: '3-Piece Forged Step Lip Wheels Custom Finish', zh: '三片锻造阶梯唇轮毂定制工艺', price: '$380–680', moq: 'Min. Order 1 set', sold: '6 sold', img: '汽配店铺参考/img/p11.png' },
+        { name: 'Multi-Piece Forged Wheels with Carbon Fiber Barrel', zh: '多片锻造轮毂碳纤维桶身', price: '$420–750', moq: 'Min. Order 4 pieces', sold: '3 sold', img: '汽配店铺参考/img/p12.png' },
+        { name: '2-Piece Deep Lip Forged Wheels High Gloss', zh: '双片深唇锻造轮毂高光工艺', price: '$290–520', moq: 'Min. Order 4 pieces', sold: '21 sold', img: '汽配店铺参考/img/p13.jpg' },
+        { name: 'Custom 3-Piece Forged Wheels Brushed Copper', zh: '定制三片锻造轮毂拉丝铜色', price: '$360–640', moq: 'Min. Order 1 set', sold: '7 sold', img: '汽配店铺参考/img/p14.jpg' },
+        { name: '2-Piece Forged Aluminum Alloy Rims 19-24 Inch', zh: '双片锻造铝合金轮辋 19-24 寸', price: '$270–490', moq: 'Min. Order 4 pieces', sold: '11 sold', img: '汽配店铺参考/img/p15.png' },
+        { name: '3-Piece Custom Finish Program OEM/ODM', zh: '三片定制工艺 OEM/ODM 项目', price: 'Quote 报价', moq: 'Bulk 批量', sold: 'Inquiry', img: '汽配店铺参考/img/p16.jpg' }
+      ]
+    },
+    {
+      id: 'jdm', label: 'JDM Style', sub: 'JDM Forged Wheels',
+      img: '汽配店铺参考/img/hz-jdm.png',
+      products: [
+        { name: 'New Viaol 4 Pieces Satin Black Forged Alloy Wheels JDM Style', zh: '新款缎黑 JDM 锻造铝合金轮毂', price: '$240–420', moq: 'Min. Order 4 pieces', sold: '4 sold', img: '汽配店铺参考/img/p17.jpg' },
+        { name: 'Viaol New 4-Piece Brushed Forged Aluminum Alloy Wheels', zh: '拉丝锻造铝合金轮毂四件套', price: '$260–450', moq: 'Min. Order 4 pieces', sold: '8 sold', img: '汽配店铺参考/img/p18.png' },
+        { name: 'Viaol New 2-Piece Forged Aluminum 6061 Alloy Rims', zh: '新款双片 6061 锻造铝合金轮辋', price: '$220–400', moq: 'Min. Order 2 pieces', sold: '25 sold', img: '汽配店铺参考/img/p19.png' },
+        { name: 'New Viaol JDM Style Multi Spoke Rims High Gloss Silver', zh: 'JDM 多辐高光银轮辋', price: '$210–390', moq: 'Min. Order 4 pieces', sold: '5 sold', img: '汽配店铺参考/img/jdm-02.jpg' },
+        { name: 'JDM Deep Lip Forged Wheels · Bronze', zh: 'JDM 深唇锻造轮毂 · 古铜', price: '$220–420', moq: 'Min. Order 4 pieces', sold: '16 sold', img: '汽配店铺参考/img/viaol-jdm.png' },
+        { name: 'TE37 Style Forged Racing Wheels 15-18 Inch', zh: 'TE37 风格锻造竞技轮毂 15-18 寸', price: '$190–350', moq: 'Min. Order 4 pieces', sold: '33 sold', img: '汽配店铺参考/img/p20.png' },
+        { name: 'JDM Concave Forged Wheels White Chrome Lip', zh: 'JDM 内凹锻造轮毂 白车面亮边', price: '$230–400', moq: 'Min. Order 4 pieces', sold: '9 sold', img: '汽配店铺参考/img/p21.png' },
+        { name: 'Classic 5-Spoke JDM Forged Wheels Gold', zh: '经典五辐 JDM 锻造轮毂 金色', price: '$200–380', moq: 'Min. Order 4 pieces', sold: '12 sold', img: '汽配店铺参考/img/p22.jpg' }
+      ]
+    },
+    {
+      id: 'luxury', label: 'Luxury &amp; Performance', sub: 'Luxury Forged Wheels',
+      img: '汽配店铺参考/img/hz-luxury.png',
+      products: [
+        { name: 'BW Luxury Custom Carbon Fiber Aluminum Alloy Forged Wheel Rims', zh: '豪华定制碳纤维铝合金锻造轮辋', price: '$215–555', moq: 'Min. Order 1 piece', sold: '1 sold', img: '汽配店铺参考/img/p23.png' },
+        { name: 'Luxury Sports Monoblock Forged Wheels for Urus Huracan', zh: '豪华运动单片锻造轮毂适配 Urus Huracan', price: '$300–600', moq: 'Min. Order 4 pieces', sold: '6 sold', img: '汽配店铺参考/img/viaol-hero.png' },
+        { name: 'Premium Diamond Cut Luxury Forged Wheels 19-24 Inch', zh: '高端钻石切割豪华锻造轮毂', price: '$320–580', moq: 'Min. Order 4 pieces', sold: '10 sold', img: '汽配店铺参考/img/qzc-category.jpg' },
+        { name: 'Luxury 2-Piece Forged Wheels with Carbon Aero Disc', zh: '豪华双片锻造轮毂碳纤维空气盘', price: '$450–820', moq: 'Min. Order 1 set', sold: '2 sold', img: '汽配店铺参考/img/bw-categories.jpg' },
+        { name: 'High Gloss Luxury Forged Wheels Custom Center Caps', zh: '高光豪华锻造轮毂定制中心盖', price: '$280–520', moq: 'Min. Order 4 pieces', sold: '13 sold', img: '汽配店铺参考/img/qzc-spec.jpg' },
+        { name: 'OEM Luxury Forged Wheel Program for Sedan SUV', zh: '豪华 OEM 锻造轮毂项目 轿车/SUV', price: 'Quote 报价', moq: 'Bulk 批量', sold: 'Inquiry', img: '汽配店铺参考/img/bw-hero.png' },
+        { name: 'Luxury Concave Forged Wheels Mirror Polished', zh: '豪华内凹锻造轮毂镜面抛光', price: '$310–560', moq: 'Min. Order 4 pieces', sold: '7 sold', img: '汽配店铺参考/img/lzt-lzt1113.jpg' },
+        { name: 'Performance Luxury Forged Wheel Series 20-23 Inch', zh: '性能豪华锻造轮毂系列 20-23 寸', price: '$290–540', moq: 'Min. Order 4 pieces', sold: '19 sold', img: '汽配店铺参考/img/lzt-banner.jpg' }
+      ]
+    }
   ]
 };
 
@@ -1696,48 +1861,70 @@ function showToast(msg) {
   toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
 }
 
-/* ---------- 渲染产品 ---------- */
-const grid = document.getElementById('productGrid');
+/* ---------- 渲染产品（4 组热区 + 推荐商品平铺） ---------- */
+const groupsWrap = document.getElementById('productGroups');
 const noResult = document.getElementById('noResult');
 let searchTerm = '';
 
 function renderProducts() {
-  const list = CONFIG.products.filter(p =>
-    searchTerm === '' || (p.name + ' ' + p.zh).toLowerCase().includes(searchTerm)
-  );
-  grid.innerHTML = list.map(p => `
-    <div class="product-card" role="button" tabindex="0" data-product="${p.name}">
-      <div class="product-img">
-        <img src="${p.img}" alt="${p.name}" loading="lazy">
-        <span class="product-tag${p.tagGold ? ' gold' : ''}">${p.tag}</span>
+  let total = 0;
+  groupsWrap.innerHTML = CONFIG.productGroups.map(g => {
+    const list = g.products.filter(p =>
+      searchTerm === '' || (p.name + ' ' + p.zh).toLowerCase().includes(searchTerm)
+    );
+    total += list.length;
+    return `
+    <div class="rec-block" data-group="${g.id}">
+      <a class="hz-zone" href="#products" role="button" data-cat-name="${g.label}">
+        <div class="hz-label"><b>${g.label}</b><span class="hz-line"></span><span>${g.sub}</span></div>
+      </a>
+      <div class="rec-grid">
+        ${list.map(p => `
+        <div class="rec-card" role="button" tabindex="0" data-product="${p.name}">
+          <div class="rec-img"><img src="${p.img}" alt="${p.name}" loading="lazy"></div>
+          <div class="rec-info">
+            <div class="rec-title">${p.name}</div>
+            <div class="rec-price">${p.price}</div>
+            <div class="rec-moq-row"><span class="rec-moq">${p.moq}</span><span class="rec-sold">${p.sold}</span></div>
+          </div>
+        </div>`).join('')}
       </div>
-      <div class="product-body">
-        <div class="product-name">${p.name}</div>
-        <div class="product-spec"><span><i>Size</i>${p.size}</span><span class="spec-model"><i>Model</i>${p.model}</span></div>
-        <div class="price-row"><span class="price">${p.price}</span><span class="moq">${p.moq}</span></div>
-      </div>
-    </div>`).join('');
-  noResult.style.display = list.length ? 'none' : 'block';
+    </div>`;
+  }).join('');
+  groupsWrap.querySelectorAll('.rec-block').forEach(b => {
+    b.style.display = b.querySelectorAll('.rec-card').length ? '' : 'none';
+  });
+  noResult.style.display = total ? 'none' : 'block';
 }
 renderProducts();
 
-/* 整卡点击 -> 演示提示跳转商品详情页 */
-grid.addEventListener('click', e => {
-  const card = e.target.closest('.product-card');
-  if (!card) return;
-  showToast(`演示提示：将跳转到商品详情页 · ${card.dataset.product}`);
+/* 商品卡 / 热区点击 -> 演示提示 */
+groupsWrap.addEventListener('click', e => {
+  const card = e.target.closest('.rec-card');
+  if (card) {
+    showToast(`演示提示：将跳转到商品详情页 · ${card.dataset.product}`);
+    return;
+  }
+  const hz = e.target.closest('.hz-zone');
+  if (hz) {
+    e.preventDefault();
+    showToast(`演示提示：将进入「${hz.dataset.catName}」category 产品列表`);
+  }
 });
-grid.addEventListener('keydown', e => {
+groupsWrap.addEventListener('keydown', e => {
   if (e.key !== 'Enter' && e.key !== ' ') return;
-  const card = e.target.closest('.product-card');
+  const card = e.target.closest('.rec-card');
   if (!card) return;
   e.preventDefault();
   showToast(`演示提示：将跳转到商品详情页 · ${card.dataset.product}`);
 });
 
-/* ---------- 分类快捷入口 ---------- */
-document.querySelectorAll('.cat-card').forEach(card => {
-  const open = () => showToast(`演示提示：将进入「${card.dataset.catName}」category 产品列表`);
+/* ---------- 分类卡片（viaol 9 类） ---------- */
+document.querySelectorAll('.ai-shop-category-card').forEach(card => {
+  const open = e => {
+    if (e) e.preventDefault();
+    showToast(`演示提示：将进入「${card.dataset.catName}」category 产品列表`);
+  };
   card.addEventListener('click', open);
   card.addEventListener('keydown', e => {
     if (e.key !== 'Enter' && e.key !== ' ') return;
@@ -1745,6 +1932,57 @@ document.querySelectorAll('.cat-card').forEach(card => {
     open();
   });
 });
+
+/* ---------- 能力 / 关于我们 轮播（按 data-carousel 分组独立初始化） ---------- */
+document.querySelectorAll('[data-carousel]').forEach(root => {
+  const slides = root.querySelectorAll('.ai-shop-slide');
+  const dots = root.querySelectorAll('.ai-shop-dot');
+  const prev = root.querySelector('[data-role="prev"]');
+  const next = root.querySelector('[data-role="next"]');
+  let cur = 0;
+  function go(i) {
+    cur = (i + slides.length) % slides.length;
+    slides.forEach((s, k) => s.classList.toggle('ai-shop-active', k === cur));
+    dots.forEach((d, k) => d.classList.toggle('ai-shop-active', k === cur));
+  }
+  if (prev) prev.addEventListener('click', e => { e.preventDefault(); go(cur - 1); });
+  if (next) next.addEventListener('click', e => { e.preventDefault(); go(cur + 1); });
+  dots.forEach(d => d.addEventListener('click', () => go(Number(d.dataset.index))));
+});
+
+/* ---------- Lightbox（分类 / 能力图片共用） ---------- */
+const lightbox = document.querySelector('[data-role="ai-shop-lightbox"]');
+const lightboxImg = document.querySelector('[data-role="ai-shop-lightbox-img"]');
+function closeLightbox() {
+  lightbox.classList.remove('active');
+  lightbox.setAttribute('aria-hidden', 'true');
+}
+document.querySelectorAll('[data-role="ai-shop-lightbox-trigger"]').forEach(img => {
+  img.addEventListener('click', () => {
+    lightboxImg.src = img.src;
+    lightbox.classList.add('active');
+    lightbox.setAttribute('aria-hidden', 'false');
+  });
+});
+const lightboxClose = document.querySelector('[data-role="ai-shop-lightbox-close"]');
+lightboxClose.addEventListener('click', closeLightbox);
+lightboxClose.addEventListener('keydown', e => {
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); closeLightbox(); }
+});
+lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+/* ---------- Reveal 入场动画（分类 / 能力模块） ---------- */
+if ('IntersectionObserver' in window) {
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting) { en.target.classList.add('active'); revealObserver.unobserve(en.target); }
+    });
+  }, { threshold: .12 });
+  document.querySelectorAll('.ai-shop-reveal').forEach(el => revealObserver.observe(el));
+} else {
+  document.querySelectorAll('.ai-shop-reveal').forEach(el => el.classList.add('active'));
+}
 
 /* ---------- 搜索 ---------- */
 const searchInput = document.getElementById('searchInput');
@@ -1790,41 +2028,26 @@ document.getElementById('heroPrev').addEventListener('click', () => { goTo(cur -
 document.getElementById('heroNext').addEventListener('click', () => { goTo(cur + 1); restart(); });
 restart();
 
-/* ---------- FAQ 折叠 ---------- */
+/* ---------- FAQ：全部常驻展开，不做折叠 ---------- */
 document.querySelectorAll('.faq-item').forEach(item => {
-  const q = item.querySelector('.faq-q');
-  const a = item.querySelector('.faq-a');
-  if (item.classList.contains('open')) a.style.maxHeight = a.scrollHeight + 'px';
-  q.addEventListener('click', () => {
-    const open = item.classList.contains('open');
-    document.querySelectorAll('.faq-item').forEach(i => {
-      i.classList.remove('open');
-      i.querySelector('.faq-a').style.maxHeight = null;
-    });
-    if (!open) {
-      item.classList.add('open');
-      a.style.maxHeight = a.scrollHeight + 'px';
-    }
-  });
+  item.classList.add('open');
+  item.querySelector('.faq-q').setAttribute('aria-expanded', 'true');
 });
 
-/* ---------- 询盘表单（本地演示） ---------- */
+/* ---------- 询盘表单（国际站 fastFeedback 风格） ---------- */
 const formMsg = document.getElementById('formMsg');
+const fbMsg = document.getElementById('qMessage');
+const fbCount = document.getElementById('fbCount');
+fbMsg.addEventListener('input', () => { fbCount.textContent = fbMsg.value.length + '/8000'; });
 document.getElementById('sendInquiry').addEventListener('click', () => {
-  const name = document.getElementById('qName').value.trim();
-  const email = document.getElementById('qEmail').value.trim();
-  const msg = document.getElementById('qMessage').value.trim();
-  if (!name || !email || !msg) {
+  const msg = fbMsg.value.trim();
+  if (!msg) {
     formMsg.classList.add('show');
-    formMsg.innerHTML = '⚠ Please fill in Name, Email/WhatsApp and requirements. 请填写姓名、联系方式和需求内容。';
+    formMsg.innerHTML = '⚠ Please enter your inquiry details. 请输入询盘内容。';
     return;
   }
   formMsg.classList.add('show');
-  formMsg.innerHTML = '✓ <b>Demo only — nothing was sent.</b> 本页面为装修效果稿演示，您的询盘信息未发送至任何服务器。正式上线后，此处将接入国际站询盘功能。';
-});
-document.getElementById('clearInquiry').addEventListener('click', () => {
-  ['qName', 'qCompany', 'qCountry', 'qEmail', 'qMessage'].forEach(id => document.getElementById(id).value = '');
-  formMsg.classList.remove('show');
+  formMsg.innerHTML = '✓ Message has been sent successfully. Check your messages on Message Center — the supplier will contact you soon. 消息已发送成功，请在消息中心查看，供应商将尽快与您联系。';
 });
 
 /* ---------- 底部常驻浮层 ---------- */
@@ -1861,7 +2084,6 @@ function applyLayout(value) {
   if (independent) document.documentElement.setAttribute('data-layout', 'independent');
   else document.documentElement.removeAttribute('data-layout');
   layoutOptions.forEach(opt => opt.setAttribute('aria-pressed', String(opt.dataset.layoutValue === (independent ? 'independent' : 'storefront'))));
-  document.querySelectorAll('.faq-item.open .faq-a').forEach(a => a.style.maxHeight = a.scrollHeight + 'px');
 }
 try {
   applyTheme(sessionStorage.getItem('hillevo-theme'));
@@ -1927,31 +2149,6 @@ document.querySelectorAll('.lang-btn').forEach(btn => {
   });
 });
 
-/* ---------- 客户案例轮播 ---------- */
-const caseSlides = document.querySelectorAll('.case-slide');
-const caseDots = document.getElementById('caseDots');
-let caseCur = 0, caseTimer = null;
-caseSlides.forEach((_, i) => {
-  const d = document.createElement('button');
-  d.type = 'button';
-  d.setAttribute('aria-label', 'Case ' + (i + 1));
-  if (i === 0) d.classList.add('active');
-  d.addEventListener('click', () => { caseGoTo(i); caseRestart(); });
-  caseDots.appendChild(d);
-});
-function caseGoTo(i) {
-  caseCur = (i + caseSlides.length) % caseSlides.length;
-  caseSlides.forEach((s, k) => s.classList.toggle('active', k === caseCur));
-  caseDots.querySelectorAll('button').forEach((d, k) => d.classList.toggle('active', k === caseCur));
-}
-function caseRestart() {
-  clearInterval(caseTimer);
-  if (!reducedMotion.matches) caseTimer = setInterval(() => caseGoTo(caseCur + 1), 6000);
-}
-document.getElementById('casePrev').addEventListener('click', () => { caseGoTo(caseCur - 1); caseRestart(); });
-document.getElementById('caseNext').addEventListener('click', () => { caseGoTo(caseCur + 1); caseRestart(); });
-caseRestart();
-
 /* ---------- 移动端菜单 ---------- */
 const burger = document.getElementById('burgerBtn');
 const mobileMenu = document.getElementById('mobileMenu');
@@ -1963,15 +2160,9 @@ function setMobileMenu(open) {
 }
 burger.addEventListener('click', () => setMobileMenu(!mobileMenu.classList.contains('open')));
 mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMobileMenu(false)));
-reducedMotion.addEventListener('change', () => { restart(); caseRestart(); });
-window.addEventListener('resize', () => {
-  document.querySelectorAll('.faq-item.open .faq-a').forEach(a => a.style.maxHeight = a.scrollHeight + 'px');
-});
-document.querySelectorAll('.faq-q').forEach(q => {
-  q.setAttribute('aria-expanded', String(q.parentElement.classList.contains('open')));
-  q.addEventListener('click', () => document.querySelectorAll('.faq-q').forEach(btn => btn.setAttribute('aria-expanded', String(btn.parentElement.classList.contains('open')))));
-});
-['qName', 'qCompany', 'qCountry', 'qEmail', 'qMessage', 'searchInput'].forEach(id => {
+reducedMotion.addEventListener('change', () => { restart(); });
+document.querySelectorAll('.faq-q').forEach(q => q.setAttribute('aria-expanded', 'true'));
+['qMessage', 'searchInput'].forEach(id => {
   const input = document.getElementById(id);
   input.setAttribute('aria-label', input.placeholder);
 });
